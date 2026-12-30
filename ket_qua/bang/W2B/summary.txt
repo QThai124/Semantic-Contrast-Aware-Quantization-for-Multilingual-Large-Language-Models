@@ -1,0 +1,19 @@
+W2, nhóm 128 | JointAcc trung bình 6 mã nhãn, 2 seed | dev V6 đã mở, chỉ để sàng lọc
+GPTQ và ACBQ-R lấy từ logits V6. GPTAQ-R và LoaQ-R là bản nhóm viết lại.
+
+qwen: BF16 75.19%, GPTQ V6 31.39%, phần mất 43.81 điểm
+  ACBQ-R      46.44%   lấy lại   34.4% phần mất, CI 95% [31.7; 37.0]   mã 012: 53.92%
+  GPTQ-clip   58.92%   lấy lại   62.9% phần mất, CI 95% [60.0; 65.8]   mã 012: 68.33%
+  GPTAQ-R     67.03%   lấy lại   81.4% phần mất, CI 95% [78.0; 84.9]   mã 012: 71.21%
+  LoaQ-R      65.90%   lấy lại   78.8% phần mất, CI 95% [75.9; 81.8]   mã 012: 71.75%
+  Tốt nhất trong 3 nhánh mới: GPTAQ-R, còn cách BF16 8.17 điểm. Đạt mốc 50%? CÓ
+  Mốc BF16 so với V6: trùng từng bit
+mistral: BF16 62.42%, GPTQ V6 44.76%, phần mất 17.65 điểm
+  ACBQ-R      24.99%   lấy lại -112.0% phần mất, CI 95% [-126.4; -99.2]   mã 012: 34.42%
+  GPTQ-clip   23.24%   lấy lại -122.0% phần mất, CI 95% [-137.0; -109.0]   mã 012: 34.83%
+  GPTAQ-R     48.19%   lấy lại   19.4% phần mất, CI 95% [13.6; 24.8]   mã 012: 68.58%
+  LoaQ-R      41.85%   lấy lại  -16.5% phần mất, CI 95% [-24.2; -9.6]   mã 012: 69.79%
+  Tốt nhất trong 3 nhánh mới: GPTAQ-R, còn cách BF16 14.23 điểm. Đạt mốc 50%? KHÔNG
+  Mốc BF16 so với V6: trùng từng bit
+
+Kết luận theo luật đã chốt: CÒN CHỖ. Baseline mạnh chưa lấy lại đủ một nửa phần mất ở cả hai mô hình.

@@ -1,0 +1,5 @@
+Qwen3-4B, tập 1009, câu bốn đáp án A/B/C/D, %:
+  chưa nén              chọn D 26.7 | trúng khi đúng là D 90.8 | trúng khi đúng là A/B/C 87.6 | JointAcc 82.6
+  câu mẫu A/B/C         chọn D 0.0 | trúng khi đúng là D 0.0 | trúng khi đúng là A/B/C 62.2 | JointAcc 38.8
+  câu mẫu xáo ký hiệu   chọn D 34.7 | trúng khi đúng là D 72.6 | trúng khi đúng là A/B/C 59.2 | JointAcc 51.9
+Điểm dừng: ĐẠT, chạy cả ba tập

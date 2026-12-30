@@ -1,0 +1,123 @@
+{
+  "borderline": true,
+  "decision": "UNCLEAR",
+  "format": "XYZ",
+  "label_verdict": "MIXED",
+  "labels": {
+    "mistral": {
+      "BF16": 70.54166666666666,
+      "borderline": false,
+      "gain_cyc_over_k012": {
+        "high95": 10.291666666666663,
+        "low95": 8.555555555555552,
+        "value": 9.423611111111107
+      },
+      "hold": false,
+      "hold_at_most": 6.8,
+      "loss_cyc": {
+        "high95": 14.333333333333336,
+        "low95": 11.91666666666667,
+        "value": 13.138888888888891
+      },
+      "loss_k012": {
+        "high95": 24.159895833333316,
+        "low95": 20.97222222222222,
+        "value": 22.5625
+      },
+      "loss_text": {
+        "high95": 37.79184027777776,
+        "low95": 34.27083333333333,
+        "value": 36.04861111111111
+      },
+      "room": true,
+      "room_at_least": 8.8,
+      "seeds": {
+        "2609": 16.333333333333332,
+        "2621": 9.944444444444446
+      },
+      "text_arm": "LoaQ-R"
+    },
+    "qwen": {
+      "BF16": 76.19444444444443,
+      "borderline": true,
+      "gain_cyc_over_k012": {
+        "high95": 1.2777777777777752,
+        "low95": -0.3680555555555566,
+        "value": 0.45833333333333187
+      },
+      "hold": false,
+      "hold_at_most": 7.3,
+      "loss_cyc": {
+        "high95": 10.562500000000005,
+        "low95": 7.1319444444444455,
+        "value": 8.847222222222223
+      },
+      "loss_k012": {
+        "high95": 10.972222222222223,
+        "low95": 7.618055555555556,
+        "value": 9.305555555555557
+      },
+      "loss_text": {
+        "high95": 49.38194444444444,
+        "low95": 44.97916666666666,
+        "value": 47.194444444444436
+      },
+      "room": false,
+      "room_at_least": 9.3,
+      "seeds": {
+        "2609": 11.51388888888889,
+        "2621": 6.180555555555556
+      },
+      "text_arm": "LoaQ-R"
+    }
+  },
+  "metric": "JointAcc in percent, two calibration seeds, 95% premise bootstrap",
+  "scope": "opened V6 dev, screening only",
+  "text": {
+    "mistral": {
+      "best_cyc": "LoaQ-R",
+      "best_text": "LoaQ-R",
+      "borderline": false,
+      "cyc": 58.590277777777764,
+      "enough": false,
+      "joint6": {
+        "high95": 34.777777777777764,
+        "low95": 32.99305555555555,
+        "value": 33.881944444444436
+      },
+      "minus_cyc": {
+        "high95": -23.305555555555554,
+        "low95": -26.111111111111104,
+        "value": -24.70833333333333
+      },
+      "need": 56.6,
+      "seeds": {
+        "2609": 25.333333333333325,
+        "2621": 42.43055555555555
+      }
+    },
+    "qwen": {
+      "best_cyc": "LoaQ-R",
+      "best_text": "LoaQ-R",
+      "borderline": false,
+      "cyc": 70.86805555555554,
+      "enough": false,
+      "joint6": {
+        "high95": 33.55555555555554,
+        "low95": 32.152777777777764,
+        "value": 32.85416666666666
+      },
+      "minus_cyc": {
+        "high95": -36.01371527777779,
+        "low95": -40.000173611111116,
+        "value": -38.01388888888889
+      },
+      "need": 68.9,
+      "seeds": {
+        "2609": 35.694444444444436,
+        "2621": 30.013888888888882
+      }
+    }
+  },
+  "text_verdict": "NOT_ENOUGH"
+}

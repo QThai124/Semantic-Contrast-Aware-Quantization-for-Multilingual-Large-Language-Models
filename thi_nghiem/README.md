@@ -9,7 +9,7 @@ Mỗi thư mục là mã của một gói, đúng như đã chạy trên một R
 | `W2N-bon-dap-an` | Hỏi bốn đáp án A/B/C/D bình thường thì bản nén có dùng được D không? | 12 |
 | `W2O-kho-du-chu` | Ở hai bài phụ, cho mọi chữ sẽ dùng vào kho xáo thì có hết trả lời lạc không? | 14 |
 
-Ba gói trước đó không chép vào đây: W2G và W2H dùng đúng phần mã nén của W2I, còn W2J là bản đầu của W2L.
+Ba gói trước đó không chép vào đây: W2G và W2H dùng đúng phần mã nén của W2I, còn W2J là bản đầu của W2L. Bảng số của chúng nằm trong thư mục [ket_qua](../ket_qua/README.md).
 
 ## Đọc một gói
 

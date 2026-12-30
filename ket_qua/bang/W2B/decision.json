@@ -1,0 +1,33 @@
+{
+  "borderline": false,
+  "decision": "HEADROOM_REMAINS",
+  "families": {
+    "mistral": {
+      "BF16": 62.41666666666667,
+      "GPTQ": 44.763888888888886,
+      "best": "GPTAQ-R",
+      "borderline": false,
+      "high95": 0.24758603194633366,
+      "joint6": 48.1875,
+      "left_pp": 14.229166666666671,
+      "low95": 0.13632095868769756,
+      "passes": false,
+      "recovered": 0.19394177812745877
+    },
+    "qwen": {
+      "BF16": 75.19444444444446,
+      "GPTQ": 31.388888888888886,
+      "best": "GPTAQ-R",
+      "borderline": false,
+      "high95": 0.8485962660652946,
+      "joint6": 67.02777777777779,
+      "left_pp": 8.166666666666671,
+      "low95": 0.7797990393675723,
+      "passes": true,
+      "recovered": 0.813570069752695
+    }
+  },
+  "gate": 0.5,
+  "metric": "JointAcc, mean of six label codes, two seeds",
+  "scope": "opened V6 dev, screening only"
+}

@@ -2,11 +2,13 @@
 
 *Semantic-Contrast-Aware Quantization for Multilingual Large Language Models*
 
-Nén mô hình ngôn ngữ xuống 2 bit làm nó nhỏ đi gần 7 lần, nhưng có thể làm hỏng một việc rất cơ bản: trả lời bằng đúng ký hiệu mà đề cho. Repo này gồm cách chữa lỗi đó và mã thí nghiệm của nhóm trên bài suy luận câu cặp (NLI) Anh–Việt.
+Nén mô hình ngôn ngữ xuống 2 bit làm nó nhỏ đi gần 7 lần, nhưng có thể làm hỏng một việc rất cơ bản: trả lời bằng đúng ký hiệu mà đề cho. Repo này gồm cách chữa lỗi đó, mã thí nghiệm và kết quả của nhóm trên bài suy luận câu cặp (NLI) Anh–Việt.
 
 ## Lỗi
 
 Đề quy định X = suy ra được, Y = không rõ, Z = mâu thuẫn, và yêu cầu trả lời bằng X, Y hoặc Z. Bản nén 2 bit lại viết A, B hoặc C, vì mọi câu mẫu dùng lúc nén đều cho A, B, C.
+
+Lỗi này có cả ở AutoRound, công cụ nén chính thức của Intel, chạy đúng công thức mà tài liệu của nó khuyên dùng cho 2 bit: 100% số câu trên Qwen3-4B và 99,8% trên Mistral-7B.
 
 ## Cách chữa
 
@@ -18,6 +20,18 @@ Thuật toán nén xem trước vài trăm câu mẫu (tập hiệu chuẩn) đ�
 | Xáo nhãn | K = suy ra được, T = không rõ, M = mâu thuẫn | gold = không rõ, green = mâu thuẫn, blue = suy ra được | 9 = mâu thuẫn, 6 = suy ra được, 5 = không rõ |
 
 Vẫn đúng các câu đó, không cần đáp án, và không phải sửa thuật toán nén.
+
+## Kết quả chính
+
+AutoRound 0.17.0, công thức khuyên dùng cho 2 bit, trung bình ba tập câu mẫu. Đề dùng X/Y/Z và 1/2/3, là những ký hiệu không có trong câu mẫu nào. JointAcc là phần trăm câu đúng ở cả bản tiếng Anh lẫn bản tiếng Việt.
+
+| | Qwen3-4B: viết nhầm chữ | Qwen3-4B: JointAcc | Mistral-7B: viết nhầm chữ | Mistral-7B: JointAcc |
+|---|---|---|---|---|
+| Bản gốc 16 bit | 0% | 54,3 | 0% | 42,5 |
+| 2 bit, câu mẫu A/B/C | 100% | 0,0 | 99,8% | 0,0 |
+| 2 bit, **xáo nhãn** | **0%** | **48,2** | **0%** | **43,4** |
+
+Khi hỏi bốn đáp án A/B/C/D bình thường, bản nén dùng câu mẫu A/B/C gần như không bao giờ chọn D. Có xáo nhãn thì nó trả lời đúng 73,5% (Qwen3-4B) và 48,6% (Mistral-7B) số câu có đáp án D. Đủ bảng và phần giới hạn: [ket_qua/README.md](ket_qua/README.md).
 
 ## Chạy thử
 
@@ -49,6 +63,7 @@ prompts = calibration(premises, "xao_loai", seed=1009)
 | `xao_nhan/` | Thư viện nhỏ: viết câu mẫu có xáo nhãn, chấm câu trả lời |
 | `vi_du.py`, `tests/` | Ví dụ và kiểm thử, chạy trên CPU |
 | `thi_nghiem/` | Mã của bốn gói thí nghiệm, đúng như đã chạy trên RTX 5090 |
+| `ket_qua/` | Kết quả, giới hạn và bảng tổng hợp của từng gói |
 
 Với cùng các câu của thí nghiệm, hàm `calibration` viết lại đúng từng token các tập câu mẫu đã dùng (đã đối chiếu trên ba tập của Qwen3-4B). Câu hỏi, câu trả lời từng câu và trọng số không nằm trong repo; nguồn dữ liệu ghi ở [thi_nghiem/README.md](thi_nghiem/README.md).
 

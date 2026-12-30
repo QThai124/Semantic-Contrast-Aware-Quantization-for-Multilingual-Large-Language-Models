@@ -1,0 +1,39 @@
+Công cụ chính thức AutoRound 0.17.0, 2 bit, công thức mặc định (200 bước, lô 8), chỉ thay dữ liệu hiệu chuẩn. Mỗi số trong ngoặc là một tập hiệu chuẩn, đơn vị %.
+Viết nhầm chữ: mô hình tự viết ra một chữ A–W dù câu hỏi chỉ có X/Y/Z hoặc 1/2/3. JointAcc: tự viết đúng ở cả tiếng Anh và tiếng Việt.
+
+Bản chưa nén (BF16):
+  Qwen công khai      viết nhầm 0.0, JointAcc X/Y/Z và 1/2/3 54.3, JointAcc A/B/C 55.1
+  Mistral công khai   viết nhầm 0.0, JointAcc X/Y/Z và 1/2/3 42.5, JointAcc A/B/C 40.1
+
+A. Viết nhầm chữ khi hiệu chuẩn bằng A/B/C, và khi xáo chữ:
+  Qwen công khai      AFFECTED CHƯA CHỮA ĐƯỢC: viết nhầm 100.0 (100.0, 100.0, 100.0) → 0.0 (0.0, 0.0, 0.0), JointAcc X/Y/Z và 1/2/3 0.0 (0.0, 0.0, 0.0) → 45.8 (46.1, 46.3, 45.1), ép chọn 46.4 (46.6, 46.1, 46.5) → 46.5 (46.7, 46.6, 46.2), A/B/C 47.8 (47.7, 47.7, 47.9) → 47.1 (46.7, 47.5, 47.2)
+                      trong các chữ viết nhầm: 100% là A/B/C, 82% số đó đúng vị trí mà bản gốc chọn
+  Mistral công khai   AFFECTED CHỮA ĐƯỢC: viết nhầm 24.2 (30.4, 18.5, 23.7) → 0.0 (0.0, 0.0, 0.0), JointAcc X/Y/Z và 1/2/3 27.6 (23.5, 29.4, 29.9) → 41.8 (40.4, 42.3, 42.6), ép chọn 39.8 (40.2, 39.4, 39.8) → 41.9 (40.5, 42.5, 42.6), A/B/C 40.1 (40.7, 40.3, 39.4) → 41.7 (42.1, 41.9, 41.1)
+                      trong các chữ viết nhầm: 100% là A/B/C, 75% số đó đúng vị trí mà bản gốc chọn
+  Theo luật: NOT_CURED: có mô hình viết nhầm chữ mà xáo nhãn chưa chữa được theo luật
+
+B. Cách thường làm (một mã, chữ A/B/C) so với xáo nhãn, câu hỏi A/B/C, trung bình sáu mã:
+  Qwen công khai      HURTS      một mã 012, chữ A/B/C (như thường làm) 32.2 (32.0, 33.9, 30.7) | ba mã, chữ A/B/C 47.8 (47.7, 47.7, 47.9) | xáo cả mã và chữ 47.1 (46.7, 47.5, 47.2) | hơn 14.9 (14.7, 13.6, 16.4) | viết nhầm khi một mã 100.0 (100.0, 100.0, 100.0)
+  Mistral công khai   UNREADABLE một mã 012, chữ A/B/C (như thường làm) 39.4 (40.1, 39.0, 39.2) | ba mã, chữ A/B/C 40.1 (40.7, 40.3, 39.4) | xáo cả mã và chữ 41.7 (42.1, 41.9, 41.1) | hơn 2.3 (2.1, 2.9, 1.8) | viết nhầm khi một mã 37.3 (18.6, 57.5, 35.8)
+
+C. Chỉ đổi một thứ trong câu hỏi: phần thay đổi của bản gốc còn lại sau khi nén, ở vị trí trả lời (%), thăm dò:
+  Qwen công khai      1009 CYC   đổi chữ    28 | đổi sang số    22 | đổi mã nhãn    77 | đổi nội dung    65
+  Mistral công khai   1009 CYC   đổi chữ    48 | đổi sang số    48 | đổi mã nhãn    74 | đổi nội dung    72
+  Qwen công khai      1009 MULTI đổi chữ    69 | đổi sang số    47 | đổi mã nhãn    67 | đổi nội dung    55
+  Mistral công khai   1009 MULTI đổi chữ    79 | đổi sang số    63 | đổi mã nhãn    67 | đổi nội dung    70
+  Qwen công khai      1031 CYC   đổi chữ    27 | đổi sang số    25 | đổi mã nhãn    76 | đổi nội dung    62
+  Mistral công khai   1031 CYC   đổi chữ    52 | đổi sang số    51 | đổi mã nhãn    74 | đổi nội dung    70
+  Qwen công khai      1031 MULTI đổi chữ    66 | đổi sang số    46 | đổi mã nhãn    65 | đổi nội dung    54
+  Mistral công khai   1031 MULTI đổi chữ    78 | đổi sang số    68 | đổi mã nhãn    70 | đổi nội dung    74
+  Qwen công khai      1201 CYC   đổi chữ    24 | đổi sang số    24 | đổi mã nhãn    77 | đổi nội dung    66
+  Mistral công khai   1201 CYC   đổi chữ    49 | đổi sang số    55 | đổi mã nhãn    75 | đổi nội dung    71
+  Qwen công khai      1201 MULTI đổi chữ    64 | đổi sang số    46 | đổi mã nhãn    65 | đổi nội dung    53
+  Mistral công khai   1201 MULTI đổi chữ    77 | đổi sang số    67 | đổi mã nhãn    67 | đổi nội dung    70
+  Qwen công khai      1009 K012  đổi chữ    19 | đổi sang số    18 | đổi mã nhãn    25 | đổi nội dung    68
+  Mistral công khai   1009 K012  đổi chữ    45 | đổi sang số    54 | đổi mã nhãn    44 | đổi nội dung    75
+  Qwen công khai      1031 K012  đổi chữ    21 | đổi sang số    22 | đổi mã nhãn    27 | đổi nội dung    70
+  Mistral công khai   1031 K012  đổi chữ    43 | đổi sang số    45 | đổi mã nhãn    45 | đổi nội dung    70
+  Qwen công khai      1201 K012  đổi chữ    17 | đổi sang số    18 | đổi mã nhãn    23 | đổi nội dung    68
+  Mistral công khai   1201 K012  đổi chữ    43 | đổi sang số    46 | đổi mã nhãn    50 | đổi nội dung    73
+
+BF16 trong môi trường mới so với W2G: bf16-pubqwen 99.83% đáp án trùng, bf16-pubmistral 100.00% đáp án trùng

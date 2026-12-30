@@ -1,0 +1,3 @@
+Sau lượt đầu của mỗi bài trên Mistral-7B, tỉ lệ câu trả lời lạc ở các chữ ngoài kho cũ:
+  chọn câu chắc chắn đúng   X/Y/Z: kho cũ 22.1% → kho A–Z 2.4%. Chạy tiếp
+  đọc hiểu Belebele         W/X/Y/Z: kho cũ 23.0% → kho A–Z 0.1%. Chạy tiếp

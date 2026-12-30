@@ -1,0 +1,73 @@
+{
+  "cells": {
+    "mistral/GPTAQ-R": {
+      "borderline": false,
+      "change_012": -0.2916666666666665,
+      "checks": {
+        "ci": true,
+        "gain": true,
+        "keep": true,
+        "seeds": true
+      },
+      "code_loss": 12.562499999999998,
+      "gain": 13.3125,
+      "gain_high95": 14.5,
+      "gain_low95": 12.135416666666664,
+      "need": 6.3,
+      "repeats": true
+    },
+    "qwen/GPTAQ-R": {
+      "borderline": false,
+      "change_012": 0.3333333333333334,
+      "checks": {
+        "ci": true,
+        "gain": true,
+        "keep": true,
+        "seeds": true
+      },
+      "code_loss": 4.093750000000001,
+      "gain": 5.187500000000001,
+      "gain_high95": 6.395833333333335,
+      "gain_low95": 4.010416666666668,
+      "need": 2.0,
+      "repeats": true
+    },
+    "qwen/GPTQ": {
+      "borderline": false,
+      "change_012": 0.6249999999999999,
+      "checks": {
+        "ci": true,
+        "gain": true,
+        "keep": true,
+        "seeds": true
+      },
+      "code_loss": 10.45833333333333,
+      "gain": 11.23958333333333,
+      "gain_high95": 12.656249999999995,
+      "gain_low95": 9.843749999999998,
+      "need": 5.2,
+      "repeats": true
+    },
+    "qwen/LoaQ-R": {
+      "borderline": false,
+      "change_012": 0.33333333333333337,
+      "checks": {
+        "ci": true,
+        "gain": true,
+        "keep": true,
+        "seeds": true
+      },
+      "code_loss": 6.166666666666668,
+      "gain": 7.3125,
+      "gain_high95": 8.5625,
+      "gain_low95": 6.052083333333332,
+      "need": 3.1,
+      "repeats": true
+    }
+  },
+  "decision": "GENERAL",
+  "metric": "JointAcc in percent on codes 102,120,201,210, two calibration seeds, 95% premise bootstrap",
+  "of": 4,
+  "repeated": 4,
+  "scope": "opened V6 dev, screening only"
+}
