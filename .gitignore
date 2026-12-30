@@ -1,0 +1,28 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Câu hỏi, câu trả lời từng câu và trọng số không đưa lên
+**/data/*
+!**/data/SOURCE.md
+**/old/
+**/work/
+*.jsonl
+*.npz
+*.pt
+*.safetensors
+*.zip
+
+# Tệp sinh ra khi biên dịch LaTeX
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
