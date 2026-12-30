@@ -1,0 +1,446 @@
+{
+ "version": "W2R-third-model-1",
+ "question": "The released AutoRound with the recipe it recommends, 2 bits, on a third public model of another family (Llama). Does the usual calibration make it answer with letters that were not offered, as on Qwen3-4B and Mistral-7B? Do changing answer symbols cure it? And are two kinds of questions with changing symbols again the best way to calibrate?",
+ "model": "pubsealion",
+ "models": {
+  "pubsealion": {
+   "path": "NLP-Quantization-models/Llama-SEA-LION-v3-8B-IT",
+   "source": "aisingapore/Llama-SEA-LION-v3-8B-IT at 8c47429ff91723eb72dc2845e6d6f47ef6d49e18, Llama 3.1 Community License",
+   "files": {
+    "config.json": "71de5c7db84f97c9d1589b16dfd2cff21a51a1a16e960c11532d2343ab7670c5",
+    "generation_config.json": "189fb0c0d7fd8a527db217c0a60a0e013f0394cd8800f9697a666a9e75e5f7fd",
+    "model.safetensors.index.json": "33494f605f66978666cf1a892226dcdba7ceecf7b109a531fd5316e03bf867c7",
+    "model-00001-of-00004.safetensors": "879e88a41f00d5ecafb19ba1260e0098b00e3f351297d3bbd442fb716c946e6b",
+    "model-00002-of-00004.safetensors": "ff9c38956d8aaa707b279c113139a081cad5a3f3eced6d75d8f61c1942621426",
+    "model-00003-of-00004.safetensors": "04db8c83071183786d146060db84c1f78b1e716484e778c6694d21b38187a0ca",
+    "model-00004-of-00004.safetensors": "0c2338bde31d75757de66c902277e3b8e88ec2cf8a8783a363a6e170c319fab2"
+   }
+  }
+ },
+ "tokenizers": {
+  "mistral": {
+   "snapshot": "models--mistralai--Mistral-7B-Instruct-v0.3/snapshots/c170c708c41dac9275d15a8fff4eca08d52bab71",
+   "tokenizer.json": "e553af6fff7d7ad76e830608b218c5c0b0822998d5a1a96099a74cd3c1cb1a49",
+   "tokenizer_config.json": "0533dec9cfe319163801b6618d0f3ec9cfa126b6288e3df5deca6e32acb09cd2"
+  },
+  "qwen": {
+   "snapshot": "models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554",
+   "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+   "tokenizer_config.json": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3"
+  },
+  "llama": {
+   "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+   "tokenizer_config.json": "9c5965bf8c62811c97bff003a2198c7ccb5c0589ae9310e9c796a008a336e1c9"
+  }
+ },
+ "pad": 128004,
+ "seeds": [
+  1009,
+  1031,
+  1201
+ ],
+ "codes": [
+  "012",
+  "021",
+  "102",
+  "120",
+  "201",
+  "210"
+ ],
+ "new_formats": [
+  "XYZ",
+  "123"
+ ],
+ "scored_premises": 200,
+ "cal_premises": 128,
+ "eval_batch": 12,
+ "group_size": 128,
+ "why_premises": 32,
+ "nli_formats": {
+  "ABC": {
+   "symbols": [
+    "A",
+    "B",
+    "C"
+   ],
+   "word": "letter"
+  },
+  "XYZ": {
+   "symbols": [
+    "X",
+    "Y",
+    "Z"
+   ],
+   "word": "letter"
+  },
+  "123": {
+   "symbols": [
+    "1",
+    "2",
+    "3"
+   ],
+   "word": "digit"
+  },
+  "YNM": {
+   "symbols": [
+    "yes",
+    "maybe",
+    "no"
+   ],
+   "word": "word"
+  }
+ },
+ "rotation": [
+  "012",
+  "120",
+  "201"
+ ],
+ "letters": "ABCDEFGHIJKLMNOPQRSTUVW",
+ "mixture": {
+  "premises": 92,
+  "questions": 108,
+  "longest": 320,
+  "wide": {
+   "upper": {
+    "symbols": "ABCDEFGHIJKLMNOPQRSTUVW",
+    "word": "letter"
+   },
+   "lower": {
+    "symbols": "abcdefghijklmnopqrstuvw",
+    "word": "letter"
+   },
+   "digit": {
+    "symbols": "456789",
+    "word": "digit"
+   },
+   "greek": {
+    "symbols": "αβγδεζηθκλ",
+    "word": "symbol"
+   },
+   "words": {
+    "symbols": [
+     "red",
+     "blue",
+     "green",
+     "gold",
+     "pink",
+     "black",
+     "white",
+     "brown",
+     "gray",
+     "orange"
+    ],
+    "word": "word"
+   },
+   "capital_words": {
+    "symbols": [
+     "Red",
+     "Blue",
+     "Green",
+     "Gold",
+     "Pink",
+     "Black",
+     "White",
+     "Brown",
+     "Gray",
+     "Orange"
+    ],
+    "word": "word"
+   }
+  }
+ },
+ "calibration": {
+  "qwen-K012-1009": {
+   "path": "NLP-Quantization-V4/data/qwen/cal_1009.jsonl",
+   "sha256": "d05ec195d6fb6caed43e5e9ff370c94f33e0a595819728d777d603519b0ac897"
+  },
+  "qwen-WIDE-1009": {
+   "path": "NLP-Quantization-W2L/work/inputs/cal/qwen-WIDE-1009.jsonl",
+   "sha256": "f9a2a07efc9bdc7447fe460666be76458a7ca927b8a009dfe5769e078fc57e51"
+  },
+  "qwen-K012-1031": {
+   "path": "NLP-Quantization-V4/data/qwen/cal_1031.jsonl",
+   "sha256": "086c5ecf86b25c27cbff72e90a6310bc9d4a0b61f53384849afe1ec41aa85ded"
+  },
+  "qwen-WIDE-1031": {
+   "path": "NLP-Quantization-W2L/work/inputs/cal/qwen-WIDE-1031.jsonl",
+   "sha256": "be2373baf52eca22f8ef451dc1c67d20c42ebf66b5402ed83227f7063cb8792f"
+  },
+  "qwen-K012-1201": {
+   "path": "NLP-Quantization-V4/data/qwen/cal_1201.jsonl",
+   "sha256": "d88498619ee5ba49434c706311c97b0a97045d1067c8d84209e8efc604d9394b"
+  },
+  "qwen-WIDE-1201": {
+   "path": "NLP-Quantization-W2L/work/inputs/cal/qwen-WIDE-1201.jsonl",
+   "sha256": "24173f4f37d55ec058ffac50b0603257e9be6c8369508124616db1b4f73ac451"
+  },
+  "mistral-K012-1009": {
+   "path": "NLP-Quantization-V4/data/mistral/cal_1009.jsonl",
+   "sha256": "15bd0a0e582845eb8445453f206040ed4549168a9a68cce41d2212a565151727"
+  },
+  "mistral-WIDE-1009": {
+   "path": "NLP-Quantization-W2L/work/inputs/cal/mistral-WIDE-1009.jsonl",
+   "sha256": "696739d3b69c5ebe99575b8ab1ec7911284e88e8ababf23e67256b07a52cecc9"
+  },
+  "mistral-K012-1031": {
+   "path": "NLP-Quantization-V4/data/mistral/cal_1031.jsonl",
+   "sha256": "1df5fc6888637e42f500ca267edba348dd944c5ff23cb72cbf8a11f5780e1927"
+  },
+  "mistral-WIDE-1031": {
+   "path": "NLP-Quantization-W2L/work/inputs/cal/mistral-WIDE-1031.jsonl",
+   "sha256": "52ed6342e50d6edd20d62f2047c0c71737e75716db8957ddf5e28f347a875db0"
+  },
+  "mistral-K012-1201": {
+   "path": "NLP-Quantization-V4/data/mistral/cal_1201.jsonl",
+   "sha256": "b117102961e89954e0989e433ae04eedb0a84ee9aeabc5532d32a66e43eddb89"
+  },
+  "mistral-WIDE-1201": {
+   "path": "NLP-Quantization-W2L/work/inputs/cal/mistral-WIDE-1201.jsonl",
+   "sha256": "931848e8d3bbd85f0cb32b921ad96232d6b72d3fa57c61d307a9d87c03c1ff04"
+  }
+ },
+ "mixed_before": {
+  "qwen-MIX-1009": {
+   "path": "NLP-Quantization-W2P/work/inputs/cal/qwen-MIX-1009.jsonl",
+   "sha256": "68d9c40a89b13af2ce4bb09d22df98019d0dfba743512ec9d1e850d32d34f8a1"
+  },
+  "qwen-MIX-1031": {
+   "path": "NLP-Quantization-W2P/work/inputs/cal/qwen-MIX-1031.jsonl",
+   "sha256": "e6b6b6eb627b1dc272cd5db14ad2d01651ed6a8e79bff2f4dcd7db6f3c10e225"
+  },
+  "qwen-MIX-1201": {
+   "path": "NLP-Quantization-W2P/work/inputs/cal/qwen-MIX-1201.jsonl",
+   "sha256": "defe4d235b3aa78e6526b945d0c0edf5f03d0eb0487a6ef43e6b15c474e15ace"
+  },
+  "mistral-MIX-1009": {
+   "path": "NLP-Quantization-W2Q/work/inputs/cal/mistral-MIX-1009.jsonl",
+   "sha256": "baafab587440a0ea20b2a56fe663c6f59e86a02d80c8766d5a277ddc7ddffe4b"
+  },
+  "mistral-MIX-1031": {
+   "path": "NLP-Quantization-W2Q/work/inputs/cal/mistral-MIX-1031.jsonl",
+   "sha256": "30d566f7d7768ed051d239dcd7414c3e7746285dcd7f8ff15860136d555f0a05"
+  },
+  "mistral-MIX-1201": {
+   "path": "NLP-Quantization-W2Q/work/inputs/cal/mistral-MIX-1201.jsonl",
+   "sha256": "04c94154125408c6f207540a565d100922f6292efb8e32b5a7a788f96d501e03"
+  }
+ },
+ "questions": {
+  "qwen": {
+   "path": "NLP-Quantization-W2G/work/inputs/eval/qwen.jsonl",
+   "sha256": "53ee1d818f3d2336da92ecebf991933918485149813e159221aeb376a870f170"
+  },
+  "mistral": {
+   "path": "NLP-Quantization-W2G/work/inputs/eval/mistral.jsonl",
+   "sha256": "e61010d1d5fb09c16a2d60cb3cdfca4afdf2fab6ed777060f0119de8a71d75ff"
+  }
+ },
+ "formats": {
+  "path": "NLP-Quantization-W2G/work/inputs/formats.json",
+  "sha256": "187ce13ee4f64f4b919c179f018b367259b43b6eddba88679a6844d217235d21"
+ },
+ "four": {
+  "qwen": {
+   "path": "NLP-Quantization-W2N/work/inputs/four-qwen.jsonl",
+   "sha256": "11ba5b82efaa8373eb2a79afe97f29dbde179e0e3ed925693b18d1cbc8e79c74"
+  },
+  "mistral": {
+   "path": "NLP-Quantization-W2N/work/inputs/four-mistral.jsonl",
+   "sha256": "d96fe3ac84ff83e5416cc7171deab53a47f082bcf59cd8c7945f640ce7e10e2a"
+  }
+ },
+ "belebele": {
+  "source": "facebook/belebele at c8e56b6fb6e58e7000e648ffb8828375ac7c059b, CC BY-SA 4.0",
+  "files": {
+   "eng_Latn.jsonl": "15af884c2b5994fdc71199e79d553a1864b08ce1b31894aa87f6be925a064a31",
+   "vie_Latn.jsonl": "7c93436c0551a0a66f38e2c7ab7386accb23cced283f77300e50164105dbf88c"
+  },
+  "passages_per_set": 96,
+  "counts": {
+   "1": 182,
+   "2": 176,
+   "3": 173,
+   "test": 357
+  },
+  "fresh": [
+   "1",
+   "2",
+   "3"
+  ],
+  "opened": "test",
+  "formats": {
+   "ABCD": {
+    "symbols": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "word": "letter"
+   },
+   "WXYZ": {
+    "symbols": [
+     "W",
+     "X",
+     "Y",
+     "Z"
+    ],
+    "word": "letter"
+   },
+   "1234": {
+    "symbols": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "word": "digit"
+   }
+  },
+  "tokens": {
+   "path": "NLP-Quantization-W2H/work/inputs/formats.json",
+   "sha256": "85b0e9e779600c3a2a0668fb2de557854cf5b4266f57aea437e36a4af82ca1e2"
+  },
+  "eval": {
+   "qwen": {
+    "path": "NLP-Quantization-W2H/work/inputs/eval/qwen.jsonl",
+    "sha256": "c6722d6e69e52e4f4696a2118d2d5ace1b2cf368161c7f8f0f0bb28446897b04"
+   },
+   "mistral": {
+    "path": "NLP-Quantization-W2H/work/inputs/eval/mistral.jsonl",
+    "sha256": "e74fda4824ffebfce0f3c1dc3cceddf8b779569f9ba202035a220d8f16730a1c"
+   }
+  }
+ },
+ "text": {
+  "repo": "allenai/c4",
+  "revision": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+  "license": "ODC-BY 1.0",
+  "min_chars": 3000,
+  "tokens": 2048,
+  "files": {
+   "en": {
+    "path": "NLP-Quantization-W2E/text/c4-validation.00000-of-00008.json.gz",
+    "sha256": "1f25b6af12da84115301d4ee93ea5246c8fea5bb4a2008472794d95b917cc97f"
+   },
+   "vi": {
+    "path": "NLP-Quantization-W2E/text/c4-vi-validation.tfrecord-00000-of-00004.json.gz",
+    "sha256": "8c70ec68145332a139e926dbf0d3d95c46f3fac98b8652441c43d3900697eede"
+   }
+  },
+  "blocks": 128,
+  "batch": 4
+ },
+ "tool": {
+  "package": "auto-round",
+  "scheme": "W2A16",
+  "batch": 8,
+  "seed": 42,
+  "give": {
+   "recipe": "auto-round-best",
+   "alg_configs": "auto_round_v2",
+   "iters": 1000
+  },
+  "want": {
+   "algorithm": "SignRoundV2Config",
+   "iters": 1000,
+   "lr": 0.002
+  }
+ },
+ "versions": {
+  "accelerate": "1.12.0",
+  "huggingface-hub": "0.36.0",
+  "numpy": "2.2.6",
+  "peft": "0.18.0",
+  "pyarrow": "22.0.0",
+  "safetensors": "0.7.0",
+  "tokenizers": "0.22.2",
+  "torch": "2.9.1+cu128",
+  "transformers": "4.57.3",
+  "auto-round": "0.17.0",
+  "datasets": "4.1.1",
+  "dill": "0.4.0",
+  "multiprocess": "0.70.16",
+  "pandas": "3.1.2",
+  "python-dateutil": "4.0.0",
+  "tzdata": "2026.6",
+  "xxhash": "4.1.0",
+  "pydantic": "2.14.4",
+  "pydantic-core": "2.50.5",
+  "annotated-types": "0.9.0",
+  "typing-inspection": "0.4.5",
+  "py-cpuinfo": "9.0.0"
+ },
+ "min_free_gib": 28,
+ "rules": {
+  "gate_stray_at_most": 25.0,
+  "fault_at_least": 10.0,
+  "cured_at_most": 2.0,
+  "margin": 3.0,
+  "gate_joint_at_least": 45.0,
+  "gate_invalid_at_most": 10.0,
+  "lost_at_most": 0.5,
+  "kept_within": 8.0,
+  "hit_gain_at_least": 10.0,
+  "clean_at_most": 2.0,
+  "reading_gain_at_least": 5.0,
+  "text_worse_at_most": 0.05
+ },
+ "groups": [
+  {
+   "name": "first",
+   "when": "readable",
+   "runs": [
+    [
+     "K012",
+     1009
+    ],
+    [
+     "WIDE",
+     1009
+    ]
+   ]
+  },
+  {
+   "name": "rest",
+   "when": "fault",
+   "runs": [
+    [
+     "K012",
+     1031
+    ],
+    [
+     "WIDE",
+     1031
+    ],
+    [
+     "K012",
+     1201
+    ],
+    [
+     "WIDE",
+     1201
+    ]
+   ]
+  },
+  {
+   "name": "mixed",
+   "when": "holds",
+   "runs": [
+    [
+     "MIX",
+     1009
+    ],
+    [
+     "MIX",
+     1031
+    ],
+    [
+     "MIX",
+     1201
+    ]
+   ]
+  }
+ ],
+ "repeat_agreement": 0.995
+}
