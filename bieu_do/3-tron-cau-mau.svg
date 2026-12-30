@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 698" width="1000" height="698" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Trộn thêm câu đọc hiểu vào câu mẫu">
+<desc>JointAcc ở câu đọc hiểu, bản 2 bit, trung bình ba bộ câu mẫu, đơn vị %.</desc>
+<rect width="1000" height="698" rx="10" fill="#FFFFFF"/>
+<text x="28.0" y="38.0" font-size="20" fill="#16232A" text-anchor="start" font-weight="600">Trộn thêm câu đọc hiểu vào câu mẫu</text>
+<text x="28.0" y="62.0" font-size="14" fill="#5B6573" text-anchor="start">JointAcc ở câu đọc hiểu, bản 2 bit, trung bình ba bộ câu mẫu, đơn vị %.</text>
+<line x1="28.0" y1="89.0" x2="50.0" y2="89.0" stroke="#5B6573" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="57.0" y="94.0" font-size="14" fill="#16232A" text-anchor="start">Bản gốc 16 bit</text>
+<rect x="189.4" y="83" width="13" height="13" rx="3" fill="#D9580F"/>
+<text x="209.4" y="94.0" font-size="14" fill="#16232A" text-anchor="start">Nhãn cố định</text>
+<rect x="326.6" y="83" width="13" height="13" rx="3" fill="#1F6FD0"/>
+<text x="346.6" y="94.0" font-size="14" fill="#16232A" text-anchor="start">Xáo nhãn</text>
+<text x="28.0" y="132.0" font-size="15" fill="#16232A" text-anchor="start" font-weight="600">Qwen3-4B, đề dùng A/B/C/D</text>
+<line x1="62.0" y1="344.0" x2="478.0" y2="344.0" stroke="#9AA5AB" stroke-width="1.0"/>
+<text x="55.0" y="348.0" font-size="12" fill="#5B6573" text-anchor="end">0</text>
+<line x1="62.0" y1="299.0" x2="478.0" y2="299.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="55.0" y="303.0" font-size="12" fill="#5B6573" text-anchor="end">25</text>
+<line x1="62.0" y1="254.0" x2="478.0" y2="254.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="55.0" y="258.0" font-size="12" fill="#5B6573" text-anchor="end">50</text>
+<line x1="62.0" y1="209.0" x2="478.0" y2="209.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="55.0" y="213.0" font-size="12" fill="#5B6573" text-anchor="end">75</text>
+<line x1="62.0" y1="164.0" x2="478.0" y2="164.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="55.0" y="168.0" font-size="12" fill="#5B6573" text-anchor="end">100</text>
+<line x1="62.0" y1="195.4" x2="478.0" y2="195.4" stroke="#5B6573" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="478.0" y="188.4" font-size="12.5" fill="#16232A" text-anchor="end" font-weight="600" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">82,6</text>
+<path d="M127.0,344.0 V278.6 Q127.0,274.6 131.0,274.6 H161.0 Q165.0,274.6 165.0,278.6 V344.0 Z" fill="#D9580F"><title>768 câu cặp, nhãn cố định: 38,5%</title></path>
+<text x="146.0" y="268.6" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">38,5</text>
+<path d="M167.0,344.0 V258.2 Q167.0,254.2 171.0,254.2 H201.0 Q205.0,254.2 205.0,258.2 V344.0 Z" fill="#1F6FD0"><title>768 câu cặp, xáo nhãn: 49,9%</title></path>
+<text x="186.0" y="248.2" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">49,9</text>
+<text x="166.0" y="363.0" font-size="13" fill="#16232A" text-anchor="middle">768 câu cặp</text>
+<path d="M335.0,344.0 V215.2 Q335.0,211.2 339.0,211.2 H369.0 Q373.0,211.2 373.0,215.2 V344.0 Z" fill="#D9580F"><title>552 câu cặp + 216 câu đọc hiểu, nhãn cố định: 73,8%</title></path>
+<text x="354.0" y="205.2" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">73,8</text>
+<path d="M375.0,344.0 V216.0 Q375.0,212.0 379.0,212.0 H409.0 Q413.0,212.0 413.0,216.0 V344.0 Z" fill="#1F6FD0"><title>552 câu cặp + 216 câu đọc hiểu, xáo nhãn: 73,4%</title></path>
+<text x="394.0" y="206.0" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">73,4</text>
+<text x="374.0" y="363.0" font-size="13" fill="#16232A" text-anchor="middle">552 câu cặp + 216 câu đọc hiểu</text>
+<text x="522.0" y="132.0" font-size="15" fill="#16232A" text-anchor="start" font-weight="600">Qwen3-4B, đề dùng W/X/Y/Z và 1/2/3/4</text>
+<line x1="556.0" y1="344.0" x2="972.0" y2="344.0" stroke="#9AA5AB" stroke-width="1.0"/>
+<text x="549.0" y="348.0" font-size="12" fill="#5B6573" text-anchor="end">0</text>
+<line x1="556.0" y1="299.0" x2="972.0" y2="299.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="549.0" y="303.0" font-size="12" fill="#5B6573" text-anchor="end">25</text>
+<line x1="556.0" y1="254.0" x2="972.0" y2="254.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="549.0" y="258.0" font-size="12" fill="#5B6573" text-anchor="end">50</text>
+<line x1="556.0" y1="209.0" x2="972.0" y2="209.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="549.0" y="213.0" font-size="12" fill="#5B6573" text-anchor="end">75</text>
+<line x1="556.0" y1="164.0" x2="972.0" y2="164.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="549.0" y="168.0" font-size="12" fill="#5B6573" text-anchor="end">100</text>
+<line x1="556.0" y1="198.7" x2="972.0" y2="198.7" stroke="#5B6573" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="972.0" y="191.7" font-size="12.5" fill="#16232A" text-anchor="end" font-weight="600" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">80,7</text>
+<path d="M621.0,344.0 V344.0 Q621.0,344.0 621.0,344.0 H659.0 Q659.0,344.0 659.0,344.0 V344.0 Z" fill="#D9580F"><title>768 câu cặp, nhãn cố định: 0,0%</title></path>
+<text x="640.0" y="338.0" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0,0</text>
+<path d="M661.0,344.0 V266.2 Q661.0,262.2 665.0,262.2 H695.0 Q699.0,262.2 699.0,266.2 V344.0 Z" fill="#1F6FD0"><title>768 câu cặp, xáo nhãn: 45,4%</title></path>
+<text x="680.0" y="256.2" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">45,4</text>
+<text x="660.0" y="363.0" font-size="13" fill="#16232A" text-anchor="middle">768 câu cặp</text>
+<path d="M829.0,344.0 V344.0 Q829.0,342.8 830.2,342.8 H865.8 Q867.0,342.8 867.0,344.0 V344.0 Z" fill="#D9580F"><title>552 câu cặp + 216 câu đọc hiểu, nhãn cố định: 0,7%</title></path>
+<text x="848.0" y="336.8" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0,7</text>
+<path d="M869.0,344.0 V220.9 Q869.0,216.9 873.0,216.9 H903.0 Q907.0,216.9 907.0,220.9 V344.0 Z" fill="#1F6FD0"><title>552 câu cặp + 216 câu đọc hiểu, xáo nhãn: 70,6%</title></path>
+<text x="888.0" y="210.9" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">70,6</text>
+<text x="868.0" y="363.0" font-size="13" fill="#16232A" text-anchor="middle">552 câu cặp + 216 câu đọc hiểu</text>
+<text x="28.0" y="416.0" font-size="15" fill="#16232A" text-anchor="start" font-weight="600">Mistral-7B, đề dùng A/B/C/D</text>
+<line x1="62.0" y1="628.0" x2="478.0" y2="628.0" stroke="#9AA5AB" stroke-width="1.0"/>
+<text x="55.0" y="632.0" font-size="12" fill="#5B6573" text-anchor="end">0</text>
+<line x1="62.0" y1="583.0" x2="478.0" y2="583.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="55.0" y="587.0" font-size="12" fill="#5B6573" text-anchor="end">25</text>
+<line x1="62.0" y1="538.0" x2="478.0" y2="538.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="55.0" y="542.0" font-size="12" fill="#5B6573" text-anchor="end">50</text>
+<line x1="62.0" y1="493.0" x2="478.0" y2="493.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="55.0" y="497.0" font-size="12" fill="#5B6573" text-anchor="end">75</text>
+<line x1="62.0" y1="448.0" x2="478.0" y2="448.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="55.0" y="452.0" font-size="12" fill="#5B6573" text-anchor="end">100</text>
+<line x1="62.0" y1="529.5" x2="478.0" y2="529.5" stroke="#5B6573" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="478.0" y="522.5" font-size="12.5" fill="#16232A" text-anchor="end" font-weight="600" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">54,7</text>
+<path d="M127.0,628.0 V577.6 Q127.0,573.6 131.0,573.6 H161.0 Q165.0,573.6 165.0,577.6 V628.0 Z" fill="#D9580F"><title>768 câu cặp, nhãn cố định: 30,2%</title></path>
+<text x="146.0" y="567.6" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">30,2</text>
+<path d="M167.0,628.0 V569.2 Q167.0,565.2 171.0,565.2 H201.0 Q205.0,565.2 205.0,569.2 V628.0 Z" fill="#1F6FD0"><title>768 câu cặp, xáo nhãn: 34,9%</title></path>
+<text x="186.0" y="559.2" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">34,9</text>
+<text x="166.0" y="647.0" font-size="13" fill="#16232A" text-anchor="middle">768 câu cặp</text>
+<path d="M335.0,628.0 V544.4 Q335.0,540.4 339.0,540.4 H369.0 Q373.0,540.4 373.0,544.4 V628.0 Z" fill="#D9580F"><title>552 câu cặp + 216 câu đọc hiểu, nhãn cố định: 48,7%</title></path>
+<text x="354.0" y="534.4" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">48,7</text>
+<path d="M375.0,628.0 V549.3 Q375.0,545.3 379.0,545.3 H409.0 Q413.0,545.3 413.0,549.3 V628.0 Z" fill="#1F6FD0"><title>552 câu cặp + 216 câu đọc hiểu, xáo nhãn: 45,9%</title></path>
+<text x="394.0" y="539.3" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">45,9</text>
+<text x="374.0" y="647.0" font-size="13" fill="#16232A" text-anchor="middle">552 câu cặp + 216 câu đọc hiểu</text>
+<text x="522.0" y="416.0" font-size="15" fill="#16232A" text-anchor="start" font-weight="600">Mistral-7B, đề dùng W/X/Y/Z và 1/2/3/4</text>
+<line x1="556.0" y1="628.0" x2="972.0" y2="628.0" stroke="#9AA5AB" stroke-width="1.0"/>
+<text x="549.0" y="632.0" font-size="12" fill="#5B6573" text-anchor="end">0</text>
+<line x1="556.0" y1="583.0" x2="972.0" y2="583.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="549.0" y="587.0" font-size="12" fill="#5B6573" text-anchor="end">25</text>
+<line x1="556.0" y1="538.0" x2="972.0" y2="538.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="549.0" y="542.0" font-size="12" fill="#5B6573" text-anchor="end">50</text>
+<line x1="556.0" y1="493.0" x2="972.0" y2="493.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="549.0" y="497.0" font-size="12" fill="#5B6573" text-anchor="end">75</text>
+<line x1="556.0" y1="448.0" x2="972.0" y2="448.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="549.0" y="452.0" font-size="12" fill="#5B6573" text-anchor="end">100</text>
+<line x1="556.0" y1="522.9" x2="972.0" y2="522.9" stroke="#5B6573" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="972.0" y="515.9" font-size="12.5" fill="#16232A" text-anchor="end" font-weight="600" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">58,4</text>
+<path d="M621.0,628.0 V622.5 Q621.0,618.5 625.0,618.5 H655.0 Q659.0,618.5 659.0,622.5 V628.0 Z" fill="#D9580F"><title>768 câu cặp, nhãn cố định: 5,3%</title></path>
+<text x="640.0" y="612.5" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">5,3</text>
+<path d="M661.0,628.0 V569.7 Q661.0,565.7 665.0,565.7 H695.0 Q699.0,565.7 699.0,569.7 V628.0 Z" fill="#1F6FD0"><title>768 câu cặp, xáo nhãn: 34,6%</title></path>
+<text x="680.0" y="559.7" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">34,6</text>
+<text x="660.0" y="647.0" font-size="13" fill="#16232A" text-anchor="middle">768 câu cặp</text>
+<path d="M829.0,628.0 V593.0 Q829.0,589.0 833.0,589.0 H863.0 Q867.0,589.0 867.0,593.0 V628.0 Z" fill="#D9580F"><title>552 câu cặp + 216 câu đọc hiểu, nhãn cố định: 21,7%</title></path>
+<text x="848.0" y="583.0" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">21,7</text>
+<path d="M869.0,628.0 V543.6 Q869.0,539.6 873.0,539.6 H903.0 Q907.0,539.6 907.0,543.6 V628.0 Z" fill="#1F6FD0"><title>552 câu cặp + 216 câu đọc hiểu, xáo nhãn: 49,1%</title></path>
+<text x="888.0" y="533.6" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">49,1</text>
+<text x="868.0" y="647.0" font-size="13" fill="#16232A" text-anchor="middle">552 câu cặp + 216 câu đọc hiểu</text>
+</svg>

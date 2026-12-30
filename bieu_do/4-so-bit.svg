@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 450" width="1000" height="450" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Nén càng ít thì lỗi càng nhẹ">
+<desc>Qwen3-4B, câu cặp, đề dùng X/Y/Z và 1/2/3. Bản 4 bit mới có một bộ câu mẫu, các bản khác ba bộ. Đơn vị %. Dấu – là không chạy.</desc>
+<rect width="1000" height="450" rx="10" fill="#FFFFFF"/>
+<text x="28.0" y="38.0" font-size="20" fill="#16232A" text-anchor="start" font-weight="600">Nén càng ít thì lỗi càng nhẹ</text>
+<text x="28.0" y="62.0" font-size="14" fill="#5B6573" text-anchor="start">Qwen3-4B, câu cặp, đề dùng X/Y/Z và 1/2/3. Bản 4 bit mới có một bộ câu mẫu, các bản khác ba bộ. Đơn vị %. Dấu – là không chạy.</text>
+<line x1="28.0" y1="89.0" x2="50.0" y2="89.0" stroke="#5B6573" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="57.0" y="94.0" font-size="14" fill="#16232A" text-anchor="start">Bản gốc 16 bit</text>
+<rect x="189.4" y="83" width="13" height="13" rx="3" fill="#D9580F"/>
+<text x="209.4" y="94.0" font-size="14" fill="#16232A" text-anchor="start">Nhãn cố định</text>
+<rect x="326.6" y="83" width="13" height="13" rx="3" fill="#1F6FD0"/>
+<text x="346.6" y="94.0" font-size="14" fill="#16232A" text-anchor="start">Xáo nhãn</text>
+<text x="28.0" y="132.0" font-size="15" fill="#16232A" text-anchor="start" font-weight="600">Trả lời bằng chữ không có trong đề</text>
+<line x1="62.0" y1="404.0" x2="478.0" y2="404.0" stroke="#9AA5AB" stroke-width="1.0"/>
+<text x="55.0" y="408.0" font-size="12" fill="#5B6573" text-anchor="end">0</text>
+<line x1="62.0" y1="344.0" x2="478.0" y2="344.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="55.0" y="348.0" font-size="12" fill="#5B6573" text-anchor="end">25</text>
+<line x1="62.0" y1="284.0" x2="478.0" y2="284.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="55.0" y="288.0" font-size="12" fill="#5B6573" text-anchor="end">50</text>
+<line x1="62.0" y1="224.0" x2="478.0" y2="224.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="55.0" y="228.0" font-size="12" fill="#5B6573" text-anchor="end">75</text>
+<line x1="62.0" y1="164.0" x2="478.0" y2="164.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="55.0" y="168.0" font-size="12" fill="#5B6573" text-anchor="end">100</text>
+<path d="M92.3,404.0 V168.0 Q92.3,164.0 96.3,164.0 H126.3 Q130.3,164.0 130.3,168.0 V404.0 Z" fill="#D9580F"><title>2 bit, nhãn cố định: 100,0%</title></path>
+<text x="111.3" y="158.0" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">100,0</text>
+<path d="M132.3,404.0 V404.0 Q132.3,404.0 132.3,404.0 H170.3 Q170.3,404.0 170.3,404.0 V404.0 Z" fill="#1F6FD0"><title>2 bit, xáo nhãn: 0,0%</title></path>
+<text x="151.3" y="398.0" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0,0</text>
+<text x="131.3" y="423.0" font-size="13" fill="#16232A" text-anchor="middle">2 bit</text>
+<path d="M231.0,404.0 V385.3 Q231.0,381.3 235.0,381.3 H265.0 Q269.0,381.3 269.0,385.3 V404.0 Z" fill="#D9580F"><title>3 bit, nhãn cố định: 9,5%</title></path>
+<text x="250.0" y="375.3" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">9,5</text>
+<path d="M271.0,404.0 V404.0 Q271.0,404.0 271.0,404.0 H309.0 Q309.0,404.0 309.0,404.0 V404.0 Z" fill="#1F6FD0"><title>3 bit, xáo nhãn: 0,0%</title></path>
+<text x="290.0" y="398.0" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0,0</text>
+<text x="270.0" y="423.0" font-size="13" fill="#16232A" text-anchor="middle">3 bit</text>
+<path d="M369.7,404.0 V404.0 Q369.7,404.0 369.7,404.0 H407.7 Q407.7,404.0 407.7,404.0 V404.0 Z" fill="#D9580F"><title>4 bit, nhãn cố định: 0,0%</title></path>
+<text x="388.7" y="398.0" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0,0</text>
+<text x="428.7" y="398.0" font-size="13" fill="#5B6573" text-anchor="middle">–</text>
+<text x="408.7" y="423.0" font-size="13" fill="#16232A" text-anchor="middle">4 bit</text>
+<text x="522.0" y="132.0" font-size="15" fill="#16232A" text-anchor="start" font-weight="600">JointAcc: đúng ở cả hai thứ tiếng</text>
+<line x1="556.0" y1="404.0" x2="972.0" y2="404.0" stroke="#9AA5AB" stroke-width="1.0"/>
+<text x="549.0" y="408.0" font-size="12" fill="#5B6573" text-anchor="end">0</text>
+<line x1="556.0" y1="344.0" x2="972.0" y2="344.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="549.0" y="348.0" font-size="12" fill="#5B6573" text-anchor="end">25</text>
+<line x1="556.0" y1="284.0" x2="972.0" y2="284.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="549.0" y="288.0" font-size="12" fill="#5B6573" text-anchor="end">50</text>
+<line x1="556.0" y1="224.0" x2="972.0" y2="224.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="549.0" y="228.0" font-size="12" fill="#5B6573" text-anchor="end">75</text>
+<line x1="556.0" y1="164.0" x2="972.0" y2="164.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="549.0" y="168.0" font-size="12" fill="#5B6573" text-anchor="end">100</text>
+<line x1="556.0" y1="273.7" x2="972.0" y2="273.7" stroke="#5B6573" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="972.0" y="266.7" font-size="12.5" fill="#16232A" text-anchor="end" font-weight="600" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">54,3</text>
+<path d="M586.3,404.0 V404.0 Q586.3,404.0 586.3,404.0 H624.3 Q624.3,404.0 624.3,404.0 V404.0 Z" fill="#D9580F"><title>2 bit, nhãn cố định: 0,0%</title></path>
+<text x="605.3" y="398.0" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0,0</text>
+<path d="M626.3,404.0 V292.3 Q626.3,288.3 630.3,288.3 H660.3 Q664.3,288.3 664.3,292.3 V404.0 Z" fill="#1F6FD0"><title>2 bit, xáo nhãn: 48,2%</title></path>
+<text x="645.3" y="282.3" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">48,2</text>
+<text x="625.3" y="423.0" font-size="13" fill="#16232A" text-anchor="middle">2 bit</text>
+<path d="M725.0,404.0 V290.8 Q725.0,286.8 729.0,286.8 H759.0 Q763.0,286.8 763.0,290.8 V404.0 Z" fill="#D9580F"><title>3 bit, nhãn cố định: 48,8%</title></path>
+<text x="744.0" y="280.8" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">48,8</text>
+<path d="M765.0,404.0 V281.9 Q765.0,277.9 769.0,277.9 H799.0 Q803.0,277.9 803.0,281.9 V404.0 Z" fill="#1F6FD0"><title>3 bit, xáo nhãn: 52,6%</title></path>
+<text x="784.0" y="271.9" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">52,6</text>
+<text x="764.0" y="423.0" font-size="13" fill="#16232A" text-anchor="middle">3 bit</text>
+<path d="M863.7,404.0 V276.5 Q863.7,272.5 867.7,272.5 H897.7 Q901.7,272.5 901.7,276.5 V404.0 Z" fill="#D9580F"><title>4 bit, nhãn cố định: 54,8%</title></path>
+<text x="882.7" y="266.5" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">54,8</text>
+<text x="922.7" y="398.0" font-size="13" fill="#5B6573" text-anchor="middle">–</text>
+<text x="902.7" y="423.0" font-size="13" fill="#16232A" text-anchor="middle">4 bit</text>
+</svg>
