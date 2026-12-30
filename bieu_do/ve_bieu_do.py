@@ -22,6 +22,7 @@ FONT = "Segoe UI, Roboto, Helvetica, Arial, sans-serif"
 MODELS = [
     ("Qwen3-4B", "W2P", {"bits": ("2", "16")}),
     ("Mistral-7B", "W2Q", {}),
+    ("Llama-SEA-LION-8B", "W2R", {}),
 ]
 NEW_PAIR, NEW_FOUR = ("XYZ", "123"), ("WXYZ", "1234")
 
@@ -147,7 +148,7 @@ def draw_answer_d(models):
 
 
 def draw_mixed(models):
-    p = Picture(1000, 130 + 284 * len(models), "Trộn thêm câu đọc hiểu vào câu mẫu", "JointAcc ở câu đọc hiểu, bản 2 bit, trung bình ba bộ câu mẫu, đơn vị %.")
+    p = Picture(1000, 130 + 284 * len(models), "Trộn thêm câu đọc hiểu vào câu mẫu", "JointAcc ở câu đọc hiểu, bản 2 bit, trung bình ba bộ câu mẫu, đơn vị %. Dấu – là không chạy.")
     p.legend(94, [("Bản gốc 16 bit", ORIGINAL, True), ("Nhãn cố định", FIXED, False), ("Xáo nhãn", SHUFFLED, False)])
     for i, (name, package, where) in enumerate(models):
         for j, (title, symbols) in enumerate((("đề dùng A/B/C/D", ("ABCD",)), ("đề dùng W/X/Y/Z và 1/2/3/4", NEW_FOUR))):

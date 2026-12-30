@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 698" width="1000" height="698" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Trộn thêm câu đọc hiểu vào câu mẫu">
-<desc>JointAcc ở câu đọc hiểu, bản 2 bit, trung bình ba bộ câu mẫu, đơn vị %.</desc>
-<rect width="1000" height="698" rx="10" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 982" width="1000" height="982" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Trộn thêm câu đọc hiểu vào câu mẫu">
+<desc>JointAcc ở câu đọc hiểu, bản 2 bit, trung bình ba bộ câu mẫu, đơn vị %. Dấu – là không chạy.</desc>
+<rect width="1000" height="982" rx="10" fill="#FFFFFF"/>
 <text x="28.0" y="38.0" font-size="20" fill="#16232A" text-anchor="start" font-weight="600">Trộn thêm câu đọc hiểu vào câu mẫu</text>
-<text x="28.0" y="62.0" font-size="14" fill="#5B6573" text-anchor="start">JointAcc ở câu đọc hiểu, bản 2 bit, trung bình ba bộ câu mẫu, đơn vị %.</text>
+<text x="28.0" y="62.0" font-size="14" fill="#5B6573" text-anchor="start">JointAcc ở câu đọc hiểu, bản 2 bit, trung bình ba bộ câu mẫu, đơn vị %. Dấu – là không chạy.</text>
 <line x1="28.0" y1="89.0" x2="50.0" y2="89.0" stroke="#5B6573" stroke-width="2" stroke-dasharray="5 4"/>
 <text x="57.0" y="94.0" font-size="14" fill="#16232A" text-anchor="start">Bản gốc 16 bit</text>
 <rect x="189.4" y="83" width="13" height="13" rx="3" fill="#D9580F"/>
@@ -101,4 +101,48 @@
 <path d="M869.0,628.0 V543.6 Q869.0,539.6 873.0,539.6 H903.0 Q907.0,539.6 907.0,543.6 V628.0 Z" fill="#1F6FD0"><title>552 câu cặp + 216 câu đọc hiểu, xáo nhãn: 49,1%</title></path>
 <text x="888.0" y="533.6" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">49,1</text>
 <text x="868.0" y="647.0" font-size="13" fill="#16232A" text-anchor="middle">552 câu cặp + 216 câu đọc hiểu</text>
+<text x="28.0" y="700.0" font-size="15" fill="#16232A" text-anchor="start" font-weight="600">Llama-SEA-LION-8B, đề dùng A/B/C/D</text>
+<line x1="62.0" y1="912.0" x2="478.0" y2="912.0" stroke="#9AA5AB" stroke-width="1.0"/>
+<text x="55.0" y="916.0" font-size="12" fill="#5B6573" text-anchor="end">0</text>
+<line x1="62.0" y1="867.0" x2="478.0" y2="867.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="55.0" y="871.0" font-size="12" fill="#5B6573" text-anchor="end">25</text>
+<line x1="62.0" y1="822.0" x2="478.0" y2="822.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="55.0" y="826.0" font-size="12" fill="#5B6573" text-anchor="end">50</text>
+<line x1="62.0" y1="777.0" x2="478.0" y2="777.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="55.0" y="781.0" font-size="12" fill="#5B6573" text-anchor="end">75</text>
+<line x1="62.0" y1="732.0" x2="478.0" y2="732.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="55.0" y="736.0" font-size="12" fill="#5B6573" text-anchor="end">100</text>
+<line x1="62.0" y1="769.3" x2="478.0" y2="769.3" stroke="#5B6573" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="478.0" y="762.3" font-size="12.5" fill="#16232A" text-anchor="end" font-weight="600" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">79,3</text>
+<path d="M127.0,912.0 V862.2 Q127.0,858.2 131.0,858.2 H161.0 Q165.0,858.2 165.0,862.2 V912.0 Z" fill="#D9580F"><title>768 câu cặp, nhãn cố định: 29,9%</title></path>
+<text x="146.0" y="852.2" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">29,9</text>
+<path d="M167.0,912.0 V850.6 Q167.0,846.6 171.0,846.6 H201.0 Q205.0,846.6 205.0,850.6 V912.0 Z" fill="#1F6FD0"><title>768 câu cặp, xáo nhãn: 36,3%</title></path>
+<text x="186.0" y="840.6" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">36,3</text>
+<text x="166.0" y="931.0" font-size="13" fill="#16232A" text-anchor="middle">768 câu cặp</text>
+<text x="354.0" y="906.0" font-size="13" fill="#5B6573" text-anchor="middle">–</text>
+<path d="M375.0,912.0 V801.5 Q375.0,797.5 379.0,797.5 H409.0 Q413.0,797.5 413.0,801.5 V912.0 Z" fill="#1F6FD0"><title>552 câu cặp + 216 câu đọc hiểu, xáo nhãn: 63,6%</title></path>
+<text x="394.0" y="791.5" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">63,6</text>
+<text x="374.0" y="931.0" font-size="13" fill="#16232A" text-anchor="middle">552 câu cặp + 216 câu đọc hiểu</text>
+<text x="522.0" y="700.0" font-size="15" fill="#16232A" text-anchor="start" font-weight="600">Llama-SEA-LION-8B, đề dùng W/X/Y/Z và 1/2/3/4</text>
+<line x1="556.0" y1="912.0" x2="972.0" y2="912.0" stroke="#9AA5AB" stroke-width="1.0"/>
+<text x="549.0" y="916.0" font-size="12" fill="#5B6573" text-anchor="end">0</text>
+<line x1="556.0" y1="867.0" x2="972.0" y2="867.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="549.0" y="871.0" font-size="12" fill="#5B6573" text-anchor="end">25</text>
+<line x1="556.0" y1="822.0" x2="972.0" y2="822.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="549.0" y="826.0" font-size="12" fill="#5B6573" text-anchor="end">50</text>
+<line x1="556.0" y1="777.0" x2="972.0" y2="777.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="549.0" y="781.0" font-size="12" fill="#5B6573" text-anchor="end">75</text>
+<line x1="556.0" y1="732.0" x2="972.0" y2="732.0" stroke="#E3E8EA" stroke-width="1.0"/>
+<text x="549.0" y="736.0" font-size="12" fill="#5B6573" text-anchor="end">100</text>
+<line x1="556.0" y1="772.2" x2="972.0" y2="772.2" stroke="#5B6573" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="972.0" y="765.2" font-size="12.5" fill="#16232A" text-anchor="end" font-weight="600" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">77,7</text>
+<path d="M621.0,912.0 V912.0 Q621.0,909.1 623.9,909.1 H656.1 Q659.0,909.1 659.0,912.0 V912.0 Z" fill="#D9580F"><title>768 câu cặp, nhãn cố định: 1,6%</title></path>
+<text x="640.0" y="903.1" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1,6</text>
+<path d="M661.0,912.0 V861.8 Q661.0,857.8 665.0,857.8 H695.0 Q699.0,857.8 699.0,861.8 V912.0 Z" fill="#1F6FD0"><title>768 câu cặp, xáo nhãn: 30,1%</title></path>
+<text x="680.0" y="851.8" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">30,1</text>
+<text x="660.0" y="931.0" font-size="13" fill="#16232A" text-anchor="middle">768 câu cặp</text>
+<text x="848.0" y="906.0" font-size="13" fill="#5B6573" text-anchor="middle">–</text>
+<path d="M869.0,912.0 V807.8 Q869.0,803.8 873.0,803.8 H903.0 Q907.0,803.8 907.0,807.8 V912.0 Z" fill="#1F6FD0"><title>552 câu cặp + 216 câu đọc hiểu, xáo nhãn: 60,1%</title></path>
+<text x="888.0" y="797.8" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">60,1</text>
+<text x="868.0" y="931.0" font-size="13" fill="#16232A" text-anchor="middle">552 câu cặp + 216 câu đọc hiểu</text>
 </svg>

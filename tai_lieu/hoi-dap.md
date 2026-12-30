@@ -6,13 +6,15 @@ Những câu hỏi dễ gặp nhất về bài này. Cuối mỗi câu trả l�
 
 **Có phải lỗi do mã của nhóm không?** Không. AutoRound là công cụ chính thức của Intel, nhóm dùng nguyên bản phát hành và đúng công thức nó khuyên dùng cho 2 bit, và nó cũng bị. (Trang D1)
 
-**Có phải chỉ một mô hình bị không?** Không. Nén bằng AutoRound theo cách thường làm, cả hai mô hình công khai đã thử đều viết nhầm chữ khi đề dùng ký hiệu mới: Qwen3-4B ở 100% số câu, Mistral-7B ở 99,8%. (Trang 14)
+**Có phải chỉ một mô hình bị không?** Không. Nén bằng AutoRound theo cách thường làm, cả ba mô hình công khai đã thử đều viết nhầm chữ khi đề dùng ký hiệu mới: Qwen3-4B và Llama-SEA-LION-8B ở 100% số câu, Mistral-7B ở 99,8%. (Trang 14; Llama không có trên slide, xem [W2R](../ket_qua/W2R.md))
+
+**Llama ở đây có phải bản của Meta không?** Không. Đây là Llama-SEA-LION-v3-8B-IT của AI Singapore, dựng trên Llama 3.1 8B và học thêm các tiếng Đông Nam Á, trong đó có tiếng Việt. Xáo nhãn đưa tỷ lệ nhầm chữ từ 100% về 0%, nhưng bản xáo câu cặp còn chọn D ít: 15,0% số câu, bản gốc 24,6%. Trộn thêm câu đọc hiểu thì lên 22,3%. Xem [báo cáo W2R](../ket_qua/W2R.md).
 
 **Vì sao nhóm dùng LoaQ-R để tìm nguyên nhân rồi mới thử AutoRound?** Nhóm phát hiện lỗi khi chạy LoaQ-R nên giữ nguyên cách nén để kiểm tra xem chữ viết nhầm có đổi theo chữ trong câu mẫu hay không. Với Mistral-7B, khi nhóm thay A/B/C bằng K/P/R, mô hình viết K, P hoặc R ở 37,2% số câu và không còn viết A, B hoặc C. Sau đó nhóm dùng AutoRound của Intel để kiểm tra xem lỗi và tác dụng của xáo nhãn có xuất hiện trên một công cụ độc lập hay không. Phép đối chứng K/P/R ở trang 6 dùng LoaQ-R, còn kết quả ở trang 14 dùng AutoRound. Xem [báo cáo W2G](../ket_qua/W2G.md) và [kết quả AutoRound](../ket_qua/README.md). (Trang 6, 14, D1)
 
 **Thuật toán nén nào cũng bị sao?** Với GPTAQ-R, tỷ lệ nhầm chữ là 0,6% trên Qwen3-4B và 4,3% trên Mistral-7B. Với GPTQ, hai tỷ lệ tương ứng là 15,4% và 0%. Bảng ở trang D5 tổng hợp kết quả từ nhiều gói. [Báo cáo W2G](../ket_qua/W2G.md) giải thích nguồn số liệu ở mục 4. (Trang D5, D17)
 
-**Bình thường ai đổi A/B/C thành X/Y/Z?** Ký hiệu lạ chỉ là cách đo. Lỗi gặp cả khi hỏi A/B/C/D bình thường: bản nén theo cách thường làm không chọn D lần nào trên Qwen3-4B và chỉ chọn 2 lần trên Mistral-7B, trong 6.372 câu trả lời của mỗi mô hình, dù D đúng ở một phần tư số câu. Bảo Qwen3-4B trả lời yes, maybe hoặc no thì nó cũng trả lời lạc ở 100% số câu. (Trang D12)
+**Bình thường ai đổi A/B/C thành X/Y/Z?** Ký hiệu lạ chỉ là cách đo. Lỗi gặp cả khi hỏi A/B/C/D bình thường: bản nén theo cách thường làm không chọn D lần nào trên Qwen3-4B, chỉ chọn 2 lần trên Mistral-7B và 4 lần trên Llama-SEA-LION-8B, trong 6.372 câu trả lời của mỗi mô hình, dù D đúng ở một phần tư số câu. Bảo Qwen3-4B trả lời yes, maybe hoặc no thì nó cũng trả lời lạc ở 100% số câu. (Trang D12)
 
 **Câu mẫu không có chữ D thì bỏ D là đương nhiên chứ?** Đó chính là điều bài này muốn chỉ ra. Câu mẫu không dạy mô hình điều gì, chỉ giúp thuật toán chọn cách làm tròn. Bản gốc dùng tốt cả bốn chữ, và công cụ nén không hề báo là một chữ đã mất. Câu mẫu xáo nhãn cũng chỉ có ba đáp án mỗi câu, nhưng ký hiệu thay đổi nên bản nén chọn D trở lại. (Trang D2)
 
@@ -26,7 +28,7 @@ Những câu hỏi dễ gặp nhất về bài này. Cuối mỗi câu trả l�
 
 **Trộn nhiều loại câu mẫu là hết lỗi chứ?** Khi trộn thêm câu đọc hiểu và giữ nhãn cố định, JointAcc của Qwen3-4B đạt 73,8% với đề A/B/C/D nhưng chỉ còn 0,7% khi đề đổi ký hiệu. Nếu vừa trộn vừa xáo nhãn, hai con số lần lượt là 73,4% và 70,6%. Thí nghiệm W2Q trên Mistral-7B cũng cho thấy JointAcc khi đổi ký hiệu tăng từ 21,7% lên 49,1%. Bảng W2P trên slide trình bày riêng kết quả Qwen3-4B. (Trang 16, D16)
 
-**Xáo nhãn có mất gì không?** Có, một ít. Nếu đề đọc hiểu luôn là A/B/C/D thì bản xáo nhãn kém bản giữ chữ quen 0,4 điểm trên Qwen3-4B và 2,7 điểm trên Mistral-7B. Trên văn bản web thì không kém đi, đo trên Mistral-7B. (Trang D13, D16)
+**Xáo nhãn có mất gì không?** Có, một ít. Nếu đề đọc hiểu luôn là A/B/C/D thì bản xáo nhãn kém bản giữ chữ quen 0,4 điểm trên Qwen3-4B và 2,7 điểm trên Mistral-7B. Trên văn bản web thì không kém đi, đo trên Mistral-7B và Llama-SEA-LION-8B. (Trang D13, D16)
 
 **Đề vẫn dùng A/B/C thì xáo nhãn có hại không?** Ở câu cặp thì không, còn đúng thêm một ít: 4,1 điểm [3,1; 5,1] trên Qwen3-4B và 4,3 điểm [1,8; 6,8] trên Mistral-7B. (Trang D15)
 

@@ -3,8 +3,8 @@
     python -m unittest discover tests
 
 Lớp Slide đọc tệp slide/Slide-xao-nhan.tex, tính lại từng con số từ ket_qua/bang rồi so theo đúng thứ tự trên trang.
-Lớp Numbers làm như vậy với các bảng trong ket_qua/README.md, ket_qua/W2G.md, ket_qua/W2Q.md và các mức tăng, giảm
-viết trong câu, kèm khoảng tin cậy 95%. Gõ nhầm một chữ số là kiểm thử báo lỗi. Lớp Links kiểm mọi liên kết giữa các tệp.
+Lớp Numbers làm như vậy với các bảng trong ket_qua/README.md, ket_qua/W2G.md, ket_qua/W2Q.md, ket_qua/W2R.md và các mức
+tăng, giảm viết trong câu, kèm khoảng tin cậy 95%. Gõ nhầm một chữ số là kiểm thử báo lỗi. Lớp Links kiểm mọi liên kết giữa các tệp.
 Ngưỡng và dự đoán ghi trước thì không tính lại được từ bảng, xem PROTOCOL.md của từng gói.
 Tệp hoặc bảng nào chưa có trong kho thì phần đó được bỏ qua và ghi rõ lý do.
 """
@@ -24,7 +24,8 @@ NEW_PAIR, NEW_FOUR = ("XYZ", "123"), ("WXYZ", "1234")  # ký hiệu không có t
 # Gói có đủ bảng 2 bit của từng mô hình, và điều kiện để lấy đúng các hàng 2 bit
 QWEN = ("W2P", {"bits": ("2", "16")})
 MISTRAL = ("W2Q", {})
-MODELS = (("Qwen3-4B", QWEN), ("Mistral-7B", MISTRAL))
+LLAMA = ("W2R", {})  # không có trên slide
+MODELS = (("Qwen3-4B", QWEN), ("Mistral-7B", MISTRAL), ("Llama-SEA-LION-8B", LLAMA))
 PUBLIC = ("pubqwen", "pubmistral")  # tên hai mô hình công khai trong bảng của các gói cũ
 
 
@@ -346,13 +347,21 @@ class Numbers(unittest.TestCase):
         self.assertEqual(count, 2)
         self.says(self.text("ket_qua/README.md"), f"chọn {count} lần (Mistral-7B)")
 
+    def test_llama_chose_d_four_times(self):
+        """Như trên, cho mô hình thứ ba."""
+        rows = pick(table("W2R", "four"), calibration="K012", symbols="ABCD")
+        self.assertCountEqual([r["seed"] for r in rows], ["1009", "1031", "1201"])
+        self.assertEqual(sum(round(float(r["chosen4"]) * 531 * 2 * 2 / 100) for r in rows), 4)
+        self.says(self.text("ket_qua/README.md"), "chọn 4 lần (Llama-SEA-LION-8B)")
+
     def test_mixed(self):
         """Mục 3: trộn hai loại câu mẫu."""
         rows = self.page("ket_qua/README.md")
         for label, arm in self.MIXED:
             self.check(rows, (label,), four_measures(QWEN, arm))
-            if any(r[:2] == ["Mistral-7B", label] for r in rows):
-                self.check(rows, ("Mistral-7B", label), four_measures(MISTRAL, arm))
+            for name, source in MODELS[1:]:
+                if (source, arm) != (LLAMA, "MIXFIX"):  # lượt này không chạy trên Llama
+                    self.check(rows, (name, label), four_measures(source, arm))
 
     def test_bits(self):
         """Mục 3: nén 2, 3 và 4 bit."""
@@ -423,6 +432,19 @@ class Numbers(unittest.TestCase):
             self.check(rows, (label,), [change(source, name, column, "MIX", "MIXFIX", symbols) for source in (MISTRAL, QWEN)])
         self.says(text, "đọc hiểu A/B/C/D " + change(MISTRAL, "four", "free", "MIX", "WIDE", FOUR),
                   "đọc hiểu " + change(MISTRAL, "four", "free", "MIX", "MIXFIX", NEW_FOUR), "câu cặp " + change(MISTRAL, "nli", "free", "MIX", "MIXFIX", NEW_PAIR))
+
+    def test_llama_report(self):
+        """ket_qua/W2R.md: mô hình thứ ba, thuộc họ Llama."""
+        text, rows = self.text("ket_qua/W2R.md"), self.page("ket_qua/W2R.md")
+        for label, arm in (("Bản gốc 16 bit", "BF16"), ("2 bit, câu cặp, chữ cố định", "K012"), ("2 bit, câu cặp, xáo nhãn", "WIDE"), ("2 bit, trộn hai loại, xáo nhãn", "MIX")):
+            self.check(rows, (label,), four_measures(LLAMA, arm))
+            self.check(rows, (label,), [average(LLAMA, "nli", "wrong", arm, NEW_PAIR), average(LLAMA, "nli", "invalid", arm, NEW_PAIR), average(LLAMA, "four", "invalid", arm, NEW_FOUR),
+                                        average(LLAMA, "four", "chosen4", arm, FOUR), average(LLAMA, "four", "right4", arm, FOUR)])
+            self.check(rows, (label,), [text_loss(LLAMA, x, arm) for x in ("en", "vi")], digits=2)
+        gain = change(LLAMA, "nli", "free", "WIDE", "K012", PAIR)
+        self.says(text, "ký hiệu mới " + change(LLAMA, "nli", "free", "WIDE", "K012", NEW_PAIR), "hỏi bằng chính A/B/C vẫn " + gain,
+                  "đọc hiểu A/B/C/D " + change(LLAMA, "four", "free", "MIX", "WIDE", FOUR))
+        self.says(self.text("ket_qua/README.md"), gain.replace("+", "").replace(" [", " điểm [") + " trên Llama-SEA-LION-8B")
 
 
 class Links(unittest.TestCase):

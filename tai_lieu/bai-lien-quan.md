@@ -41,4 +41,4 @@ Các bài ở mục này đổi nguồn, ngôn ngữ, loại bài hoặc cách c
 
 1. Chỉ ra một lỗi cụ thể: câu mẫu trắc nghiệm có ký hiệu cố định làm bản nén 2 bit viết ký hiệu của câu mẫu thay vì ký hiệu của đề, và bỏ quên đáp án không có trong câu mẫu.
 2. Chỉ ra cách chấm ép chọn không thấy lỗi này.
-3. Đưa ra cách chữa không cần thêm dữ liệu, đáp án hay thời gian nén, và kiểm trên hai mô hình công khai bằng công cụ chính thức.
+3. Đưa ra cách chữa không cần thêm dữ liệu, đáp án hay thời gian nén, và kiểm trên ba mô hình công khai bằng công cụ chính thức.

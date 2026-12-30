@@ -16,7 +16,7 @@ Dành cho người chưa biết gì về nén mô hình ngôn ngữ. Đọc hế
 - **Bối cảnh.** Mô hình ngôn ngữ rất nặng, nên người ta nén lại để chạy được trên máy nhỏ hơn. Bài này xét mức nén mạnh: mỗi trọng số chỉ còn 2 bit, tức chỉ còn 4 giá trị.
 - **Lỗi.** Thuật toán nén cần xem trước vài trăm câu mẫu. Nếu câu mẫu nào cũng dùng đáp án A, B, C thì mô hình nén xong cứ viết A, B, C, kể cả khi đề cho X, Y, Z.
 - **Cách chữa: xáo nhãn.** Mỗi câu mẫu dùng ba ký hiệu khác nhau, và thứ tự nghĩa của ba ký hiệu cũng thay đổi.
-- **Kết quả.** Khi nén bằng AutoRound 2 bit với 1.000 bước và dùng nhãn cố định, Qwen3-4B viết nhầm chữ ở 100% số câu, Mistral-7B ở 99,8% trên đề X/Y/Z và 1/2/3. Sau khi xáo nhãn, tỷ lệ này về 0% trên cả hai mô hình. Cả hai cách đều dùng 768 câu mẫu mỗi lượt.
+- **Kết quả.** Khi nén bằng AutoRound 2 bit với 1.000 bước và dùng nhãn cố định, Qwen3-4B và Llama-SEA-LION-8B viết nhầm chữ ở 100% số câu, Mistral-7B ở 99,8% trên đề X/Y/Z và 1/2/3. Sau khi xáo nhãn, tỷ lệ này về 0% trên cả ba mô hình. Cả hai cách đều dùng 768 câu mẫu mỗi lượt.
 - **Còn thiếu.** Mô hình nén vẫn trả lời kém bản gốc, nhất là ở câu đọc hiểu.
 
 ## 2. Năm khái niệm cần biết
@@ -72,8 +72,8 @@ Có hai cách đọc câu trả lời:
 Ba điều cần nắm:
 
 1. **Chữ viết nhầm thay đổi theo câu mẫu.** Trong [thí nghiệm W2G](../ket_qua/W2G.md), nhóm nén Mistral-7B bằng LoaQ-R và giữ nguyên đề kiểm tra. Khi thay A/B/C trong câu mẫu bằng K/P/R, mô hình viết K, P hoặc R ở 37,2% số câu và không lần nào viết A, B hoặc C.
-2. **Không đổi ký hiệu cũng gặp lỗi.** Hỏi câu bốn đáp án A/B/C/D bình thường, bản nén theo cách thường làm gần như không bao giờ chọn D: 0 lần trên Qwen3-4B và 2 lần trên Mistral-7B, trong 6.372 câu trả lời của mỗi mô hình, dù D đúng ở một phần tư số câu.
-3. **Ép chọn có thể che mất lỗi.** Giả sử đề cho X, Y, Z và đáp án đúng là Z. Mô hình cho C điểm cao nhất, tiếp theo là Z. Nếu chỉ xét X, Y, Z thì câu này vẫn được tính đúng, dù khi tự trả lời mô hình sẽ viết C. Với nhãn cố định và đề dùng ký hiệu mới, JointAcc khi tự viết làm tròn đến một chữ số thập phân là 0,0% ở cả hai mô hình. Khi ép chọn, JointAcc đạt 40,7% trên Qwen3-4B và 38,7% trên Mistral-7B.
+2. **Không đổi ký hiệu cũng gặp lỗi.** Hỏi câu bốn đáp án A/B/C/D bình thường, bản nén theo cách thường làm gần như không bao giờ chọn D: 0 lần trên Qwen3-4B, 2 lần trên Mistral-7B và 4 lần trên Llama-SEA-LION-8B, trong 6.372 câu trả lời của mỗi mô hình, dù D đúng ở một phần tư số câu.
+3. **Ép chọn có thể che mất lỗi.** Giả sử đề cho X, Y, Z và đáp án đúng là Z. Mô hình cho C điểm cao nhất, tiếp theo là Z. Nếu chỉ xét X, Y, Z thì câu này vẫn được tính đúng, dù khi tự trả lời mô hình sẽ viết C. Với nhãn cố định và đề dùng ký hiệu mới, JointAcc khi tự viết làm tròn đến một chữ số thập phân là 0,0% ở cả ba mô hình. Khi ép chọn, JointAcc đạt 40,7% trên Qwen3-4B, 38,7% trên Mistral-7B và 36,9% trên Llama-SEA-LION-8B.
 
 ## 5. Cách chữa: xáo nhãn
 
@@ -98,10 +98,10 @@ Vẫn đúng các câu cũ, vẫn 768 câu, không cần đáp án và không ph
 
 Có thể nhìn thẳng vào bên trong mô hình. Lấy hai câu hỏi chỉ khác nhau một thứ, đo xem tín hiệu bên trong khác nhau bao nhiêu, mức của bản gốc là 100%:
 
-| Phần còn giữ được: cách thường làm → xáo nhãn | Qwen3-4B | Mistral-7B |
-|---|---|---|
-| Chỉ đổi chữ đáp án | 8% → 76% | 13% → 82% |
-| Chỉ đổi nội dung câu | 76% → 67% | 80% → 72% |
+| Phần còn giữ được: cách thường làm → xáo nhãn | Qwen3-4B | Mistral-7B | Llama-SEA-LION-8B |
+|---|---|---|---|
+| Chỉ đổi chữ đáp án | 8% → 76% | 13% → 82% | 35% → 82% |
+| Chỉ đổi nội dung câu | 76% → 67% | 80% → 72% | 71% → 57% |
 
 Cách thường làm giữ được nội dung nhưng mất phần nhìn xem đề cho chữ nào. Xáo nhãn trả lại phần nhìn chữ, đổi lại phần nội dung giảm một ít. Phép đo này giúp hiểu lỗi, nhưng không dùng để báo trước lỗi được.
 
@@ -119,7 +119,8 @@ Mỗi phép so sánh chỉ khác nhau đúng một thứ là câu mẫu. Mô hì
 |---|---|
 | Qwen3-4B | Mô hình công khai của Alibaba, bản Qwen3-4B-Instruct-2507 |
 | Mistral-7B | Mô hình công khai của Mistral AI, bản Mistral-7B-Instruct-v0.3 |
-| Qwen, Mistral của nhóm | Hai mô hình trên, được nhóm tinh chỉnh thêm cho bài câu cặp Anh–Việt |
+| Llama-SEA-LION-8B | Mô hình công khai của AI Singapore, bản Llama-SEA-LION-v3-8B-IT, dựng trên Llama 3.1 8B và học thêm các tiếng Đông Nam Á |
+| Qwen, Mistral của nhóm | Hai mô hình đầu, được nhóm tinh chỉnh thêm cho bài câu cặp Anh–Việt |
 
 | Thuật toán nén | Là gì |
 |---|---|

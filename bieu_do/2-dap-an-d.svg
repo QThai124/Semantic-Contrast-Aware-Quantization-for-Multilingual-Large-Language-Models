@@ -20,20 +20,27 @@
 <text x="55.0" y="228.0" font-size="12" fill="#5B6573" text-anchor="end">75</text>
 <line x1="62.0" y1="164.0" x2="478.0" y2="164.0" stroke="#E3E8EA" stroke-width="1.0"/>
 <text x="55.0" y="168.0" font-size="12" fill="#5B6573" text-anchor="end">100</text>
-<path d="M107.0,404.0 V343.8 Q107.0,339.8 111.0,339.8 H141.0 Q145.0,339.8 145.0,343.8 V404.0 Z" fill="#5B6573"><title>Qwen3-4B, Bản gốc 16 bit: 26,7%</title></path>
-<text x="126.0" y="333.8" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">26,7</text>
-<path d="M147.0,404.0 V404.0 Q147.0,404.0 147.0,404.0 H185.0 Q185.0,404.0 185.0,404.0 V404.0 Z" fill="#D9580F"><title>Qwen3-4B, 2 bit, nhãn cố định: 0,0%</title></path>
-<text x="166.0" y="398.0" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0,0</text>
-<path d="M187.0,404.0 V316.8 Q187.0,312.8 191.0,312.8 H221.0 Q225.0,312.8 225.0,316.8 V404.0 Z" fill="#1F6FD0"><title>Qwen3-4B, 2 bit, xáo nhãn: 38,0%</title></path>
-<text x="206.0" y="306.8" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">38,0</text>
-<text x="166.0" y="423.0" font-size="13" fill="#16232A" text-anchor="middle">Qwen3-4B</text>
-<path d="M315.0,404.0 V343.8 Q315.0,339.8 319.0,339.8 H349.0 Q353.0,339.8 353.0,343.8 V404.0 Z" fill="#5B6573"><title>Mistral-7B, Bản gốc 16 bit: 26,7%</title></path>
-<text x="334.0" y="333.8" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">26,7</text>
-<path d="M355.0,404.0 V404.0 Q355.0,403.9 355.1,403.9 H392.9 Q393.0,403.9 393.0,404.0 V404.0 Z" fill="#D9580F"><title>Mistral-7B, 2 bit, nhãn cố định: 0,0%</title></path>
-<text x="374.0" y="397.9" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0,0</text>
-<path d="M395.0,404.0 V349.5 Q395.0,345.5 399.0,345.5 H429.0 Q433.0,345.5 433.0,349.5 V404.0 Z" fill="#1F6FD0"><title>Mistral-7B, 2 bit, xáo nhãn: 24,4%</title></path>
-<text x="414.0" y="339.5" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">24,4</text>
-<text x="374.0" y="423.0" font-size="13" fill="#16232A" text-anchor="middle">Mistral-7B</text>
+<path d="M76.0,404.0 V343.8 Q76.0,339.8 80.0,339.8 H107.6 Q111.6,339.8 111.6,343.8 V404.0 Z" fill="#5B6573"><title>Qwen3-4B, Bản gốc 16 bit: 26,7%</title></path>
+<text x="93.8" y="333.8" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">26,7</text>
+<path d="M113.6,404.0 V404.0 Q113.6,404.0 113.6,404.0 H149.1 Q149.1,404.0 149.1,404.0 V404.0 Z" fill="#D9580F"><title>Qwen3-4B, 2 bit, nhãn cố định: 0,0%</title></path>
+<text x="131.3" y="398.0" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0,0</text>
+<path d="M151.1,404.0 V316.8 Q151.1,312.8 155.1,312.8 H182.7 Q186.7,312.8 186.7,316.8 V404.0 Z" fill="#1F6FD0"><title>Qwen3-4B, 2 bit, xáo nhãn: 38,0%</title></path>
+<text x="168.9" y="306.8" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">38,0</text>
+<text x="131.3" y="423.0" font-size="13" fill="#16232A" text-anchor="middle">Qwen3-4B</text>
+<path d="M214.7,404.0 V343.8 Q214.7,339.8 218.7,339.8 H246.2 Q250.2,339.8 250.2,343.8 V404.0 Z" fill="#5B6573"><title>Mistral-7B, Bản gốc 16 bit: 26,7%</title></path>
+<text x="232.4" y="333.8" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">26,7</text>
+<path d="M252.2,404.0 V404.0 Q252.2,403.9 252.3,403.9 H287.7 Q287.8,403.9 287.8,404.0 V404.0 Z" fill="#D9580F"><title>Mistral-7B, 2 bit, nhãn cố định: 0,0%</title></path>
+<text x="270.0" y="397.9" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0,0</text>
+<path d="M289.8,404.0 V349.5 Q289.8,345.5 293.8,345.5 H321.3 Q325.3,345.5 325.3,349.5 V404.0 Z" fill="#1F6FD0"><title>Mistral-7B, 2 bit, xáo nhãn: 24,4%</title></path>
+<text x="307.6" y="339.5" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">24,4</text>
+<text x="270.0" y="423.0" font-size="13" fill="#16232A" text-anchor="middle">Mistral-7B</text>
+<path d="M353.3,404.0 V349.0 Q353.3,345.0 357.3,345.0 H384.9 Q388.9,345.0 388.9,349.0 V404.0 Z" fill="#5B6573"><title>Llama-SEA-LION-8B, Bản gốc 16 bit: 24,6%</title></path>
+<text x="371.1" y="339.0" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">24,6</text>
+<path d="M390.9,404.0 V404.0 Q390.9,403.8 391.0,403.8 H426.3 Q426.4,403.8 426.4,404.0 V404.0 Z" fill="#D9580F"><title>Llama-SEA-LION-8B, 2 bit, nhãn cố định: 0,1%</title></path>
+<text x="408.7" y="397.8" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0,1</text>
+<path d="M428.4,404.0 V372.0 Q428.4,368.0 432.4,368.0 H460.0 Q464.0,368.0 464.0,372.0 V404.0 Z" fill="#1F6FD0"><title>Llama-SEA-LION-8B, 2 bit, xáo nhãn: 15,0%</title></path>
+<text x="446.2" y="362.0" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">15,0</text>
+<text x="408.7" y="423.0" font-size="13" fill="#16232A" text-anchor="middle">Llama-SEA-LION-8B</text>
 <text x="522.0" y="132.0" font-size="15" fill="#16232A" text-anchor="start" font-weight="600">Trả lời đúng khi D là đáp án</text>
 <line x1="556.0" y1="404.0" x2="972.0" y2="404.0" stroke="#9AA5AB" stroke-width="1.0"/>
 <text x="549.0" y="408.0" font-size="12" fill="#5B6573" text-anchor="end">0</text>
@@ -45,18 +52,25 @@
 <text x="549.0" y="228.0" font-size="12" fill="#5B6573" text-anchor="end">75</text>
 <line x1="556.0" y1="164.0" x2="972.0" y2="164.0" stroke="#E3E8EA" stroke-width="1.0"/>
 <text x="549.0" y="168.0" font-size="12" fill="#5B6573" text-anchor="end">100</text>
-<path d="M601.0,404.0 V190.2 Q601.0,186.2 605.0,186.2 H635.0 Q639.0,186.2 639.0,190.2 V404.0 Z" fill="#5B6573"><title>Qwen3-4B, Bản gốc 16 bit: 90,8%</title></path>
-<text x="620.0" y="180.2" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">90,8</text>
-<path d="M641.0,404.0 V404.0 Q641.0,404.0 641.0,404.0 H679.0 Q679.0,404.0 679.0,404.0 V404.0 Z" fill="#D9580F"><title>Qwen3-4B, 2 bit, nhãn cố định: 0,0%</title></path>
-<text x="660.0" y="398.0" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0,0</text>
-<path d="M681.0,404.0 V231.7 Q681.0,227.7 685.0,227.7 H715.0 Q719.0,227.7 719.0,231.7 V404.0 Z" fill="#1F6FD0"><title>Qwen3-4B, 2 bit, xáo nhãn: 73,5%</title></path>
-<text x="700.0" y="221.7" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">73,5</text>
-<text x="660.0" y="423.0" font-size="13" fill="#16232A" text-anchor="middle">Qwen3-4B</text>
-<path d="M809.0,404.0 V235.5 Q809.0,231.5 813.0,231.5 H843.0 Q847.0,231.5 847.0,235.5 V404.0 Z" fill="#5B6573"><title>Mistral-7B, Bản gốc 16 bit: 71,9%</title></path>
-<text x="828.0" y="225.5" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">71,9</text>
-<path d="M849.0,404.0 V404.0 Q849.0,403.7 849.3,403.7 H886.7 Q887.0,403.7 887.0,404.0 V404.0 Z" fill="#D9580F"><title>Mistral-7B, 2 bit, nhãn cố định: 0,1%</title></path>
-<text x="868.0" y="397.7" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0,1</text>
-<path d="M889.0,404.0 V291.5 Q889.0,287.5 893.0,287.5 H923.0 Q927.0,287.5 927.0,291.5 V404.0 Z" fill="#1F6FD0"><title>Mistral-7B, 2 bit, xáo nhãn: 48,6%</title></path>
-<text x="908.0" y="281.5" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">48,6</text>
-<text x="868.0" y="423.0" font-size="13" fill="#16232A" text-anchor="middle">Mistral-7B</text>
+<path d="M570.0,404.0 V190.2 Q570.0,186.2 574.0,186.2 H601.6 Q605.6,186.2 605.6,190.2 V404.0 Z" fill="#5B6573"><title>Qwen3-4B, Bản gốc 16 bit: 90,8%</title></path>
+<text x="587.8" y="180.2" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">90,8</text>
+<path d="M607.6,404.0 V404.0 Q607.6,404.0 607.6,404.0 H643.1 Q643.1,404.0 643.1,404.0 V404.0 Z" fill="#D9580F"><title>Qwen3-4B, 2 bit, nhãn cố định: 0,0%</title></path>
+<text x="625.3" y="398.0" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0,0</text>
+<path d="M645.1,404.0 V231.7 Q645.1,227.7 649.1,227.7 H676.7 Q680.7,227.7 680.7,231.7 V404.0 Z" fill="#1F6FD0"><title>Qwen3-4B, 2 bit, xáo nhãn: 73,5%</title></path>
+<text x="662.9" y="221.7" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">73,5</text>
+<text x="625.3" y="423.0" font-size="13" fill="#16232A" text-anchor="middle">Qwen3-4B</text>
+<path d="M708.7,404.0 V235.5 Q708.7,231.5 712.7,231.5 H740.2 Q744.2,231.5 744.2,235.5 V404.0 Z" fill="#5B6573"><title>Mistral-7B, Bản gốc 16 bit: 71,9%</title></path>
+<text x="726.4" y="225.5" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">71,9</text>
+<path d="M746.2,404.0 V404.0 Q746.2,403.7 746.5,403.7 H781.5 Q781.8,403.7 781.8,404.0 V404.0 Z" fill="#D9580F"><title>Mistral-7B, 2 bit, nhãn cố định: 0,1%</title></path>
+<text x="764.0" y="397.7" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0,1</text>
+<path d="M783.8,404.0 V291.5 Q783.8,287.5 787.8,287.5 H815.3 Q819.3,287.5 819.3,291.5 V404.0 Z" fill="#1F6FD0"><title>Mistral-7B, 2 bit, xáo nhãn: 48,6%</title></path>
+<text x="801.6" y="281.5" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">48,6</text>
+<text x="764.0" y="423.0" font-size="13" fill="#16232A" text-anchor="middle">Mistral-7B</text>
+<path d="M847.3,404.0 V203.8 Q847.3,199.8 851.3,199.8 H878.9 Q882.9,199.8 882.9,203.8 V404.0 Z" fill="#5B6573"><title>Llama-SEA-LION-8B, Bản gốc 16 bit: 85,1%</title></path>
+<text x="865.1" y="193.8" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">85,1</text>
+<path d="M884.9,404.0 V404.0 Q884.9,403.4 885.5,403.4 H919.8 Q920.4,403.4 920.4,404.0 V404.0 Z" fill="#D9580F"><title>Llama-SEA-LION-8B, 2 bit, nhãn cố định: 0,3%</title></path>
+<text x="902.7" y="397.4" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0,3</text>
+<path d="M922.4,404.0 V321.1 Q922.4,317.1 926.4,317.1 H954.0 Q958.0,317.1 958.0,321.1 V404.0 Z" fill="#1F6FD0"><title>Llama-SEA-LION-8B, 2 bit, xáo nhãn: 36,2%</title></path>
+<text x="940.2" y="311.1" font-size="12.5" fill="#16232A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">36,2</text>
+<text x="902.7" y="423.0" font-size="13" fill="#16232A" text-anchor="middle">Llama-SEA-LION-8B</text>
 </svg>
