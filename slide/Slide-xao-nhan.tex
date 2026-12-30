@@ -565,6 +565,7 @@
   \vspace{0.3cm}
   \begin{itemize}
     \item Trộn giúp đọc hiểu khá hơn. Xáo nhãn giữ được kết quả khi đề đổi ký hiệu.
+    \item \manh{Mistral-7B cũng vậy:} đề đổi ký hiệu, nhãn cố định 21,7\%, xáo nhãn 49,1\%.
   \end{itemize}
 \end{frame}
 
@@ -623,7 +624,7 @@
         \begin{minipage}[t][4.3cm][t]{\linewidth}
           \begin{itemize}\setlength{\itemsep}{0.18cm}\raggedright
             \item \manh{Đúng bộ chữ vẫn có thể chọn sai đáp án.} Qwen3-4B: JointAcc 48,2\%, bản gốc 54,3\%.
-            \item Trộn thêm câu đọc hiểu mới có kết quả trên Qwen3-4B.
+            \item Đề luôn là A/B/C/D thì xáo nhãn kém 0,4 và 2,7 điểm ở bài đọc hiểu.
             \item Các số đo trên phần đề dùng để phát triển.
           \end{itemize}
         \end{minipage}
@@ -633,7 +634,7 @@
       \begin{block}{Hướng tiếp theo}
         \begin{minipage}[t][4.3cm][t]{\linewidth}
           \begin{itemize}\setlength{\itemsep}{0.18cm}\raggedright
-            \item Làm lại cách trộn câu mẫu trên Mistral-7B.
+            \item Kiểm lại trên một mô hình công khai thứ ba.
             \item Thu hẹp khoảng cách với bản gốc, nhất là ở bài đọc hiểu.
             \item Mở tập xác nhận cuối, chỉ một lần, khi viết bài.
           \end{itemize}
@@ -671,7 +672,7 @@
     Ép mô hình chọn trong ba đáp án là xong? & \hyperlink{d6}{D6} \\
     Dữ liệu lấy ở đâu? Câu mẫu có trùng câu kiểm không? & \hyperlink{d14}{D14} \\
     Đề vẫn dùng A/B/C thì xáo nhãn có hại không? & \hyperlink{d15}{D15} \\
-    Xáo nhãn có làm mất gì không? Bên trong mô hình đổi ra sao? & \hyperlink{d13}{D13} \\
+    Xáo nhãn có làm mất gì không? Bên trong mô hình đổi ra sao? & \hyperlink{d13}{D13}, \hyperlink{d16}{D16} \\
     Trộn nhiều loại câu mẫu là hết lỗi chứ? & \hyperlink{d16}{D16} \\
     Đã thử những cách sửa nào khác? & \hyperlink{d18}{D18}, \hyperlink{d9}{D9} \\
     Nén 3 hay 4 bit thì sao? & \hyperlink{d11}{D11} \\
@@ -876,7 +877,7 @@
     W2G–W2J & Kiểm lại với luật khóa trước, đề Belebele, công cụ AutoRound, các cách sửa khác & & Lỗi có thật; trong các cách đã thử, chỉ xáo nhãn ở mọi câu chữa được cả hai mô hình \\
     W2L, W2N & Công thức khuyên dùng; câu A/B/C/D & & Viết nhầm 100\% về 0\%; lấy lại đáp án D \\
     W2O & Kho chữ đủ A–Z ở hai bài phụ & & Ba trong bốn phép so sánh đạt luật \\
-    W2P & Trộn hai loại câu mẫu; nén 3 và 4 bit & & Trộn và xáo tốt ở cả hai bài; 3 bit bị nhẹ \\
+    W2P, W2Q & Trộn hai loại câu mẫu; nén 3 và 4 bit & & Trộn và xáo tốt trên cả hai mô hình; 3 bit bị nhẹ \\
     \bottomrule
   \end{tabular}\par}
   \vspace{0.16cm}
@@ -1022,7 +1023,7 @@
     Đề kiểm tra & 200 tiền đề × 3 giả thuyết × 3 thứ tự nghĩa × 2 thứ tiếng = 3.600 câu \\
     Số lần lặp & 2 đến 6 bộ câu mẫu khác nhau cho mỗi phép so sánh \\
     Luật chấm & viết trước và khóa bằng mã băm, không sửa được sau khi thấy số \\
-    Quy mô & 319 lượt nén trên một RTX 5090; mọi bảng số tính lại trên máy khác và khớp \\
+    Quy mô & 325 lượt nén trên một RTX 5090; mọi bảng số tính lại trên máy khác và khớp \\
   \end{tabular}\par}
 \end{frame}
 
@@ -1060,25 +1061,27 @@
 % D16
 \begin{frame}[t,label=d16]{D16. Trộn thêm câu đọc hiểu: bảng đầy đủ của trang 16}
   \vspace{0.02cm}
-  {\noidung JointAcc (\%), AutoRound 2 bit, công thức khuyên dùng, Qwen3-4B, ba bộ câu mẫu\par}
+  {\noidung JointAcc (\%), AutoRound 2 bit, công thức khuyên dùng, ba bộ câu mẫu\par}
   \vspace{0.1cm}
   {\noidung\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{0pt}
-  \begin{tabular}{@{}p{5.45cm}*{4}{>{\centering\arraybackslash}p{2.18cm}}@{}}
+  \begin{tabular}{@{}p{4.55cm}*{8}{>{\centering\arraybackslash}p{1.21cm}}@{}}
     \toprule
-    & \multicolumn{2}{c}{\manh{Câu cặp, hỏi bằng}} & \multicolumn{2}{c@{}}{\manh{Câu đọc hiểu, hỏi bằng}} \\
-    \manh{768 câu mẫu gồm} & A/B/C & X/Y/Z, 1/2/3 & A/B/C/D & W–Z, 1–4 \\
+    & \multicolumn{4}{c}{\manh{Qwen3-4B}} & \multicolumn{4}{c@{}}{\manh{Mistral-7B}} \\
+    \cmidrule(lr){2-5}\cmidrule(l){6-9}
+    & \multicolumn{2}{c}{Câu cặp} & \multicolumn{2}{c}{Đọc hiểu} & \multicolumn{2}{c}{Câu cặp} & \multicolumn{2}{c@{}}{Đọc hiểu} \\
+    \manh{768 câu mẫu gồm} & A/B/C & đổi & A–D & đổi & A/B/C & đổi & A–D & đổi \\
     \midrule
-    \textcolor{Goc}{Bản gốc 16 bit, chưa nén} & 55,1 & 54,3 & 82,6 & 80,7 \\
-    Câu cặp, chữ cố định (thường làm) & 44,7 & \cellcolor{ThuongNhat}\textcolor{Thuong}{\manh{0,0}} & 38,5 & \cellcolor{ThuongNhat}\textcolor{Thuong}{\manh{0,0}} \\
-    Câu cặp, xáo nhãn & 48,8 & 48,2 & 49,9 & 45,4 \\
-    Trộn hai loại, chữ cố định & 48,0 & \cellcolor{ThuongNhat}\textcolor{Thuong}{\manh{0,0}} & 73,8 & \cellcolor{ThuongNhat}\textcolor{Thuong}{\manh{0,7}} \\
-    \rowcolor{XaoNhat}\textcolor{Xao}{\manh{Trộn hai loại, xáo nhãn}} & \manh{48,7} & \manh{48,3} & \manh{73,4} & \manh{70,6} \\
+    \textcolor{Goc}{Bản gốc 16 bit, chưa nén} & 55,1 & 54,3 & 82,6 & 80,7 & 40,1 & 42,5 & 54,7 & 58,4 \\
+    Câu cặp, chữ cố định & 44,7 & \cellcolor{ThuongNhat}\textcolor{Thuong}{\manh{0,0}} & 38,5 & \cellcolor{ThuongNhat}\textcolor{Thuong}{\manh{0,0}} & 37,6 & \cellcolor{ThuongNhat}\textcolor{Thuong}{\manh{0,0}} & 30,2 & \cellcolor{ThuongNhat}\textcolor{Thuong}{\manh{5,3}} \\
+    Câu cặp, xáo nhãn & 48,8 & 48,2 & 49,9 & 45,4 & 42,0 & 43,4 & 34,9 & 34,6 \\
+    Trộn hai loại, chữ cố định & 48,0 & \cellcolor{ThuongNhat}\textcolor{Thuong}{\manh{0,0}} & 73,8 & \cellcolor{ThuongNhat}\textcolor{Thuong}{\manh{0,7}} & 40,0 & \cellcolor{ThuongNhat}\textcolor{Thuong}{\manh{4,2}} & 48,7 & \cellcolor{ThuongNhat}\textcolor{Thuong}{\manh{21,7}} \\
+    \rowcolor{XaoNhat}\textcolor{Xao}{\manh{Trộn hai loại, xáo nhãn}} & \manh{48,7} & \manh{48,3} & \manh{73,4} & \manh{70,6} & \manh{43,0} & \manh{43,4} & \manh{45,9} & \manh{49,1} \\
     \bottomrule
   \end{tabular}\par}
-  \vspace{0.1cm}
+  \vspace{0.14cm}
   \begin{itemize}\setlength{\itemsep}{0.05cm}\noidung
-    \item \manh{Trộn mà giữ chữ quen:} câu A/B/C/D khá lên, nhưng đổi ký hiệu là lại về gần 0.
-    \item \manh{Trộn và xáo:} đọc hiểu thêm 23,4 điểm, câu cặp giữ nguyên, chọn D 27,1\% (bản gốc 26,7\%).
+    \item \manh{Cột “đổi”:} đề dùng ký hiệu khác, X/Y/Z và 1/2/3 ở câu cặp, W/X/Y/Z và 1/2/3/4 ở câu đọc hiểu.
+    \item \manh{Cái giá:} nếu đề luôn là A–D thì xáo nhãn kém 0,4 điểm (Qwen3-4B) và 2,7 điểm (Mistral-7B).
   \end{itemize}
 \end{frame}
 
@@ -1202,7 +1205,7 @@
     \begin{column}{6.95cm}
       {\noidung\manh{Vẫn kém bản gốc}\par
       \vspace{0.05cm}
-      Thua 0,7 tới 18 điểm ở tám phép so sánh. Câu bốn đáp án thua 33 điểm (Qwen3-4B; trộn câu mẫu thì còn 9,2) và 20 điểm (Mistral-7B, chưa thử trộn).\par
+      Thua 0,7 tới 18 điểm ở tám phép so sánh. Câu bốn đáp án thua 33 điểm (Qwen3-4B) và 20 điểm (Mistral-7B); trộn câu mẫu thì còn thua 9,2 và 8,8 điểm.\par
       \vspace{0.19cm}
       \manh{Không phải thuật toán nào cũng bị}\par
       \vspace{0.05cm}
