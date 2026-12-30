@@ -1,0 +1,208 @@
+{
+ "version": "W2G-wrong-letters-1",
+ "seeds": {
+  "nli": [
+   1009,
+   1031,
+   1201,
+   1213,
+   1231,
+   1259
+  ],
+  "mc": [
+   1277,
+   1291,
+   1301
+  ]
+ },
+ "codes": [
+  "012",
+  "021",
+  "102",
+  "120",
+  "201",
+  "210"
+ ],
+ "rotation": [
+  "012",
+  "120",
+  "201"
+ ],
+ "group_size": 128,
+ "damping": 0.01,
+ "eval_batch": 12,
+ "cal_batch": 4,
+ "dev_premises": 400,
+ "scored_premises": 200,
+ "cal_premises": 128,
+ "arms": {
+  "LoaQ-R": {
+   "solver": "LoaQ",
+   "clip": 2.4,
+   "alpha": 0.4,
+   "beta": 0.15
+  },
+  "GPTAQ-R": {
+   "solver": "GPTAQ",
+   "clip": 2.4,
+   "alpha": 0.25,
+   "beta": 0.0
+  },
+  "GPTQ": {
+   "mistral": {
+    "solver": "V6",
+    "clip": 0
+   },
+   "qwen": {
+    "solver": "V6",
+    "clip": 2.4
+   }
+  }
+ },
+ "formats": {
+  "ABC": {
+   "symbols": [
+    "A",
+    "B",
+    "C"
+   ],
+   "word": "letter"
+  },
+  "XYZ": {
+   "symbols": [
+    "X",
+    "Y",
+    "Z"
+   ],
+   "word": "letter"
+  },
+  "123": {
+   "symbols": [
+    "1",
+    "2",
+    "3"
+   ],
+   "word": "digit"
+  },
+  "YNM": {
+   "symbols": [
+    "yes",
+    "maybe",
+    "no"
+   ],
+   "word": "word"
+  }
+ },
+ "new_formats": [
+  "XYZ",
+  "123"
+ ],
+ "letters": "ABCDEFGHIJKLMNOPQRSTUVW",
+ "control_letters": "KPR",
+ "layer_groups": 6,
+ "layer_premises": 32,
+ "rules": {
+  "gate_wrong_at_most": 1.0,
+  "gate_invalid_at_most": 10.0,
+  "gate_joint_at_least": 45.0,
+  "affected_at_least": 5.0,
+  "cured_at_most": 2.0,
+  "margin": 3.0
+ },
+ "public": {
+  "pubqwen": "NLP-Quantization-5090/work/cache/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554",
+  "pubmistral": "NLP-Quantization-V3/work/cache/models--mistralai--Mistral-7B-Instruct-v0.3/snapshots/c170c708c41dac9275d15a8fff4eca08d52bab71"
+ },
+ "older_sets": {
+  "mistral": {
+   "1009": {
+    "path": "NLP-Quantization-V4/data/mistral/cal_1009.jsonl",
+    "sha256": "15bd0a0e582845eb8445453f206040ed4549168a9a68cce41d2212a565151727"
+   },
+   "1031": {
+    "path": "NLP-Quantization-V4/data/mistral/cal_1031.jsonl",
+    "sha256": "1df5fc6888637e42f500ca267edba348dd944c5ff23cb72cbf8a11f5780e1927"
+   },
+   "1201": {
+    "path": "NLP-Quantization-V4/data/mistral/cal_1201.jsonl",
+    "sha256": "b117102961e89954e0989e433ae04eedb0a84ee9aeabc5532d32a66e43eddb89"
+   },
+   "1213": {
+    "path": "NLP-Quantization-V4/data/mistral/cal_1213.jsonl",
+    "sha256": "2f8f172f814ea26fcf4ededf3d1a386b2b95818ede1a3d3558773804b3638cee"
+   },
+   "1231": {
+    "path": "NLP-Quantization-V4/data/mistral/cal_1231.jsonl",
+    "sha256": "c8fbf3c5a317cc46d1a898203ccdc33ea41a3cfeac0bf8fdc88e6447a3ac92b9"
+   },
+   "1259": {
+    "path": "NLP-Quantization-V4/data/mistral/cal_1259.jsonl",
+    "sha256": "a0e97b21a9e7a04fd11317000e256380a265f4eabf961ba922935bbd3d6ff78f"
+   },
+   "1277": {
+    "path": "NLP-Quantization-V4/data/mistral/cal_1277.jsonl",
+    "sha256": "7f36d437d001a96365f064f47bf003bfdc2b94e2873f1358c062d7514f42837e"
+   },
+   "1291": {
+    "path": "NLP-Quantization-V4/data/mistral/cal_1291.jsonl",
+    "sha256": "52b38b3a767785e2dc7ae030e2a783bcd145ec943c09d3bc33be8c00dbf0be84"
+   },
+   "1301": {
+    "path": "NLP-Quantization-V4/data/mistral/cal_1301.jsonl",
+    "sha256": "e158f36c2c49e1a1b4f39011415e597aa4d155cb26490df3cd42e68b25790faf"
+   }
+  },
+  "qwen": {
+   "1009": {
+    "path": "NLP-Quantization-V4/data/qwen/cal_1009.jsonl",
+    "sha256": "d05ec195d6fb6caed43e5e9ff370c94f33e0a595819728d777d603519b0ac897"
+   },
+   "1031": {
+    "path": "NLP-Quantization-V4/data/qwen/cal_1031.jsonl",
+    "sha256": "086c5ecf86b25c27cbff72e90a6310bc9d4a0b61f53384849afe1ec41aa85ded"
+   },
+   "1201": {
+    "path": "NLP-Quantization-V4/data/qwen/cal_1201.jsonl",
+    "sha256": "d88498619ee5ba49434c706311c97b0a97045d1067c8d84209e8efc604d9394b"
+   },
+   "1213": {
+    "path": "NLP-Quantization-V4/data/qwen/cal_1213.jsonl",
+    "sha256": "5590d78b16bcd5b64b4e53ca5c2b55951d81d35c4fa5572157195632507a9cde"
+   },
+   "1231": {
+    "path": "NLP-Quantization-V4/data/qwen/cal_1231.jsonl",
+    "sha256": "4d825dc95e591248ae9aee11b7e1a92a3e7fb4ae031d5003df1e25c6dc93c299"
+   },
+   "1259": {
+    "path": "NLP-Quantization-V4/data/qwen/cal_1259.jsonl",
+    "sha256": "8f00a2a33fb5ff77aa8544105cf3491270fcedbb1d7ca434b70d640db55e5cbe"
+   },
+   "1277": {
+    "path": "NLP-Quantization-V4/data/qwen/cal_1277.jsonl",
+    "sha256": "2d01a5ae21a363a745e5b15bb4533ec9609c72654e0cdffc3ed4029cf212ff21"
+   },
+   "1291": {
+    "path": "NLP-Quantization-V4/data/qwen/cal_1291.jsonl",
+    "sha256": "6ffadfffecb51c1e34c3a35f66574cd5631a35e0fea388e6a175ec11579347f9"
+   },
+   "1301": {
+    "path": "NLP-Quantization-V4/data/qwen/cal_1301.jsonl",
+    "sha256": "4b8d89202af2e41d5d93f1f4644323ab329269901d096d9a89e45889d0c3318b"
+   }
+  }
+ },
+ "tokenizers": {
+  "mistral": {
+   "snapshot": "models--mistralai--Mistral-7B-Instruct-v0.3/snapshots/c170c708c41dac9275d15a8fff4eca08d52bab71",
+   "tokenizer.json": "e553af6fff7d7ad76e830608b218c5c0b0822998d5a1a96099a74cd3c1cb1a49",
+   "tokenizer_config.json": "0533dec9cfe319163801b6618d0f3ec9cfa126b6288e3df5deca6e32acb09cd2"
+  },
+  "qwen": {
+   "snapshot": "models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554",
+   "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+   "tokenizer_config.json": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3"
+  }
+ },
+ "repeat_agreement": 0.995,
+ "min_free_gib": 26
+}
