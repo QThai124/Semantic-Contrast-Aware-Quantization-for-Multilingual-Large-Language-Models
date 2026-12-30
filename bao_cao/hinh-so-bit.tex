@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small]
+\definecolor{goc}{HTML}{5B6573}\definecolor{cam}{HTML}{D9580F}\definecolor{xanh}{HTML}{1F6FD0}
+
+\node[anchor=west,inner sep=0pt] at (-16,122) {JointAcc với ký hiệu mới (\%)};
+\draw[black!15,line width=0.4pt] (0,0.00) -- (176,0.00);\node[anchor=east,font=\footnotesize] at (-2,0.00) {0};
+\draw[black!15,line width=0.4pt] (0,32.00) -- (176,32.00);\node[anchor=east,font=\footnotesize] at (-2,32.00) {20};
+\draw[black!15,line width=0.4pt] (0,64.00) -- (176,64.00);\node[anchor=east,font=\footnotesize] at (-2,64.00) {40};
+\draw[black!15,line width=0.4pt] (0,96.00) -- (176,96.00);\node[anchor=east,font=\footnotesize] at (-2,96.00) {60};
+\draw[goc,line width=0.8pt,dash pattern=on 3pt off 2pt] (0,86.88) -- (176,86.88);
+\node[anchor=west,font=\footnotesize,align=left,inner sep=2pt] at (176,87.88) {Gốc\\54{,}3};
+\draw[cam,line width=1.6pt] (22,87.68) -- (88,78.08) -- (154,0.00);
+\fill[white] (22,87.68) circle (3.2pt);\fill[cam] (22,87.68) circle (2.4pt);
+\fill[white] (88,78.08) circle (3.2pt);\fill[cam] (88,78.08) circle (2.4pt);
+\fill[white] (154,0.00) circle (3.2pt);\fill[cam] (154,0.00) circle (2.4pt);
+\draw[xanh,line width=1.6pt] (88,84.16) -- (154,77.12);
+\fill[white] (88,84.16) circle (3.2pt);\fill[xanh] (88,84.16) circle (2.4pt);
+\fill[white] (154,77.12) circle (3.2pt);\fill[xanh] (154,77.12) circle (2.4pt);
+\node[below,font=\footnotesize,inner sep=3.5pt] at (22,87.68) {54{,}8};
+\node[below left,font=\footnotesize,inner sep=3.5pt] at (88,78.08) {48{,}8};
+\node[right,font=\footnotesize,inner sep=3.5pt] at (154,0.00) {0{,}0};
+\node[above,font=\footnotesize,inner sep=3.5pt] at (88,84.16) {52{,}6};
+\node[below,font=\footnotesize,inner sep=3.5pt] at (154,77.12) {48{,}2};
+\node[anchor=north] at (22,-3) {4 bit};
+\node[anchor=north] at (88,-3) {3 bit};
+\node[anchor=north] at (154,-3) {2 bit};
+\draw[cam,line width=1.6pt] (-14,109) -- (0,109);\node[anchor=west,font=\footnotesize,inner sep=2pt] at (0,109) {Nhãn cố định};
+\draw[xanh,line width=1.6pt] (70,109) -- (84,109);\node[anchor=west,font=\footnotesize,inner sep=2pt] at (84,109) {Xáo nhãn};
+\end{tikzpicture}

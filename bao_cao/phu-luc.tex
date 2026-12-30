@@ -1,0 +1,281 @@
+% Trong phụ lục, cho phép nhiều bảng hơn trên một cột để bảng nằm gần phần chữ
+\renewcommand\topfraction{0.95}
+\renewcommand\bottomfraction{0.8}
+\renewcommand\textfraction{0.05}
+\renewcommand\floatpagefraction{0.9}
+\renewcommand\dblfloatpagefraction{0.9}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\section{Chi tiết thực nghiệm}\label{app:exp}
+\suppressfloats[t]
+\subsection{Môi trường và cấu hình nén}\label{app:config}
+\begin{table}[tb]
+\centering
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}L{0.27\columnwidth}L{0.64\columnwidth}@{}}
+\toprule
+Thông số & Giá trị\\
+\midrule
+Lớp được nén & q/k/v/o\_proj, gate/up/down\_proj\\
+Giữ 16 bit & embedding, \texttt{lm\_head}\\
+Cỡ nhóm & 128 trọng số\\
+\midrule
+\multicolumn{2}{@{}l}{AutoRound 0.17.0, \texttt{W2A16}, batch 8, seed 42}\\
+Khuyên dùng & \texttt{auto-round-best} với \texttt{auto\_round\_v2}; 1.000 bước, learning rate 0,002 (0,001 ở 4 bit)\\
+Mặc định & 200 bước, learning rate 0,005\\
+\midrule
+\multicolumn{2}{@{}l}{Bản nhóm cài đặt}\\
+GPTQ & damping 0,01\\
+\mbox{GPTAQ-R} & $\alpha=0{,}25$, damping 0,01\\
+\mbox{LoaQ-R} & $\alpha=0{,}4$, $\beta=0{,}15$, damping 0,01\\
+\bottomrule
+\end{tabular*}
+\caption{Cấu hình nén.}
+\label{tab:config}
+\end{table}
+
+\textbf{Môi trường.} Nhóm chạy trên WSL với một GPU RTX 5090 32~GB, PyTorch 2.9.1 (CUDA 12.8) và \texttt{transformers} 4.57.3. Bảng~\ref{tab:config} ghi cấu hình nén. Bảng~\ref{tab:cost} ghi bộ nhớ và thời gian của mỗi lần nén bằng công thức khuyên dùng.
+
+\begin{table}[tb]
+\centering
+\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Câu cặp} & \multicolumn{2}{c}{Trộn hai loại}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Mô hình & GiB & Phút & GiB & Phút\\
+\midrule
+\Qwen & 4,5–4,9 & 14–16 & 5,4 & 16–17\\
+\Mis & 11,0–13,2 & 31–37 & 15,5–15,6 & 43–45\\
+Llama-SEA- & 8,8–9,3 & 25–28 & 10,1–10,2 & 28\\
+LION-8B\\
+\bottomrule
+\end{tabular*}
+\caption{Bộ nhớ GPU cao nhất của công cụ và thời gian cho một lần nén 2 bit.}
+\label{tab:cost}
+\end{table}
+
+\textbf{Mô hình.} Phiên bản trên Hugging Face là \texttt{cdbee75f} với \Qwen{}, \texttt{c170c708} với \Mis{} và \texttt{8c47429f} với \Lla{}. Câu mẫu và đề đều đi qua chat template của từng mô hình.
+
+\textbf{Quy mô.} Toàn bộ dự án có 334 lần nén, gồm cả các thí nghiệm sàng lọc và những thí nghiệm dừng sớm.
+
+\subsection{Kho ký hiệu và đề kiểm tra}\label{app:pool}
+\begin{table}[tb]
+\centering
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}L{0.27\columnwidth}L{0.65\columnwidth}@{}}
+\toprule
+Loại & Ký hiệu trong kho\\
+\midrule
+Chữ in hoa & A đến W\\
+Chữ thường & a đến w\\
+Chữ số & 4, 5, 6, 7, 8, 9\\
+Chữ Hy Lạp & $\alpha$, $\beta$, $\gamma$, $\delta$, $\varepsilon$, $\zeta$, $\eta$, $\theta$, $\kappa$, $\lambda$\\
+Từ chỉ màu & red, blue, green, gold, pink, black, white, brown, gray, orange\\
+Từ viết hoa & mười từ trên, viết hoa chữ đầu\\
+\midrule
+Dành cho đề & X, Y, Z; 1, 2, 3; yes, maybe, no\\
+\bottomrule
+\end{tabular*}
+\caption{Kho ký hiệu dùng để xáo nhãn. Các ký hiệu ở dòng cuối không có trong câu mẫu nào.}
+\label{tab:pool}
+\end{table}
+
+Ký hiệu của từng câu được sinh từ mã băm của seed, số thứ tự câu và ngôn ngữ, nên chạy lại luôn cho cùng một tập (Bảng~\ref{tab:pool}). Đề đọc hiểu có thêm W và 4. Hai ký hiệu này có trong kho, nên W/X/Y/Z và 1/2/3/4 không mới hoàn toàn. Khi đề dùng chữ số trên \Mis{}, chương trình viết sẵn một khoảng trắng trước câu trả lời để token đầu tiên là chữ số.
+
+\subsection{Ngưỡng đặt trước}\label{app:rules}
+\begin{table}[tb]
+\centering
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}L{0.38\columnwidth}L{0.54\columnwidth}@{}}
+\toprule
+Điều kiện & Ngưỡng\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Nhãn cố định gây lỗi}}\\
+Trả lời lạc & cao hơn bản xáo nhãn ít nhất 10 điểm ở cả ba tập\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Xáo nhãn chữa được lỗi}}\\
+Nhầm chữ & không quá 2\%\\
+Trả lời lạc & không quá bản gốc cộng 2 điểm\\
+JointAcc, ký hiệu mới & cao hơn nhãn cố định ở cả ba tập\\
+JointAcc, A/B/C & không giảm quá 3 điểm\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Đáp án D}}\\
+Mất D & chọn D không quá một nửa bản gốc ở cả ba tập\\
+Lấy lại D & chọn D lệch bản gốc không quá 8 điểm; đúng khi D đúng tăng ít nhất 10 điểm\\
+\bottomrule
+\end{tabular*}
+\caption{Ngưỡng cho thí nghiệm AutoRound với công thức khuyên dùng. Hai điều kiện về JointAcc chỉ được xét khi bản gốc đạt từ 45 trở lên.}
+\label{tab:rules}
+\end{table}
+
+Bảng~\ref{tab:rules} ghi các ngưỡng của thí nghiệm chính. Với câu cặp, \Qwen{} và \Lla{} đạt đủ bốn điều kiện chữa lỗi. \Mis{} đạt hai điều kiện đầu; hai điều kiện về JointAcc không được xét vì bản gốc dưới 45. Với câu bốn đáp án, cả ba mô hình đều mất D khi dùng nhãn cố định. Xáo nhãn giúp \Mis{} đạt điều kiện lấy lại D. \Qwen{} chọn D quá nhiều còn \Lla{} chọn D quá ít, nên cả hai chưa đạt.
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Mô hình & Câu mẫu & JointAcc, câu cặp & JointAcc, đọc hiểu & Chọn D & Đúng khi D đúng\\
+\midrule
+\Qwen & Nhãn cố định & 0,0; 0,0; 0,0 & 38,8; 38,0; 38,8 & 0,0; 0,0; 0,0 & 0,0; 0,0; 0,0\\
+ & Xáo nhãn & 48,6; 47,8; 48,2 & 51,9; 48,4; 49,4 & 34,7; 39,6; 39,7 & 72,6; 73,6; 74,2\\
+\midrule
+\Mis & Nhãn cố định & 0,0; 0,0; 0,0 & 30,3; 29,5; 30,8 & 0,0; 0,1; 0,0 & 0,0; 0,4; 0,0\\
+ & Xáo nhãn & 44,4; 43,0; 42,8 & 34,9; 34,0; 35,7 & 22,9; 25,6; 24,5 & 47,4; 48,7; 49,6\\
+\midrule
+\Lla & Nhãn cố định & 0,0; 0,0; 0,0 & 29,8; 30,4; 29,6 & 0,0; 0,1; 0,0 & 0,2; 0,6; 0,0\\
+ & Xáo nhãn & 51,1; 53,1; 52,3 & 37,7; 39,1; 32,2 & 22,1; 15,0; 7,9 & 45,7; 37,9; 25,1\\
+\bottomrule
+\end{tabular*}
+\caption{Kết quả ở từng tập câu mẫu, theo thứ tự seed 1009, 1031, 1201 (\%). Câu mẫu chỉ có câu cặp. JointAcc của câu cặp tính với ký hiệu mới, ba cột còn lại tính với đề A/B/C/D.}
+\label{tab:sets}
+\end{table*}
+
+Ở thí nghiệm trộn câu mẫu, cách trộn và xáo nhãn đạt đủ bốn điều kiện trên cả ba mô hình: không còn lỗi khi đổi ký hiệu, giữ được D, JointAcc đọc hiểu tăng ít nhất 5 điểm và JointAcc câu cặp giảm không quá 3 điểm.
+
+\subsection{Kết quả của từng tập câu mẫu}\label{app:sets}
+Bảng~\ref{tab:sets} cho thấy ba tập câu mẫu dẫn tới cùng một kết luận về nhầm chữ và việc mất D. Tỷ lệ chọn D của \Lla{} khi xáo nhãn thay đổi nhiều nhất, từ 7,9\% đến 22,1\%.
+
+\subsection{So với các cách nén hiện có}\label{app:existing}
+\begin{table}[tb]
+\centering
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Cách nén & Qwen & Mistral\\
+\midrule
+Gốc 16 bit & 75,2 & 62,4\\
+\midrule
+Văn bản web C4 (tốt nhất) & 32,9 & 33,9\\
+\mbox{ACBQ-R} & 46,4 & 25,0\\
+GPTQ (cấu hình tốt nhất) & 58,9 & 44,8\\
+\mbox{LoaQ-R} & 65,9 & 41,9\\
+\mbox{GPTAQ-R} & 67,0 & 48,2\\
+\midrule
+\mbox{GPTAQ-R}, đổi thứ tự nghĩa & 70,5 & 57,4\\
+\mbox{LoaQ-R}, đổi thứ tự nghĩa & \textbf{70,9} & \textbf{58,6}\\
+\bottomrule
+\end{tabular*}
+\caption{JointAcc (\%) khi ép chọn A/B/C, 2 bit, trung bình sáu thứ tự nghĩa và hai tập câu mẫu. Hai mô hình là bản nhóm đã fine-tune cho bài NLI.}
+\label{tab:existing}
+\end{table}
+
+Trước khi thử xáo ký hiệu, nhóm so các thuật toán trên hai mô hình đã fine-tune cho bài NLI (Bảng~\ref{tab:existing}). Khi câu mẫu chỉ có một thứ tự nghĩa, \mbox{GPTAQ-R} cho kết quả cao nhất. Xoay vòng ba thứ tự nghĩa giúp \mbox{LoaQ-R} vượt mức đó 3,9 điểm trên Qwen và 10,4 điểm trên Mistral. Văn bản web chỉ đạt gần 33\%, bằng mức luôn chọn một chữ. Bảng này chấm ép chọn nên không cho biết tỷ lệ nhầm chữ.
+
+\subsection{Mã nguồn}\label{app:code}
+\begin{table}[tb]
+\centering
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}L{0.42\columnwidth}L{0.5\columnwidth}@{}}
+\toprule
+Kết quả & Thư mục\\
+\midrule
+Xáo nhãn, chấm điểm & \texttt{xao\_nhan}\\
+Mục~\ref{sec:main}, \ref{sec:ablation} & \texttt{W2L-autoround}\\
+Mục~\ref{sec:four}, \ref{sec:signal} & \texttt{W2N-bon-dap-an}\\
+Mục~\ref{sec:mix}, \ref{sec:bits}, \Qwen & \texttt{W2P-tron-cau-mau}\\
+Mục~\ref{sec:mix}, \Mis & \texttt{W2Q-tron-cau-mau-}\allowbreak\texttt{mistral}\\
+Mục~\ref{sec:origin} & \texttt{W2G-vi-sao-xao-nhan}\\
+Mục~\ref{sec:fixes} & \texttt{W2I-cac-cach-sua}\\
+Phụ lục~\ref{app:side} & \texttt{W2O-kho-du-chu}\\
+\Lla & \texttt{W2R-mo-hinh-thu-ba}\\
+\bottomrule
+\end{tabular*}
+\caption{Vị trí mã nguồn. Các thư mục có tên bắt đầu bằng W2 nằm trong \texttt{thi\_nghiem}.}
+\label{tab:code}
+\end{table}
+
+Bảng~\ref{tab:code} chỉ ra mã nguồn của từng kết quả. Bảng số gốc nằm trong \texttt{ket\_qua/bang}. Lệnh \texttt{python vi\_du.py} in câu mẫu trước và sau khi xáo. Lệnh \texttt{python -m unittest discover tests} so số trong tài liệu với bảng gốc của cả ba mô hình. Cả hai lệnh chạy trên CPU và không cần cài thêm thư viện. Kho mã không chứa trọng số, câu hỏi và câu trả lời của từng câu. Nguồn LaTeX của báo cáo nằm trong \texttt{bao\_cao}.
+
+\section{Chi tiết phân tích}\label{app:analysis}
+\subsection{Mức độ lỗi theo thuật toán nén}\label{app:algo}
+\begin{table}[tb]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcrr@{}}
+\toprule
+Thuật toán & Số tập & Nhầm chữ & JointAcc\\
+\midrule
+\multicolumn{4}{@{}l}{\Qwen}\\
+AutoRound & 3 & 100,0 $\rightarrow$ 0,0 & 0,0 $\rightarrow$ 45,8\\
+\mbox{LoaQ-R} & 6 & 19,6 $\rightarrow$ 0,0 & 34,4 $\rightarrow$ 45,3\\
+GPTQ & 2 & 15,4 $\rightarrow$ 0,0 & 32,5 $\rightarrow$ 37,5\\
+\mbox{ACBQ-R} & 2 & 11,5 $\rightarrow$ 0,0 & 30,9 $\rightarrow$ 34,5\\
+\mbox{GPTAQ-R} & 2 & 0,6 $\rightarrow$ 0,0 & 43,5 $\rightarrow$ 43,0\\
+\midrule
+\multicolumn{4}{@{}l}{\Mis}\\
+\mbox{LoaQ-R} & 4 & 82,2 $\rightarrow$ 0,4 & 4,0 $\rightarrow$ 38,9\\
+AutoRound & 3 & 24,2 $\rightarrow$ 0,0 & 27,6 $\rightarrow$ 41,8\\
+\mbox{GPTAQ-R} & 2 & 4,3 $\rightarrow$ 0,0 & 32,8 $\rightarrow$ 36,2\\
+GPTQ & 2 & 0,0 $\rightarrow$ 0,0 & 21,9 $\rightarrow$ 21,8\\
+\bottomrule
+\end{tabular*}
+\caption{Kết quả 2 bit (\%) khi đề dùng ký hiệu mới. AutoRound chạy công thức mặc định. Mũi tên chỉ thay đổi từ A/B/C cố định sang xáo chữ in hoa; cả hai đều xoay vòng ba thứ tự nghĩa.}
+\label{tab:algo}
+\end{table}
+
+Khi xáo chữ, tỷ lệ nhầm chữ giảm hoặc giữ ở mức 0 với mọi thuật toán (Bảng~\ref{tab:algo}). Với \mbox{LoaQ-R}, JointAcc tăng 11,0 điểm \khoang{4,6}{17,3} trên \Qwen{} và 34,9 điểm \khoang{30,2}{39,5} trên \Mis{}. GPTQ trên \Qwen{} hết nhầm chữ nhưng JointAcc với A/B/C giảm 4,2 điểm, vượt mức 3 điểm cho phép. Nhóm chưa rõ vì sao \mbox{GPTAQ-R} ít bị lỗi hơn các thuật toán khác.
+
+\subsection{Hai bài phụ}\label{app:side}
+\begin{table}[tb]
+\centering
+\small
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Bài, mô hình & Cố định & A–W & A–Z & Gốc\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Trả lời lạc}}\\
+Chọn câu, \Mis & 67,7 & 14,8 & 1,1 & 0,8\\
+Chọn câu, \Qwen & 9,1 & 4,3 & 4,3 & 1,5\\
+Đọc hiểu, \Mis & 37,7 & 10,1 & 0,1 & 0,0\\
+Đọc hiểu, \Qwen & 5,2 & 0,3 & 0,1 & 0,1\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{JointAcc}}\\
+Chọn câu, \Mis & 13,1 & 52,9 & 65,8 & 66,3\\
+Chọn câu, \Qwen & 55,4 & 65,8 & 66,3 & 71,3\\
+Đọc hiểu, \Mis & 24,3 & 38,6 & 44,4 & 56,8\\
+Đọc hiểu, \Qwen & 60,4 & 66,8 & 68,3 & 82,8\\
+\bottomrule
+\end{tabular*}
+\caption{Hai bài phụ (\%): chọn câu chắc chắn đúng và đọc hiểu, \mbox{LoaQ-R} 2 bit, ba tập câu mẫu, đề dùng ký hiệu mới. Cột A–W và A–Z chỉ kho chữ dùng để xáo. Với bài đọc hiểu, kho nhỏ là A–V.}
+\label{tab:side}
+\end{table}
+
+Nhóm thử thêm hai bài, mỗi bài hiệu chuẩn bằng chính loại câu hỏi của bài đó. Bài thứ nhất cho một đoạn và ba câu, yêu cầu chọn câu chắc chắn đúng. Bài thứ hai là đọc hiểu Belebele. Khi kho xáo thiếu các chữ của đề, \Mis{} còn trả lời lạc ở 14,8\% và 10,1\% số câu. Thêm các chữ đó vào kho làm tỷ lệ này giảm còn 1,1\% và 0,1\% (Bảng~\ref{tab:side}). Riêng \Qwen{} ở bài chọn câu đúng vẫn trả lời lạc 4,3\%, vượt mức cho phép 3,5\%. Với kho A–Z, khi đề dùng chữ số và chương trình không viết sẵn khoảng trắng, \Mis{} còn trả lời lạc ở 16,2\% số câu của bài thứ nhất và 7,8\% số câu của bài thứ hai.
+
+\subsection{Trường hợp xáo nhãn chưa chữa được}\label{app:acbq}
+Nhóm thử \mbox{ACBQ-R} trên ba mô hình, mỗi mô hình hai tập câu mẫu. Trên \Qwen{}, nhầm chữ giảm từ 11,5\% xuống 0,0\% nhưng JointAcc với ký hiệu mới chỉ tăng từ 30,9 lên 34,5, trong khi bản gốc đạt khoảng 54. Trên Mistral đã fine-tune, nhầm chữ giảm từ 99,7\% xuống 62,0\%. Trên Qwen đã fine-tune, nhầm chữ giảm từ 50,0\% xuống 0,0\% nhưng JointAcc với A/B/C giảm từ 49,5 xuống 41,3.
+
+Theo phép đo ở mục~\ref{sec:signal}, các bản \mbox{ACBQ-R} chỉ còn giữ 7–17\% tín hiệu khi đổi nội dung câu. Vì vậy, lỗi ở đây không chỉ nằm ở ký hiệu. Đây là bản nhóm viết lại, nên kết quả này không dùng để đánh giá mã của tác giả.
+
+Nhóm cũng thử ghép \mbox{LoaQ-R} với bước tối ưu của ACBQ trên \Qwen{}. JointAcc thay đổi $-$0,3 điểm \khoang{$-$1,6}{1,0}, nên nhóm dừng thí nghiệm sau 3 lần nén theo điều kiện đã đặt.
+
+\subsection{Văn bản web}\label{app:web}
+\begin{table}[tb]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Mistral} & \multicolumn{2}{c}{Llama}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Bản & Anh & Việt & Anh & Việt\\
+\midrule
+Gốc 16 bit & 9,28 & 4,08 & 12,05 & 8,89\\
+Câu cặp, nhãn cố định & -- & -- & 42,98 & 34,18\\
+Câu cặp, xáo nhãn & -- & -- & 42,78 & 33,41\\
+Trộn, nhãn cố định & 15,39 & 5,77 & -- & --\\
+Trộn, xáo nhãn & 15,35 & 5,73 & 33,98 & 25,07\\
+\bottomrule
+\end{tabular*}
+\caption{Perplexity trên 128 đoạn C4 mỗi ngôn ngữ, càng thấp càng tốt. Mỗi số của bản 2 bit là trung bình của ba tập câu mẫu. Mistral và Llama là \Mis{} và \Lla{}.}
+\label{tab:ppl}
+\end{table}
+
+Xáo nhãn không làm tăng perplexity trên văn bản web so với nhãn cố định (Bảng~\ref{tab:ppl}). Tuy vậy, bản 2 bit vẫn kém bản gốc. Trên \Mis{}, perplexity gấp khoảng 1,7 lần ở tiếng Anh và 1,4 lần ở tiếng Việt. Trên \Lla{}, perplexity gấp 2,8 đến 3,8 lần, nên kết quả trên câu trắc nghiệm không có nghĩa là bản nén này viết văn bản tốt. Nhóm chưa đo trên \Qwen{}.
