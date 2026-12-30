@@ -8,6 +8,7 @@ Mỗi thư mục là mã của một gói, đúng như đã chạy trên một R
 | `W2L-autoround` | Công cụ AutoRound bản phát hành, chạy đúng công thức nó khuyên dùng cho 2 bit, có bị lỗi không và xáo nhãn có chữa được không? | 17 |
 | `W2N-bon-dap-an` | Hỏi bốn đáp án A/B/C/D bình thường thì bản nén có dùng được D không? | 12 |
 | `W2O-kho-du-chu` | Ở hai bài phụ, cho mọi chữ sẽ dùng vào kho xáo thì có hết trả lời lạc không? | 14 |
+| `W2P-tron-cau-mau` | Trộn hai loại câu mẫu đã đủ chưa, hay vẫn phải xáo nhãn? Nén 3 và 4 bit có bị không? | 13 |
 
 Ba gói trước đó không chép vào đây: W2G và W2H dùng đúng phần mã nén của W2I, còn W2J là bản đầu của W2L. Bảng số của chúng nằm trong thư mục [ket_qua](../ket_qua/README.md).
 
@@ -33,6 +34,8 @@ Thuật toán nén nằm ở `solver.py` (GPTQ), `arms.py` (GPTAQ-R, LoaQ-R) và
 | `CYC` | `xao_nghia` | luôn A/B/C | ba thứ tự thay phiên |
 | `MULTI` | `xao_chu` | ba chữ A–W, mỗi câu một bộ | ba thứ tự thay phiên |
 | `WIDE` | `xao_loai` | đổi cả loại ký hiệu ở mỗi câu | ba thứ tự thay phiên |
+
+Gói W2P có thêm hai tập trộn 552 câu cặp với 216 câu đọc hiểu: `MIXFIX` giữ A/B/C/D, `MIX` xáo nhãn.
 
 Đuôi `@best` nghĩa là AutoRound chạy công thức khuyên dùng cho 2 bit: 1.000 bước, `auto_round_v2`.
 

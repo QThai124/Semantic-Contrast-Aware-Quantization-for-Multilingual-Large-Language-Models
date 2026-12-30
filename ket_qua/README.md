@@ -35,9 +35,38 @@ Vẫn các bản nén ở mục 1. Đề là 531 câu đọc hiểu Belebele, m�
 | Mistral-7B | 2 bit, câu mẫu A/B/C | 0,0 | 0,1 | 30,2 |
 | Mistral-7B | 2 bit, **xáo nhãn** | 24,4 | **48,6** | **34,9** |
 
-Bản nén theo cách thường làm không chọn D lần nào (Qwen3-4B) và chọn 2 lần (Mistral-7B). Lỗi này xảy ra khi câu mẫu không có chữ D. Trên Qwen3-4B, bản xáo nhãn chọn D quá tay nên chưa đạt trọn luật.
+Bản nén theo cách thường làm không chọn D lần nào (Qwen3-4B) và chọn 2 lần (Mistral-7B). Lỗi này xảy ra khi câu mẫu không có chữ D. Trên Qwen3-4B, bản xáo nhãn chọn D quá tay nên chưa đạt trọn luật. Mục 3 chữa chỗ này.
 
-## 3. Các cách sửa khác (W2I)
+## 3. Trộn hai loại câu mẫu, và nén 3, 4 bit (W2P)
+
+Qwen3-4B, AutoRound, công thức khuyên dùng. Bản trộn vẫn có 768 câu mẫu: 552 câu cặp và 216 câu đọc hiểu, đoạn văn không trùng đề kiểm. JointAcc ở 2 bit, ba tập:
+
+| 768 câu mẫu gồm | Câu cặp: A/B/C | Câu cặp: X/Y/Z, 1/2/3 | Đọc hiểu: A/B/C/D | Đọc hiểu: W/X/Y/Z, 1/2/3/4 |
+|---|---|---|---|---|
+| Bản gốc 16 bit, chưa nén | 55,1 | 54,3 | 82,6 | 80,7 |
+| Câu cặp, chữ cố định | 44,7 | 0,0 | 38,5 | 0,0 |
+| Câu cặp, xáo nhãn | 48,8 | 48,2 | 49,9 | 45,4 |
+| Trộn hai loại, chữ cố định | 48,0 | 0,0 | 73,8 | 0,7 |
+| **Trộn hai loại, xáo nhãn** | **48,7** | **48,3** | **73,4** | **70,6** |
+
+- Trộn mà giữ chữ quen: đổi ký hiệu là trả lời lạc ở 100,0% số câu cặp và 97,8% số câu đọc hiểu.
+- Trộn và xáo đạt cả bốn điều đặt trước. Đọc hiểu A/B/C/D +23,4 [+16,9; +29,9] điểm so với bản chỉ xáo câu cặp, câu cặp +0,0 [−0,5; +0,6] điểm, chọn D 27,1%.
+- Ở câu A/B/C/D, phần tăng là nhờ trộn. Xáo nhãn quyết định khi đổi ký hiệu.
+
+Nén 3 và 4 bit, câu mẫu chỉ có câu cặp:
+
+| Bản | Số bộ câu mẫu | Viết nhầm chữ, % | JointAcc, ký hiệu mới | JointAcc, A/B/C | JointAcc, đọc hiểu A/B/C/D |
+|---|---|---|---|---|---|
+| Bản gốc 16 bit | | 0,0 | 54,3 | 55,1 | 82,6 |
+| 4 bit, chữ cố định | 1 | 0,0 | 54,8 | 55,4 | 80,6 |
+| 3 bit, chữ cố định | 3 | 9,5 | 48,8 | 54,5 | 76,7 |
+| 3 bit, xáo nhãn | 3 | 0,0 | 52,6 | 53,7 | 76,4 |
+| 2 bit, chữ cố định | 3 | 100,0 | 0,0 | 44,7 | 38,5 |
+| 2 bit, xáo nhãn | 3 | 0,0 | 48,2 | 48,8 | 49,9 |
+
+Theo luật đã khóa, 3 bit còn dấu hiệu nhẹ, chưa đủ để tính là lỗi, còn 4 bit không thấy lỗi nhưng mới một tập. Ở 3 bit, lỗi nằm gọn ở câu X/Y/Z (17–21% số câu).
+
+## 4. Các cách sửa khác (W2I)
 
 LoaQ-R 2 bit, hai tập. Mọi dòng đều đã đổi thứ tự nghĩa. Số là tỷ lệ viết nhầm chữ khi đề dùng ký hiệu mới.
 
@@ -52,7 +81,7 @@ LoaQ-R 2 bit, hai tập. Mọi dòng đều đã đổi thứ tự nghĩa. Số 
 | Xáo chữ ở 1/8 số câu | 0,5 | 28,3 | chỉ Qwen3-4B |
 | **Xáo chữ ở mọi câu** | **0,0** | **0,0** | **cả hai** |
 
-## 4. So với các cách nén hiện có (W2B, W2C, W2D, W2E)
+## 5. So với các cách nén hiện có (W2B, W2C, W2D, W2E)
 
 JointAcc khi hỏi bằng A/B/C và ép chọn trong ba đáp án, trung bình sáu thứ tự nghĩa, hai tập. Hai mô hình của nhóm, 2 bit.
 
@@ -67,7 +96,7 @@ JointAcc khi hỏi bằng A/B/C và ép chọn trong ba đáp án, trung bình s
 | GPTAQ-R, **xáo thứ tự nghĩa** | 70,5 | 57,4 |
 | LoaQ-R, **xáo thứ tự nghĩa** | **70,9** | **58,6** |
 
-## 5. Hai bài phụ, kho xáo đủ chữ A–Z (W2O)
+## 6. Hai bài phụ, kho xáo đủ chữ A–Z (W2O)
 
 LoaQ-R 2 bit, ba tập, đề dùng ký hiệu mới. Mũi tên: chữ cố định → kho cũ (A–W hoặc A–V) → kho A–Z.
 
@@ -78,7 +107,7 @@ LoaQ-R 2 bit, ba tập, đề dùng ký hiệu mới. Mũi tên: chữ cố đ�
 | Đọc hiểu Belebele | Qwen3-4B | 5,2 → 0,3 → **0,1** | 60,4 → 66,8 → **68,3** | 82,8 | chữa được |
 | Chọn câu chắc chắn đúng | Qwen3-4B | 9,1 → 4,3 → 4,3 | 55,4 → 65,8 → **66,3** | 71,3 | còn thiếu, luật cho 3,5 |
 
-## 6. Vì sao có lỗi
+## 7. Vì sao có lỗi
 
 - **Đổi chữ trong câu mẫu thì chữ viết nhầm đổi theo** (W2G). Trên Mistral-7B, câu mẫu cố định K/P/R làm bản nén viết K, P hoặc R ở 37,2% số câu, không lần nào viết A, B, C.
 - **Bản nén vẫn hiểu câu nhưng gần như không nhìn xem đề cho chữ nào** (thăm dò, từ W2L). Lấy hai câu hỏi chỉ khác nhau một thứ, đo xem tín hiệu bên trong khác nhau bao nhiêu, bản gốc là 100%:
@@ -90,9 +119,9 @@ LoaQ-R 2 bit, ba tập, đề dùng ký hiệu mới. Mũi tên: chữ cố đ�
 
 Phép đo này giúp hiểu lỗi, nhưng không dùng để báo trước lỗi được: luật khóa ở W2I cho kết quả "yếu".
 
-## 7. Giới hạn
+## 8. Giới hạn
 
-- Bản 2 bit vẫn kém bản gốc, nhiều nhất ở câu đọc hiểu bốn đáp án.
+- Bản 2 bit vẫn kém bản gốc. Ở câu đọc hiểu bốn đáp án, bản tốt nhất trên Qwen3-4B còn thua 9,2 điểm. Trộn câu mẫu chưa thử trên Mistral-7B.
 - Không phải thuật toán nào cũng bị. GPTAQ-R chỉ viết nhầm chữ ở 0,6% (Qwen3-4B) và 4,3% (Mistral-7B).
 - ACBQ-R bản nhóm viết lại chưa chữa được theo luật trên mô hình nào: bản 2 bit gần như không còn đọc đề.
 - GPTQ trên Qwen3-4B: chữ viết nhầm từ 15,4% về 0,0%, nhưng JointAcc với A/B/C giảm 4,2 điểm, luật chỉ cho 3.
@@ -102,4 +131,4 @@ Phép đo này giúp hiểu lỗi, nhưng không dùng để báo trước lỗi
 
 ## Bảng gốc
 
-Thư mục `bang` có bảng tổng hợp do chương trình viết ra cho cả 13 gói, W2B tới W2O (306 lượt nén, không có gói W2K). Đọc `summary.txt` trước, `decision.json` ghi kết luận theo luật. Gói W2M dừng sớm nên chỉ có `first.txt`.
+Thư mục `bang` có bảng tổng hợp do chương trình viết ra cho cả 14 gói, W2B tới W2P (319 lượt nén, không có gói W2K). Đọc `summary.txt` trước, `decision.json` ghi kết luận theo luật. Gói W2M dừng sớm nên chỉ có `first.txt`.

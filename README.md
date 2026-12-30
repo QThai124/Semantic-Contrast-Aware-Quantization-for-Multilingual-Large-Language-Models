@@ -31,7 +31,13 @@ AutoRound 0.17.0, công thức khuyên dùng cho 2 bit, trung bình ba tập câ
 | 2 bit, câu mẫu A/B/C | 100% | 0,0 | 99,8% | 0,0 |
 | 2 bit, **xáo nhãn** | **0%** | **48,2** | **0%** | **43,4** |
 
-Khi hỏi bốn đáp án A/B/C/D bình thường, bản nén dùng câu mẫu A/B/C gần như không bao giờ chọn D. Có xáo nhãn thì nó trả lời đúng 73,5% (Qwen3-4B) và 48,6% (Mistral-7B) số câu có đáp án D. Đủ bảng và phần giới hạn: [ket_qua/README.md](ket_qua/README.md).
+Khi hỏi bốn đáp án A/B/C/D bình thường, bản nén dùng câu mẫu A/B/C gần như không bao giờ chọn D. Có xáo nhãn thì nó trả lời đúng 73,5% (Qwen3-4B) và 48,6% (Mistral-7B) số câu có đáp án D.
+
+Thay 216 câu mẫu bằng câu đọc hiểu và vẫn xáo nhãn thì Qwen3-4B đạt JointAcc 73,4 ở câu bốn đáp án (bản gốc 82,6; chỉ có câu cặp thì 49,9), còn câu cặp giữ nguyên. Trộn mà giữ chữ quen thì chưa đủ: đề đổi ký hiệu là JointAcc lại về gần 0.
+
+Lỗi nhẹ đi khi nén ít hơn: cùng công thức trên Qwen3-4B, bản 3 bit viết nhầm chữ ở 9,5% số câu, bản 4 bit 0% (mới một tập câu mẫu).
+
+Đủ bảng và phần giới hạn: [ket_qua/README.md](ket_qua/README.md).
 
 ## Chạy thử
 
@@ -54,7 +60,7 @@ premises = [
 prompts = calibration(premises, "xao_loai", seed=1009)
 ```
 
-Đưa các câu này qua mẫu hội thoại của mô hình rồi dùng làm tập hiệu chuẩn cho thuật toán nén. Khi dùng thật, hãy tự khai báo kho ký hiệu (tham số `pools`) sao cho có đủ mọi ký hiệu sẽ gặp.
+Đưa các câu này qua mẫu hội thoại của mô hình rồi dùng làm tập hiệu chuẩn cho thuật toán nén. Khi dùng thật, hãy tự khai báo kho ký hiệu (tham số `pools`) sao cho có đủ mọi ký hiệu sẽ gặp, và cho mọi loại câu hỏi sẽ gặp vào câu mẫu.
 
 ## Cấu trúc
 
@@ -62,7 +68,7 @@ prompts = calibration(premises, "xao_loai", seed=1009)
 |---|---|
 | `xao_nhan/` | Thư viện nhỏ: viết câu mẫu có xáo nhãn, chấm câu trả lời |
 | `vi_du.py`, `tests/` | Ví dụ và kiểm thử, chạy trên CPU |
-| `thi_nghiem/` | Mã của bốn gói thí nghiệm, đúng như đã chạy trên RTX 5090 |
+| `thi_nghiem/` | Mã của năm gói thí nghiệm, đúng như đã chạy trên RTX 5090 |
 | `ket_qua/` | Kết quả, giới hạn và bảng tổng hợp của từng gói |
 
 Với cùng các câu của thí nghiệm, hàm `calibration` viết lại đúng từng token các tập câu mẫu đã dùng (đã đối chiếu trên ba tập của Qwen3-4B). Câu hỏi, câu trả lời từng câu và trọng số không nằm trong repo; nguồn dữ liệu ghi ở [thi_nghiem/README.md](thi_nghiem/README.md).
