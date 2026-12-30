@@ -1,0 +1,23 @@
+{
+  "version": "W2C-calibration-code-1",
+  "family": "mistral",
+  "bits": 2,
+  "seeds": [2609, 2621],
+  "views": ["012", "021", "102", "120", "201", "210", "local"],
+  "primary_views": ["012", "021", "102", "120", "201", "210"],
+  "group_size": 128,
+  "damping": 0.01,
+  "eval_batch": 12,
+  "cal_batch": 4,
+  "dev_premises": 400,
+  "cal_premises": 128,
+  "quantizer": {"solver": "LoaQ", "clip": 2.4, "alpha": 0.4, "beta": 0.15},
+  "arms": {"K210": ["210"], "CYC": ["012", "120", "201"]},
+  "reference": ["BF16", "K012"],
+  "test1": {"arm": "K210", "view": "210", "main_cause_at_least": 47.4, "rejected_below": 38.6},
+  "test2": {"arm": "CYC", "unseen": ["102", "210"], "unseen_at_least": 45.0, "keep_view": "012", "max_drop": 3.0},
+  "anchor_agreement": 0.995,
+  "min_free_gib": 26,
+  "bootstrap": 20000,
+  "bootstrap_seed": 72371
+}

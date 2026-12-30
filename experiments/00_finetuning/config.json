@@ -1,0 +1,24 @@
+{
+ "qwen": {
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "labels": [32, 33, 34],
+  "pad": 151643,
+  "selected_step": 576,
+  "data_sha256": {
+   "train": "5a09deebfb0fffa1c3c43e450e6c6b9d153a995458cdaad57ec083ddec0cdb17",
+   "dev": "8ab001fd6cffcb26e442a2ade5df01a81165eef5847e5ac0a38c933f835c8898"
+  },
+  "training": {"teacher_seed": 1234, "learning_rate": 0.0001, "rank": 8, "alpha": 16, "dropout": 0.05, "train_batch": 4, "grad_accum": 8, "eval_batch": 16}
+ },
+ "mistral": {
+  "model": "mistralai/Mistral-7B-Instruct-v0.3",
+  "labels": [1098, 1133, 1102],
+  "pad": 2,
+  "selected_step": 768,
+  "data_sha256": {
+   "train": "bd5113f533ee0155ef8ad91ebc5a788c18f2d185c0274a57cbe1e9be6fbf64ab",
+   "dev": "efae1d3c0b1794365b4b7c5fe13221f8f7317e02dc6cbfa82d7a9a6521fe7e33"
+  },
+  "training": {"teacher_seed": 1234, "learning_rate": 0.0001, "rank": 8, "alpha": 16, "dropout": 0.05, "train_batch": 2, "grad_accum": 16, "eval_batch": 12}
+ }
+}

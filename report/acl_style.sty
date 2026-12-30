@@ -1,0 +1,51 @@
+% Bố cục hai cột giống mẫu ACL mà nhóm dùng ở báo cáo Đề tài 9.
+% Tệp này viết lại từ đầu, chỉ để biên dịch được khi máy không có acl.sty.
+% Nếu có bộ mẫu chính thức (acl.sty): thay dòng \usepackage{acl_style} trong tệp .tex
+% bằng \usepackage[final]{acl}, phần nội dung giữ nguyên.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{acl_style}[2026/12/30 Bo cuc hai cot theo mau ACL]
+\RequirePackage[a4paper,margin=2.5cm]{geometry}
+\RequirePackage[round,authoryear]{natbib}
+\RequirePackage{caption}
+\RequirePackage{xcolor}
+\RequirePackage{xurl}
+\definecolor{mauxanh}{rgb}{0,0,0.5}
+\RequirePackage[colorlinks=true,allcolors=mauxanh,breaklinks=true]{hyperref}
+\twocolumn
+\sloppy
+\flushbottom
+\setlength\columnsep{0.6cm}
+\setlength\parindent{1em}
+\setlength\parskip{0pt plus 1pt}
+\pagestyle{empty}
+% Tiêu đề và tên nhóm
+\newlength\khungtieude
+\setlength\khungtieude{5cm}
+\renewcommand\maketitle{\par\begingroup
+  \twocolumn[{\vbox to \khungtieude{\hsize\textwidth\linewidth\hsize\vskip 0.125in minus 0.125in
+    \centering{\Large\bfseries\@title\par}\vskip 0.2in plus 1fil minus 0.1in
+    {\normalsize\@author\par}\vskip 0.3in plus 2fil minus 0.1in}}]%
+  \thispagestyle{empty}\endgroup}
+\renewenvironment{abstract}%
+  {\begin{center}\large\bfseries\abstractname\end{center}\list{}{\leftmargin17pt\rightmargin17pt\topsep0pt}\item\relax\small}%
+  {\endlist}
+% Mục
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.0ex plus -0.5ex minus -.2ex}%
+  {1.5ex plus 0.3ex minus .2ex}{\large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.8ex plus -0.5ex minus -.2ex}%
+  {0.8ex plus .2ex}{\normalsize\bfseries\raggedright}}
+\setcounter{secnumdepth}{3}
+% Chú thích hình, bảng
+\captionsetup{font=small,labelsep=colon,justification=justified,singlelinecheck=true,skip=8pt}
+\captionsetup[table]{position=bottom}
+% Trang hoặc cột chỉ có hình, bảng: xếp từ trên xuống
+\setlength\@fptop{0pt}
+\setlength\@dblfptop{0pt}
+% Tránh để một dòng lẻ ở đầu hoặc cuối cột
+\widowpenalty=10000
+\clubpenalty=10000
+% Tài liệu tham khảo
+\setlength\bibhang{1em}
+\setlength\bibsep{0.65em plus 0.3em minus 0.2em}
+\renewcommand\bibfont{\small}
+\endinput

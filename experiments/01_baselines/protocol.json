@@ -1,0 +1,24 @@
+{
+  "version": "W2B-strong-baselines-1",
+  "bits": 2,
+  "seeds": [2609, 2621],
+  "views": ["012", "021", "102", "120", "201", "210", "local"],
+  "primary_views": ["012", "021", "102", "120", "201", "210"],
+  "group_size": 128,
+  "damping": 0.01,
+  "eval_batch": 12,
+  "cal_batch": 4,
+  "dev_premises": 400,
+  "cal_premises": 128,
+  "arms": {
+    "GPTQ-clip": {"solver": "V6", "clip": 2.4},
+    "GPTAQ-R": {"solver": "GPTAQ", "clip": 2.4, "alpha": 0.25, "beta": 0.0},
+    "LoaQ-R": {"solver": "LoaQ", "clip": 2.4, "alpha": 0.4, "beta": 0.15}
+  },
+  "reference": ["BF16", "GPTQ", "ACBQ-R"],
+  "recovery_gate": 0.5,
+  "anchor_agreement": 0.995,
+  "min_free_gib": 26,
+  "bootstrap": 20000,
+  "bootstrap_seed": 72371
+}

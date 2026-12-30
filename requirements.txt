@@ -1,0 +1,11 @@
+# Dùng cho lượng tử hóa, đánh giá và tải dữ liệu. Các lệnh chạy trên CPU (demo, kiểm thử, vẽ biểu đồ) không cần tệp này.
+# Cài PyTorch bản CUDA trước: pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cu128
+torch==2.9.1
+transformers==4.57.3
+auto-round==0.17.0
+accelerate==1.12.0
+datasets==4.1.1
+numpy==2.2.6
+pyarrow==22.0.0
+huggingface-hub>=0.36,<1
+safetensors==0.7.0
