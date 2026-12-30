@@ -7,6 +7,8 @@ Mọi số ở đây tính bằng phần trăm, trung bình trên các tập câ
 - **JointAcc:** đúng ở cả bản tiếng Anh lẫn bản tiếng Việt của cùng một câu.
 - **Ký hiệu mới:** đề dùng X/Y/Z và 1/2/3. Không ký hiệu nào trong số này có trong câu mẫu.
 
+Hai gói có báo cáo riêng: [W2G, vì sao phải xáo nhãn](W2G.md) và [W2Q, trộn câu mẫu trên Mistral-7B](W2Q.md).
+
 ## 1. AutoRound, công thức khuyên dùng cho 2 bit (W2L, W2N)
 
 Công cụ bản phát hành 0.17.0, 1.000 bước, không sửa dòng nào. Chỉ đổi câu mẫu, ba tập mỗi dòng.
@@ -35,9 +37,11 @@ Vẫn các bản nén ở mục 1. Đề là 531 câu đọc hiểu Belebele, m�
 | Mistral-7B | 2 bit, câu mẫu A/B/C | 0,0 | 0,1 | 30,2 |
 | Mistral-7B | 2 bit, **xáo nhãn** | 24,4 | **48,6** | **34,9** |
 
-Bản nén theo cách thường làm không chọn D lần nào (Qwen3-4B) và chọn 2 lần (Mistral-7B). Lỗi này xảy ra khi câu mẫu không có chữ D. Trên Qwen3-4B, bản xáo nhãn chọn D quá tay nên chưa đạt trọn luật. Mục 3 chữa chỗ này.
+Bản nén theo cách thường làm không chọn D lần nào (Qwen3-4B) và chọn 2 lần (Mistral-7B). Lỗi này xảy ra khi câu mẫu không có chữ D.
 
-## 3. Trộn hai loại câu mẫu, và nén 3, 4 bit (W2P)
+Chỉ Mistral-7B đạt trọn luật. Trên Qwen3-4B, bản xáo nhãn chọn D quá tay. Mục 3 chữa chỗ này.
+
+## 3. Trộn hai loại câu mẫu, và nén 3, 4 bit (W2P, W2Q)
 
 Qwen3-4B, AutoRound, công thức khuyên dùng. Bản trộn vẫn có 768 câu mẫu: 552 câu cặp và 216 câu đọc hiểu, đoạn văn không trùng đề kiểm. JointAcc ở 2 bit, ba tập:
 
@@ -52,6 +56,19 @@ Qwen3-4B, AutoRound, công thức khuyên dùng. Bản trộn vẫn có 768 câu
 - Trộn mà giữ chữ quen: đổi ký hiệu là trả lời lạc ở 100,0% số câu cặp và 97,8% số câu đọc hiểu.
 - Trộn và xáo đạt cả bốn điều đặt trước. Đọc hiểu A/B/C/D +23,4 [+16,9; +29,9] điểm so với bản chỉ xáo câu cặp, câu cặp +0,0 [−0,5; +0,6] điểm, chọn D 27,1%.
 - Ở câu A/B/C/D, phần tăng là nhờ trộn. Xáo nhãn quyết định khi đổi ký hiệu.
+
+Mistral-7B, cùng câu mẫu và cùng luật:
+
+| Mô hình | 768 câu mẫu gồm | Câu cặp: A/B/C | Câu cặp: X/Y/Z, 1/2/3 | Đọc hiểu: A/B/C/D | Đọc hiểu: W/X/Y/Z, 1/2/3/4 |
+|---|---|---|---|---|---|
+| Mistral-7B | Bản gốc 16 bit, chưa nén | 40,1 | 42,5 | 54,7 | 58,4 |
+| Mistral-7B | Câu cặp, chữ cố định | 37,6 | 0,0 | 30,2 | 5,3 |
+| Mistral-7B | Câu cặp, xáo nhãn | 42,0 | 43,4 | 34,9 | 34,6 |
+| Mistral-7B | Trộn hai loại, chữ cố định | 40,0 | 4,2 | 48,7 | 21,7 |
+| Mistral-7B | **Trộn hai loại, xáo nhãn** | **43,0** | **43,4** | **45,9** | **49,1** |
+
+- **Trộn và xáo đạt cả bốn điều đặt trước trên cả hai mô hình.** Chọn D ở 27,1% (Qwen3-4B) và 22,4% (Mistral-7B) số câu, hai bản gốc đều là 26,7%.
+- **Cái giá của xáo nhãn:** nếu đề đọc hiểu luôn là A/B/C/D thì bản trộn có xáo kém bản trộn giữ chữ quen 0,4 điểm trên Qwen3-4B và 2,7 điểm trên Mistral-7B.
 
 Nén 3 và 4 bit, câu mẫu chỉ có câu cặp:
 
@@ -109,10 +126,10 @@ LoaQ-R 2 bit, ba tập, đề dùng ký hiệu mới. Mũi tên: chữ cố đ�
 
 ## 7. Vì sao có lỗi
 
-- **Đổi chữ trong câu mẫu thì chữ viết nhầm đổi theo** (W2G). Trên Mistral-7B, câu mẫu cố định K/P/R làm bản nén viết K, P hoặc R ở 37,2% số câu, không lần nào viết A, B, C.
-- **Bản nén vẫn hiểu câu nhưng gần như không nhìn xem đề cho chữ nào** (thăm dò, từ W2L). Lấy hai câu hỏi chỉ khác nhau một thứ, đo xem tín hiệu bên trong khác nhau bao nhiêu, bản gốc là 100%:
+- **Đổi chữ trong câu mẫu thì chữ viết nhầm đổi theo** ([W2G](W2G.md)). Trên Mistral-7B, câu mẫu cố định K/P/R làm bản nén viết K, P hoặc R ở 37,2% số câu, không lần nào viết A, B, C.
+- **Bản nén vẫn hiểu câu nhưng gần như không nhìn xem đề cho chữ nào** (thăm dò, W2L). Lấy hai câu hỏi chỉ khác nhau một thứ, đo xem tín hiệu bên trong khác nhau bao nhiêu, bản gốc là 100%:
 
-| Đổi một thứ trong đề | Qwen3-4B, A/B/C → xáo nhãn | Mistral-7B, A/B/C → xáo nhãn |
+| Đổi một thứ trong đề, A/B/C → xáo nhãn | Qwen3-4B | Mistral-7B |
 |---|---|---|
 | Đổi chữ đáp án | 8 → 76 | 13 → 82 |
 | Đổi nội dung câu | 76 → 67 | 80 → 72 |
@@ -121,7 +138,8 @@ Phép đo này giúp hiểu lỗi, nhưng không dùng để báo trước lỗi
 
 ## 8. Giới hạn
 
-- Bản 2 bit vẫn kém bản gốc. Ở câu đọc hiểu bốn đáp án, bản tốt nhất trên Qwen3-4B còn thua 9,2 điểm. Trộn câu mẫu chưa thử trên Mistral-7B.
+- Bản 2 bit vẫn kém bản gốc. Ở câu đọc hiểu bốn đáp án, bản tốt nhất còn thua 9,2 điểm (Qwen3-4B) và 8,8 điểm (Mistral-7B).
+- Trên văn bản web, mọi bản 2 bit đều kém xa bản gốc: độ rối gấp 1,4–1,7 lần trên Mistral-7B. Xáo nhãn không làm kém thêm. Qwen3-4B chưa đo.
 - Không phải thuật toán nào cũng bị. GPTAQ-R chỉ viết nhầm chữ ở 0,6% (Qwen3-4B) và 4,3% (Mistral-7B).
 - ACBQ-R bản nhóm viết lại chưa chữa được theo luật trên mô hình nào: bản 2 bit gần như không còn đọc đề.
 - GPTQ trên Qwen3-4B: chữ viết nhầm từ 15,4% về 0,0%, nhưng JointAcc với A/B/C giảm 4,2 điểm, luật chỉ cho 3.
@@ -131,4 +149,4 @@ Phép đo này giúp hiểu lỗi, nhưng không dùng để báo trước lỗi
 
 ## Bảng gốc
 
-Thư mục `bang` có bảng tổng hợp do chương trình viết ra cho cả 14 gói, W2B tới W2P (319 lượt nén, không có gói W2K). Đọc `summary.txt` trước, `decision.json` ghi kết luận theo luật. Gói W2M dừng sớm nên chỉ có `first.txt`.
+Thư mục `bang` có bảng tổng hợp do chương trình viết ra cho cả 15 gói, W2B tới W2Q (325 lượt nén, không có gói W2K). Đọc `summary.txt` trước, `decision.json` ghi kết luận theo luật. Gói W2M dừng sớm nên chỉ có `first.txt`.
