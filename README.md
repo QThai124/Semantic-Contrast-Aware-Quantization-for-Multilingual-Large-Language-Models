@@ -70,6 +70,7 @@ prompts = calibration(premises, "xao_loai", seed=1009)
 | `vi_du.py`, `tests/` | Ví dụ và kiểm thử, chạy trên CPU |
 | `thi_nghiem/` | Mã của năm gói thí nghiệm, đúng như đã chạy trên RTX 5090 |
 | `ket_qua/` | Kết quả, giới hạn và bảng tổng hợp của từng gói |
+| `slide/` | Slide thuyết trình ngày 30/12/2026, viết bằng Beamer, biên dịch bằng XeLaTeX |
 
 Với cùng các câu của thí nghiệm, hàm `calibration` viết lại đúng từng token các tập câu mẫu đã dùng (đã đối chiếu trên ba tập của Qwen3-4B). Câu hỏi, câu trả lời từng câu và trọng số không nằm trong repo; nguồn dữ liệu ghi ở [thi_nghiem/README.md](thi_nghiem/README.md).
 
