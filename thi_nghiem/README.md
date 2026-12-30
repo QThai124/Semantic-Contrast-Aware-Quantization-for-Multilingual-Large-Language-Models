@@ -1,0 +1,49 @@
+# Các gói thí nghiệm
+
+Mỗi thư mục là mã của một gói, đúng như đã chạy trên một RTX 5090.
+
+| Gói | Câu hỏi cần trả lời | Số lượt nén |
+|---|---|---|
+| `W2I-cac-cach-sua` | Thêm câu mẫu, tăng damping hay pha văn bản web có thay được xáo nhãn không? Lỗi có ở GPTQ, GPTAQ-R, LoaQ-R, ACBQ-R không? | 80 |
+| `W2L-autoround` | Công cụ AutoRound bản phát hành, chạy đúng công thức nó khuyên dùng cho 2 bit, có bị lỗi không và xáo nhãn có chữa được không? | 17 |
+| `W2N-bon-dap-an` | Hỏi bốn đáp án A/B/C/D bình thường thì bản nén có dùng được D không? | 12 |
+| `W2O-kho-du-chu` | Ở hai bài phụ, cho mọi chữ sẽ dùng vào kho xáo thì có hết trả lời lạc không? | 14 |
+
+Ba gói trước đó không chép vào đây: W2G và W2H dùng đúng phần mã nén của W2I, còn W2J là bản đầu của W2L.
+
+## Đọc một gói
+
+| Tệp | Nội dung |
+|---|---|
+| `PROTOCOL.md` | Câu hỏi, luật chấm và dự đoán, viết trước khi chạy |
+| `protocol.json` | Mọi ngưỡng và thông số, chương trình đọc trực tiếp từ đây |
+| `design.py` | Danh sách lượt chạy và khóa: sửa mã, dữ liệu hay ngưỡng sau lượt đầu thì gói từ chối chạy tiếp |
+| `prepare.py` | Viết câu mẫu |
+| `worker.py` | Nén một mô hình rồi hỏi nó |
+| `report.py` | Chấm theo luật, viết bảng |
+| `replay.py` | Tính lại mọi bảng từ câu trả lời đã lưu, trên máy khác |
+
+Thuật toán nén nằm ở `solver.py` (GPTQ), `arms.py` (GPTAQ-R, LoaQ-R) và `acbq.py` (ACBQ-R, chỉ có trong W2I). Đuôi "-R" là bản nhóm viết lại theo bài báo, có thể kém bản của tác giả. AutoRound thì gọi thẳng công cụ chính thức, xem hàm `compress` trong `W2L-autoround/worker.py`.
+
+## Tên các tập câu mẫu
+
+| Trong gói | Trong thư viện `xao_nhan` | Ký hiệu | Thứ tự nghĩa |
+|---|---|---|---|
+| `K012` | `co_dinh` | luôn A/B/C | luôn một thứ tự, cách thường làm |
+| `CYC` | `xao_nghia` | luôn A/B/C | ba thứ tự thay phiên |
+| `MULTI` | `xao_chu` | ba chữ A–W, mỗi câu một bộ | ba thứ tự thay phiên |
+| `WIDE` | `xao_loai` | đổi cả loại ký hiệu ở mỗi câu | ba thứ tự thay phiên |
+
+Đuôi `@best` nghĩa là AutoRound chạy công thức khuyên dùng cho 2 bit: 1.000 bước, `auto_round_v2`.
+
+## Thiếu gì so với gói gốc
+
+- Câu hỏi, câu trả lời từng câu và trọng số không nằm trong repo. Vì vậy các gói này để đọc và đối chiếu, chưa chạy lại được ngay. Phần chạy được ngay là thư viện `xao_nhan` ở thư mục gốc.
+- `SHA256SUMS` là danh sách của gói gốc, nên có tên những tệp không ở đây.
+- `PROTOCOL.md` của W2L có sửa vài câu chữ. Đầu tệp ghi mã băm của bản gốc.
+
+## Dữ liệu
+
+- Câu cặp: [XNLI](https://huggingface.co/datasets/facebook/xnli), phần train. Bản tiếng Việt là dịch máy. Câu mẫu và câu kiểm không chung tiền đề nào.
+- Câu đọc hiểu: [Belebele](https://huggingface.co/datasets/facebook/belebele), do người viết và người dịch, giấy phép CC BY-SA 4.0.
+- Mô hình: Qwen3-4B-Instruct-2507 và Mistral-7B-Instruct-v0.3 công khai, cùng hai bản nhóm tinh chỉnh cho bài NLI.

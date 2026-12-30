@@ -2,7 +2,7 @@
 
 *Semantic-Contrast-Aware Quantization for Multilingual Large Language Models*
 
-Nén mô hình ngôn ngữ xuống 2 bit làm nó nhỏ đi gần 7 lần, nhưng có thể làm hỏng một việc rất cơ bản: trả lời bằng đúng ký hiệu mà đề cho. Repo này gồm cách chữa lỗi đó, viết thành một thư viện nhỏ.
+Nén mô hình ngôn ngữ xuống 2 bit làm nó nhỏ đi gần 7 lần, nhưng có thể làm hỏng một việc rất cơ bản: trả lời bằng đúng ký hiệu mà đề cho. Repo này gồm cách chữa lỗi đó và mã thí nghiệm của nhóm trên bài suy luận câu cặp (NLI) Anh–Việt.
 
 ## Lỗi
 
@@ -48,6 +48,9 @@ prompts = calibration(premises, "xao_loai", seed=1009)
 |---|---|
 | `xao_nhan/` | Thư viện nhỏ: viết câu mẫu có xáo nhãn, chấm câu trả lời |
 | `vi_du.py`, `tests/` | Ví dụ và kiểm thử, chạy trên CPU |
+| `thi_nghiem/` | Mã của bốn gói thí nghiệm, đúng như đã chạy trên RTX 5090 |
+
+Với cùng các câu của thí nghiệm, hàm `calibration` viết lại đúng từng token các tập câu mẫu đã dùng (đã đối chiếu trên ba tập của Qwen3-4B). Câu hỏi, câu trả lời từng câu và trọng số không nằm trong repo; nguồn dữ liệu ghi ở [thi_nghiem/README.md](thi_nghiem/README.md).
 
 ## Tài liệu tham khảo
 
