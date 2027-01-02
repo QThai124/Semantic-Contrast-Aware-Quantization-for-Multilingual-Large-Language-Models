@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from statistics import correlation
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -20,7 +21,7 @@ from label_shuffle.evaluation import ORDERS, pair_questions, statement_questions
 from label_shuffle.prompts import calibration
 from tables import FOUR, KPR_SETS, NEW_PAIR, PAIR, PUBLIC, QWEN, ROOT, average, cause, mean, remedy, table, vn
 from test_label_shuffle import PREMISES, labels
-from test_report import number_rows, tex
+from test_report import number_rows, prose, tex
 
 
 def written(table, columns=None):
@@ -95,8 +96,17 @@ class ReportNumbers(unittest.TestCase):
                 model, arm = {"qwen": "pubqwen", "mistral": "pubmistral", "llama": "pubsealion"}[row.model], {"fixed": "K012", "symbols": "WIDE"}[row.calibration]
                 self.assertEqual([vn(x) for x in row.report[4:6]], [vn(mean(found[model, arm, k])) for k in ("letters", "content")])
 
+    def test_correlation(self):
+        """Tương quan hạng giữa hệ số chiếu và tỷ lệ nhầm chữ, đúng số bản nêu trong báo cáo."""
+        for short, model in zip(("qwen", "mistral"), PUBLIC, strict=True):
+            rows = [r for r in table("signal", "correlation") if r["model"] == model]
+            self.assertEqual(len(rows), len(reproduce.SIGNAL_RUNS[short]))
+            kept, wrong = facts.ranks([float(r["letters"]) + float(r["digits"]) for r in rows]), facts.ranks([float(r["wrong"]) for r in rows])
+            command = {"qwen": "\\Qwen", "mistral": "\\Mis"}[short]
+            self.assertIn(f"{vn(correlation(kept, wrong), 2)} trên {len(rows)} bản của {command}{{}}", prose())
+
     def test_each_set(self):
-        self.assertEqual([["; ".join(map(vn, sets)) for sets in row.report] for row in reproduce.TABLES["sets"].rows], number_rows("tab:sets", 4))
+        self.assertEqual([["; ".join(map(vn, sets)) for sets in row.report] for row in reproduce.TABLES["sets"].rows], number_rows("tab:sets", 5))
 
     def test_facts(self):
         """Số trong lời văn mà lệnh in kèm phải có trong báo cáo."""

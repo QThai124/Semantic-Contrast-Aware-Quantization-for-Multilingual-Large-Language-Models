@@ -16,6 +16,7 @@ MISTRAL = ("mistral", {})
 LLAMA = ("llama", {})
 MODELS = (("Qwen3-4B", QWEN), ("Mistral-7B", MISTRAL), ("Llama-SEA-LION-8B", LLAMA))
 PUBLIC = ("pubqwen", "pubmistral")  # tên hai mô hình công khai trong các bảng còn lại
+ALL = (*PUBLIC, "pubsealion")
 
 
 # ---------- đọc bảng và tính lại
@@ -61,6 +62,12 @@ def cause(column, model, calibration, task="nli", method="LoaQ-R", symbols=NEW_P
 def remedy(model, calibration, method="LoaQ-R", column="wrong"):
     """So xáo nhãn với các cách khắc phục khác, và hai thuật toán GPTQ, ACBQ-R."""
     return mean(float(r[column]) for r in pick(table("other_fixes"), model=model, method=method, calibration=calibration, symbols=NEW_PAIR))
+
+
+def detail(column, model, calibration, symbols):
+    """Câu cặp với nhãn cố định hoặc xáo nhãn, để riêng từng tập câu mẫu."""
+    rows = pick(table("pairs_detail"), model=model, calibration=calibration, symbols=symbols)
+    return [mean(float(r[column]) for r in rows if r["seed"] == s) for s in sorted({r["seed"] for r in rows})]
 
 
 KPR_SETS = ("1009", "1031", "1201")  # ba tập câu mẫu của phép thử K/P/R

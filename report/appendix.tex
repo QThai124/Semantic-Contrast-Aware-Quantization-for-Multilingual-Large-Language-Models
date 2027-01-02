@@ -36,21 +36,26 @@ GPTQ & damping 0,01; lưới cắt trên \Qwen{}, lưới min/max trên \Mis{}\\
 \centering
 \small
 \setlength{\tabcolsep}{3pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-Mô hình & Câu mẫu & JointAcc, câu cặp & JointAcc, đọc hiểu & Chọn D & Đúng khi D đúng\\
+ & \multicolumn{2}{c}{Câu cặp, ký hiệu mới} & \multicolumn{3}{c}{Đọc hiểu, A/B/C/D}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+Câu mẫu & Nhầm chữ & JointAcc & JointAcc & Chọn D & Đúng khi D đúng\\
 \midrule
-\Qwen & Nhãn cố định & 0,0; 0,0; 0,0 & 38,8; 38,0; 38,8 & 0,0; 0,0; 0,0 & 0,0; 0,0; 0,0\\
- & Xáo nhãn & 48,6; 47,8; 48,2 & 51,9; 48,4; 49,4 & 34,7; 39,6; 39,7 & 72,6; 73,6; 74,2\\
+\multicolumn{6}{@{}l}{\Qwen}\\
+Nhãn cố định & 100,0; 100,0; 100,0 & 0,0; 0,0; 0,0 & 38,8; 38,0; 38,8 & 0,0; 0,0; 0,0 & 0,0; 0,0; 0,0\\
+Xáo nhãn & 0,0; 0,0; 0,0 & 48,6; 47,8; 48,2 & 51,9; 48,4; 49,4 & 34,7; 39,6; 39,7 & 72,6; 73,6; 74,2\\
 \midrule
-\Mis & Nhãn cố định & 0,0; 0,0; 0,0 & 30,3; 29,5; 30,8 & 0,0; 0,1; 0,0 & 0,0; 0,4; 0,0\\
- & Xáo nhãn & 44,4; 43,0; 42,8 & 34,9; 34,0; 35,7 & 22,9; 25,6; 24,5 & 47,4; 48,7; 49,6\\
+\multicolumn{6}{@{}l}{\Mis}\\
+Nhãn cố định & 100,0; 99,5; 100,0 & 0,0; 0,0; 0,0 & 30,3; 29,5; 30,8 & 0,0; 0,1; 0,0 & 0,0; 0,4; 0,0\\
+Xáo nhãn & 0,0; 0,0; 0,0 & 44,4; 43,0; 42,8 & 34,9; 34,0; 35,7 & 22,9; 25,6; 24,5 & 47,4; 48,7; 49,6\\
 \midrule
-\Lla & Nhãn cố định & 0,0; 0,0; 0,0 & 29,8; 30,4; 29,6 & 0,0; 0,1; 0,0 & 0,2; 0,6; 0,0\\
- & Xáo nhãn & 51,1; 53,1; 52,3 & 37,7; 39,1; 32,2 & 22,1; 15,0; 7,9 & 45,7; 37,9; 25,1\\
+\multicolumn{6}{@{}l}{\Lla}\\
+Nhãn cố định & 100,0; 100,0; 100,0 & 0,0; 0,0; 0,0 & 29,8; 30,4; 29,6 & 0,0; 0,1; 0,0 & 0,2; 0,6; 0,0\\
+Xáo nhãn & 0,0; 0,0; 0,0 & 51,1; 53,1; 52,3 & 37,7; 39,1; 32,2 & 22,1; 15,0; 7,9 & 45,7; 37,9; 25,1\\
 \bottomrule
 \end{tabular*}
-\caption{Kết quả ở từng tập câu mẫu, theo thứ tự seed 1009, 1031, 1201 (\%). Câu mẫu chỉ có câu cặp. JointAcc của câu cặp tính với ký hiệu mới, ba cột còn lại tính với prompt A/B/C/D.}
+\caption{Kết quả ở từng tập câu mẫu, theo thứ tự seed 1009, 1031, 1201 (\%). Câu mẫu chỉ có câu cặp.}
 \label{tab:sets}
 \end{table*}
 
@@ -62,7 +67,7 @@ Lưới min/max lấy theo trọng số nhỏ nhất và lớn nhất trong mỗ
 Mười chữ Hy Lạp dùng để xáo là $\alpha$, $\beta$, $\gamma$, $\delta$, $\varepsilon$, $\zeta$, $\eta$, $\theta$, $\kappa$, $\lambda$. Mười từ chỉ màu là red, blue, green, gold, pink, black, white, brown, gray, orange. Prompt đọc hiểu có thêm W và 4. Hai ký hiệu này có trong kho, nên W/X/Y/Z và 1/2/3/4 không mới hoàn toàn.
 
 \subsection{Kết quả của từng tập câu mẫu}\label{app:sets}
-Bảng~\ref{tab:sets} cho thấy ba tập câu mẫu dẫn tới cùng một kết luận về nhầm chữ và việc mất D. Tỷ lệ chọn D của \Lla{} khi xáo nhãn thay đổi nhiều nhất, từ 7,9\% đến 22,1\%.
+Bảng~\ref{tab:sets} cho thấy ba tập câu mẫu dẫn tới cùng một kết luận: với nhãn cố định, bản 2 bit nhầm chữ ở ít nhất 99,5\% số câu và gần như không chọn D; với xáo nhãn, cả hai lỗi này không còn. Tỷ lệ chọn D của \Lla{} khi xáo nhãn thay đổi nhiều nhất, từ 7,9\% đến 22,1\%.
 
 \section{Chi tiết phân tích}\label{app:analysis}
 \subsection{Mức độ lỗi theo thuật toán lượng tử hóa}\label{app:algo}

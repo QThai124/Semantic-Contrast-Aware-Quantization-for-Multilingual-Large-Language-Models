@@ -1,0 +1,10 @@
+model,seed,said_A,said_B,said_C,said_D,said_other
+pubqwen,1009,64,164,302,0,0
+pubqwen,1031,33,181,316,0,0
+pubqwen,1201,48,174,308,0,0
+pubmistral,1009,93,118,319,0,0
+pubmistral,1031,104,85,339,2,0
+pubmistral,1201,76,106,348,0,0
+pubsealion,1009,17,52,460,1,0
+pubsealion,1031,78,78,371,3,0
+pubsealion,1201,32,87,411,0,0

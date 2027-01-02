@@ -2,8 +2,7 @@
 
     python -m unittest discover tests
 
-Mỗi hàng số trong báo cáo được tính lại rồi so từng ô, theo đúng thứ tự trong bảng. Bảng theo ngôn ngữ và quan hệ
-(tab:lang) cần câu trả lời của từng câu, không có trong kho, nên không kiểm được ở đây.
+Mỗi hàng số trong báo cáo được tính lại rồi so từng ô, theo đúng thứ tự trong bảng.
 """
 import re
 import sys
@@ -14,8 +13,8 @@ from statistics import mean
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from tables import (
-    FOUR, LLAMA, MISTRAL, MODELS, NEW_FOUR, NEW_PAIR, PAIR, PUBLIC, QWEN, REMEDIES, ROOT, average, cause, cells, change,
-    each_set, pick, remedy, table, text_loss, vn,
+    ALL, FOUR, LLAMA, MISTRAL, MODELS, NEW_FOUR, NEW_PAIR, PAIR, PUBLIC, QWEN, REMEDIES, ROOT, average, cause, cells, change,
+    detail, each_set, interval, pick, remedy, table, text_loss, vn,
 )
 
 SOURCES = (QWEN, MISTRAL, LLAMA)
@@ -24,6 +23,12 @@ QUESTIONS = (("mc", "pubmistral", NEW_PAIR), ("mc", "pubqwen", NEW_PAIR), ("bele
 
 def tex():
     return "\n".join((ROOT / "report" / f).read_text(encoding="utf8") for f in ("report.tex", "appendix.tex"))
+
+
+def prose():
+    """Lời văn của báo cáo, khoảng tin cậy và dấu trừ viết như hàm interval."""
+    plain = re.sub(r"\\khoang\{([^{}]*)\}\{([^{}]*)\}", r"[\1; \2]", tex()).replace("$-$", "−")
+    return plain.replace(" điểm phần trăm [", " [")
 
 
 def number_rows(label, columns):
@@ -45,6 +50,7 @@ def runs(name, column, symbols=NEW_PAIR, **where):
 
 
 def span(values, digits):
+    values = list(values)
     low, high = vn(min(values), digits), vn(max(values), digits)
     return low if low == high else f"{low}–{high}"
 
@@ -70,7 +76,7 @@ class Report(unittest.TestCase):
 
     def test_each_set(self):
         """Kết quả của từng tập câu mẫu."""
-        columns = (("nli", "free", NEW_PAIR), ("four", "free", FOUR), ("four", "chosen4", FOUR), ("four", "right4", FOUR))
+        columns = (("nli", "wrong", NEW_PAIR), ("nli", "free", NEW_PAIR), ("four", "free", FOUR), ("four", "chosen4", FOUR), ("four", "right4", FOUR))
         self.same("tab:sets", [["; ".join(map(vn, each_set(s, name, c, arm, symbols))) for name, c, symbols in columns] for s in SOURCES for arm in ("K012", "WIDE")])
 
     def test_mixed(self):
@@ -118,13 +124,48 @@ class Report(unittest.TestCase):
 
     def test_intervals_in_text(self):
         """Các mức tăng viết trong lời văn, kèm khoảng tin cậy 95% trên ba tập câu mẫu."""
-        plain = re.sub(r"\\khoang\{([^{}]*)\}\{([^{}]*)\}", r"[\1; \2]", tex()).replace("$-$", "−").replace(" điểm phần trăm [", " [")
+        plain = prose()
         for source, name, column, new, old, symbols in (
                 *((s, "nli", "free", "WIDE", "K012", PAIR) for s in SOURCES), *((s, "four", "right4", "WIDE", "K012", FOUR) for s in SOURCES),
                 *((s, "four", "free", "MIX", "WIDE", FOUR) for s in SOURCES), *((s, "nli", "forced", "WIDE", "K012", NEW_PAIR) for s in SOURCES),
                 *((s, "four", "free", "MIX", "MIXFIX", NEW_FOUR) for s in (QWEN, MISTRAL))):
             with self.subTest(source=source[0], column=column, new=new):
                 self.assertIn(change(source, name, column, new, old, symbols).replace("+", ""), plain)
+
+    def test_languages(self):
+        """Theo ngôn ngữ và quan hệ, và tỷ lệ chọn "không rõ" trong lời văn."""
+        columns = ("en", "vi", "entailed", "neither", "contradicted")
+        self.same("tab:lang", [[mean(detail(c, m, arm, NEW_PAIR)) for c in columns] for m in ALL for arm in ("BF16", "WIDE")])
+        chosen = [vn(mean(detail("chose_neither", m, arm, NEW_PAIR))) for arm in ("WIDE", "BF16") for m in ("pubqwen", "pubsealion")]
+        self.assertIn("ở {}\\% và {}\\% số câu, so với {}\\% và {}\\% của bản gốc".format(*chosen), tex())
+
+    def test_wrong_letters_are_abc(self):
+        """Với nhãn cố định, mọi chữ viết nhầm đều là A, B hoặc C."""
+        for m in ALL:
+            self.assertEqual(detail("wrong", m, "K012", NEW_PAIR), detail("wrote_ABC", m, "K012", NEW_PAIR))
+        self.assertIn(f"viết A, B hoặc C ở {span([mean(detail('wrote_ABC', m, 'K012', NEW_PAIR)) for m in ALL], 1)}\\% số câu", tex())
+
+    def test_order_of_fixed_labels(self):
+        """Xáo nhãn so với nhãn cố định khi prompt giữ đúng A/B/C và thứ tự nghĩa của nhãn cố định, và ở năm thứ tự còn lại."""
+        gains = {c: [[a - b for a, b in zip(detail(c, m, "WIDE", "ABC"), detail(c, m, "K012", "ABC"), strict=True)] for m in ALL] for c in ("usual", "others")}
+        for d in gains["usual"]:
+            self.assertIn(interval(d, [0] * len(d)).replace("+", ""), prose().replace("+", ""))
+        self.assertIn(f"mức tăng là {span(map(mean, gains['others']), 1)} điểm phần trăm", tex())
+
+    def test_rerun(self):
+        """Số câu so được và số câu khác khi chạy lại."""
+        rows = table("rerun")
+        total, different = (sum(int(r[c]) for r in rows) for c in ("answers", "different"))
+        self.assertIn(f"{different} trong {total:,} câu trả lời khác nhau".replace(",", "."), tex())
+        names = {r["run"] for r in rows}
+        self.assertEqual((sum("original" in n for n in names), sum("original" not in n for n in names)), (3, 71))
+
+    def test_instead_of_d(self):
+        """Bản Qwen3-4B nhãn cố định viết gì ở các câu có đáp án D."""
+        rows = pick(table("answer_d"), model="pubqwen")
+        said = {x: sum(int(r[f"said_{x}"]) for r in rows) for x in ("A", "B", "C", "D", "other")}
+        self.assertEqual((said["D"], said["other"], sum(said.values())), (0, 0, 1590))
+        self.assertIn(f"viết C ở {said['C']} lượt, B ở {said['B']} lượt và A ở {said['A']} lượt", tex())
 
     def test_answer_d_counts(self):
         """Số lần chọn D trong 6.372 câu trả lời của mỗi mô hình, trước khi làm tròn tỷ lệ."""
