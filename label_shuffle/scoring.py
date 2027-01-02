@@ -6,8 +6,6 @@ chữ mà đề không cho.
 Mỗi câu trả lời là một bộ ba (ký hiệu đề cho, token đầu tiên mô hình viết, ký hiệu đúng).
 Mỗi câu hỏi có một bộ ba cho từng ngôn ngữ.
 """
-import random
-
 LETTERS = frozenset("ABCDEFGHIJKLMNOPQRSTUVW")
 
 
@@ -27,8 +25,9 @@ def joint(versions):
 
 
 def share(values):
+    """Tỷ lệ phần trăm. Không có câu nào thì là nan, chỉ gặp khi chạy thử với vài tiền đề."""
     values = list(values)
-    return 100 * sum(values) / len(values)
+    return 100 * sum(values) / len(values) if values else float("nan")
 
 
 def summary(answers):
@@ -41,20 +40,26 @@ def summary(answers):
     }
 
 
-def compare(old, new, groups, draws=2000, seed=0):
-    """JointAcc của `new` hơn `old` bao nhiêu điểm phần trăm, kèm khoảng tin cậy 95%.
+def positions(answers):
+    """Theo vị trí của ký hiệu trong đề: tỷ lệ được chọn, và tỷ lệ trả lời đúng khi đáp án nằm ở vị trí đó."""
+    flat = [x for versions in answers for x in versions]
+    places = range(len(flat[0][0]))
+    return {
+        "chosen": [share(said == offered[i] for offered, said, _ in flat) for i in places],
+        "right_at": [share(said == right for offered, said, right in flat if right == offered[i]) for i in places],
+    }
 
-    groups cho biết mỗi câu thuộc tiền đề nào. Rút lại cả tiền đề chứ không rút từng câu, vì các câu chung một tiền đề
-    không độc lập với nhau.
-    """
-    gain = {}
-    for a, b, g in zip(old, new, groups, strict=True):
-        gain.setdefault(g, []).append(joint(b) - joint(a))
-    totals = [(sum(v), len(v)) for v in gain.values()]
 
-    def mean(rows):
-        return 100 * sum(s for s, _ in rows) / sum(n for _, n in rows)
+def by_language(answers):
+    """Accuracy riêng từng ngôn ngữ, theo thứ tự các bản trong câu hỏi."""
+    return [share(x[1] == x[2] for x in side) for side in zip(*answers, strict=True)]
 
-    r = random.Random(seed)
-    spread = sorted(mean(r.choices(totals, k=len(totals))) for _ in range(draws))
-    return mean(totals), spread[int(0.025 * draws)], spread[int(0.975 * draws) - 1]
+
+def capitalized(answers):
+    """Tỷ lệ câu trả lời là ký hiệu đề cho nhưng viết khác kiểu chữ hoa, chữ thường, ví dụ "Yes" khi đề cho "yes"."""
+    return share(said not in offered and said.lower() in offered for versions in answers for offered, said, _ in versions)
+
+
+def wrote(answers, letters):
+    """Tỷ lệ câu trả lời là một trong các chữ `letters` mà đề không cho."""
+    return share(said in set(letters) - set(offered) for versions in answers for offered, said, _ in versions)

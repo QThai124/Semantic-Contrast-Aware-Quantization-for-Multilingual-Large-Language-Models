@@ -1,8 +1,0 @@
-Tập câu mẫu đầu (1009), Qwen3-4B công khai, 2 bit. JointAcc: mô hình tự viết đúng ở cả tiếng Anh và tiếng Việt (%). Điểm chung: trung bình của A/B/C, X/Y/Z và 1/2/3. Giống bản gốc: tương quan điểm của ba lựa chọn, đã bỏ thiên vị cố định. Lạc: trả lời ngoài ký hiệu cho sẵn.
-  chưa nén                          nhầm chữ 0.0 | lạc: ký hiệu mới 0.0, A/B/C 0.0 | đúng: ký hiệu mới 54.2, A/B/C 55.1 | điểm chung 54.5 | giống bản gốc 1.000
-  LoaQ-R, xáo nhãn                  nhầm chữ 0.0 | lạc: ký hiệu mới 0.0, A/B/C 0.0 | đúng: ký hiệu mới 46.9, A/B/C 46.1 | điểm chung 46.6 | giống bản gốc 0.860
-  GHÉP LoaQ-R + ACBQ, xáo nhãn      nhầm chữ 0.0 | lạc: ký hiệu mới 0.0, A/B/C 0.0 | đúng: ký hiệu mới 46.3, A/B/C 46.4 | điểm chung 46.4 | giống bản gốc 0.861
-  LoaQ-R, xáo nhãn, gấp ba câu      nhầm chữ 0.0 | lạc: ký hiệu mới 0.0, A/B/C 0.0 | đúng: ký hiệu mới 48.1, A/B/C 48.2 | điểm chung 48.1 | giống bản gốc 0.894
-  ACBQ-R, xáo nhãn                  nhầm chữ 0.0 | lạc: ký hiệu mới 0.0, A/B/C 0.0 | đúng: ký hiệu mới 34.2, A/B/C 36.4 | điểm chung 34.9 | giống bản gốc 0.526
-
-Ghép hơn LoaQ-R -0.3 điểm. Điểm dừng: DỪNG, vì cách ghép không hơn LoaQ-R đủ 1 điểm

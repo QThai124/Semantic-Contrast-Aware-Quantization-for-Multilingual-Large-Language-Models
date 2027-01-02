@@ -1,8 +1,7 @@
 """Vẽ hai biểu đồ của báo cáo (TikZ) từ bảng kết quả gốc.
 
 Chạy: python report/plot_figures.py
-Hình tín hiệu đọc hai bảng trong source_data, do thí nghiệm 12 và 16 viết ra.
-Hình theo số bit đọc bảng của thí nghiệm 14 trong results/tables. Chỉ cần thư viện chuẩn.
+Hình tín hiệu đọc hai bảng trong results/tables/signal, hình theo số bit đọc results/tables/qwen/nli.csv. Chỉ cần thư viện chuẩn.
 """
 import csv
 import statistics as st
@@ -12,8 +11,9 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf8")  # Windows có thể mặc định dùng bảng mã không có tiếng Việt
 
 HERE = Path(__file__).resolve().parent
-WHY = HERE / "source_data" / "signal_12_four_options.csv"  # Qwen3-4B, Mistral-7B
-WHY_LLAMA = HERE / "source_data" / "signal_16_llama.csv"  # Llama-SEA-LION-8B
+TABLES = HERE.parent / "results" / "tables"
+WHY = TABLES / "signal" / "qwen_mistral.csv"
+WHY_LLAMA = TABLES / "signal" / "llama.csv"
 GOC, CAM, XANH, LUOI = "5B6573", "D9580F", "1F6FD0", "black!15"
 COLORS = f"\\definecolor{{goc}}{{HTML}}{{{GOC}}}\\definecolor{{cam}}{{HTML}}{{{CAM}}}\\definecolor{{xanh}}{{HTML}}{{{XANH}}}\n"
 
@@ -62,7 +62,7 @@ out.append("\\end{tikzpicture}")
 
 # ---------- Hình: số bit (Qwen3-4B, câu mẫu chỉ có câu cặp) ----------
 # JointAcc với ký hiệu mới, trung bình trên X/Y/Z và 1/2/3 và trên các tập câu mẫu
-with (HERE.parent / "results" / "tables" / "14_mixed_calibration" / "nli.csv").open(encoding="utf-8") as f:
+with (TABLES / "qwen" / "nli.csv").open(encoding="utf-8") as f:
     NLI = [r for r in csv.DictReader(f) if r["symbols"] in ("XYZ", "123")]
 joint = lambda arm, bits: round(st.mean(float(r["free"]) for r in NLI if r["calibration"] == arm and r["bits"] == str(bits)), 1)
 co_dinh = {b: joint("K012", b) for b in (4, 3, 2)}

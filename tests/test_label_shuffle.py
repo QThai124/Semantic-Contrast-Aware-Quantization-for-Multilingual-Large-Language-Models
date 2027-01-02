@@ -3,14 +3,18 @@ import re
 import sys
 import unittest
 from collections import Counter
+from importlib.util import find_spec
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from label_shuffle import KINDS, POOLS, calibration, compare, mixed_calibration, stray, summary, wrong_letter
-from label_shuffle.data import CALIBRATION_SEEDS, IDS, READING_IDS
-from label_shuffle.evaluation import four_questions, pair_questions
-from label_shuffle.prompts import ROTATION, draw
+from label_shuffle.data import IDS, READING_IDS
+from label_shuffle.evaluation import first_tokens, four_questions, pair_questions
+from label_shuffle.prompts import KINDS, POOLS, ROTATION, calibration, draw, mixed_calibration
+from label_shuffle.quantization import pad_id
+from label_shuffle.reproduce import SEEDS
+from label_shuffle.scoring import stray, summary, wrong_letter
 
 PREMISES = [
     [(f"premise {i}", [f"h{i}-{n}" for n in range(3)]), (f"tiền đề {i}", [f"g{i}-{n}" for n in range(3)])]
@@ -59,14 +63,8 @@ class Prompts(unittest.TestCase):
         self.assertNotEqual(calibration(PREMISES, "symbols", 1009), calibration(PREMISES, "symbols", 1031))
 
     def test_draws_of_the_experiments(self):
-        """Vài lần rút của tập 1009 trong thí nghiệm 10, để không ai vô tình đổi phép rút."""
+        """Vài lần rút của tập 1009 lúc thí nghiệm, để không ai vô tình đổi phép rút."""
         self.assertEqual(REAL, {k: (draw("symbols", 1009, *k)[0], ROTATION[k[0] // 3 % 3]) for k in REAL})
-
-    def test_own_pool(self):
-        """Kho tự chọn: mọi ký hiệu trong kho đều được dùng, và chỉ dùng ký hiệu trong kho."""
-        pools = {"den": (("do", "vang", "xanh", "tim"), "word")}
-        rows = calibration(PREMISES, "symbols", 1009, pools)
-        self.assertEqual({s for row in rows for x in row for s, _ in labels(x)}, {"do", "vang", "xanh", "tim"})
 
     def test_unknown_kind(self):
         with self.assertRaises(ValueError):
@@ -112,10 +110,10 @@ class QuestionNumbers(unittest.TestCase):
     def test_sets_do_not_overlap(self):
         seen = Counter(n for triples in IDS.values() for triple in triples for n in triple)
         self.assertEqual(max(seen.values()), 1)
-        self.assertEqual([len(IDS[f"cal-{s}"]) for s in CALIBRATION_SEEDS] + [len(IDS["test"])], [128, 128, 128, 200])
+        self.assertEqual([len(IDS[f"cal-{s}"]) for s in SEEDS] + [len(IDS["test"])], [128, 128, 128, 200])
 
     def test_reading_sets_do_not_overlap(self):
-        self.assertEqual([int(s) for s in READING_IDS], list(CALIBRATION_SEEDS))
+        self.assertEqual([int(s) for s in READING_IDS], list(SEEDS))
         seen = [n for numbers in READING_IDS.values() for n in numbers]
         self.assertEqual((len(seen), len(set(seen))), (324, 324))
 
@@ -131,16 +129,32 @@ class Scoring(unittest.TestCase):
         both, one = [("XYZ", "X", "X")] * 2, [("XYZ", "X", "X"), ("XYZ", "Y", "X")]
         self.assertEqual(summary([both, one]), {"wrong_letter": 0, "stray": 0, "joint_acc": 50})
 
-    def test_compare(self):
-        good, bad = [("XYZ", "X", "X")] * 2, [("XYZ", "A", "X")] * 2
-        groups = [i // 3 for i in range(60)]
-        self.assertEqual(compare([bad] * 60, [good] * 60, groups), (100, 100, 100))
-        gain, low, high = compare([bad] * 60, [good, bad, bad] * 20, groups)
-        self.assertAlmostEqual(gain, 100 / 3)
-        self.assertTrue(low <= gain <= high)
-        half = [good if i < 30 else bad for i in range(60)]
-        gain, low, high = compare([bad] * 60, half, groups)
-        self.assertTrue(low < 50 == gain < high)
+
+class Padding(unittest.TestCase):
+    def test_padding_token_of_each_model(self):
+        """Qwen khai báo token đệm, Llama 3 chỉ có trong bộ từ vựng, Mistral không có nên dùng token kết thúc câu."""
+        def model(pad, eos, vocabulary):
+            return SimpleNamespace(pad_token_id=pad, eos_token_id=eos, get_vocab=lambda: vocabulary)
+        self.assertEqual(pad_id(model(151643, 151645, {})), 151643)
+        self.assertEqual(pad_id(model(None, 128009, {"<|finetune_right_pad_id|>": 128004})), 128004)
+        self.assertEqual(pad_id(model(None, 2, {})), 2)
+
+
+@unittest.skipUnless(find_spec("torch"), "cần PyTorch")
+class Reading(unittest.TestCase):
+    def test_points_are_32_bit(self):
+        """Hai token có điểm 20 và 20,004: bfloat16 coi là bằng nhau rồi lấy token đứng trước, số 32 bit chọn đúng token thứ hai."""
+        import torch
+        state = torch.tensor([1, 1 / 256], dtype=torch.bfloat16)
+        head = torch.nn.Linear(2, 3, bias=False, dtype=torch.bfloat16)
+        head.weight.data = torch.tensor([[20, 0], [20, 1], [1, 0]], dtype=torch.bfloat16)
+        self.assertEqual(int(head(state).argmax()), 0)
+        body = lambda input_ids, use_cache: SimpleNamespace(last_hidden_state=state.expand(*input_ids.shape, 2))
+        model = SimpleNamespace(lm_head=head, model=body, parameters=head.parameters)
+        self.assertEqual(first_tokens(model, [[5], [5, 6]], 0, 2, [0, 1]), [(1, 1, 1)] * 2)
+        state[0] = torch.nan
+        with self.assertRaises(ValueError):  # mô hình hỏng phải báo lỗi, không được lặng lẽ chấm 0%
+            first_tokens(model, [[5]], 0, 2, [0, 1])
 
 
 # (dòng, ngôn ngữ) -> (ba ký hiệu, thứ tự nghĩa); ngôn ngữ 0 là tiếng Anh, 1 là tiếng Việt.

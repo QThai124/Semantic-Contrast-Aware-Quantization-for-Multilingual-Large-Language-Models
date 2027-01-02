@@ -1,4 +1,4 @@
-"""Đối chiếu số trong các bảng của báo cáo (report/report.tex, report/appendix.tex) với bảng gốc trong results/tables.
+"""Đối chiếu số trong báo cáo (report/report.tex, report/appendix.tex) và README.md với bảng gốc trong results/tables.
 
     python -m unittest discover tests
 
@@ -14,8 +14,8 @@ from statistics import mean
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from tables import (
-    FOUR, LLAMA, MISTRAL, NEW_FOUR, NEW_PAIR, PAIR, PUBLIC, QWEN, REMEDIES, ROOT, average, cause, change, each_set, existing_methods,
-    pick, remedy, table, text_loss, vn,
+    FOUR, LLAMA, MISTRAL, MODELS, NEW_FOUR, NEW_PAIR, PAIR, PUBLIC, QWEN, REMEDIES, ROOT, average, cause, cells, change,
+    each_set, pick, remedy, table, text_loss, vn,
 )
 
 SOURCES = (QWEN, MISTRAL, LLAMA)
@@ -40,8 +40,8 @@ def number_rows(label, columns):
     return rows
 
 
-def runs(package, column, symbols=NEW_PAIR, **where):
-    return mean(float(r[column]) for r in pick(table(package, "runs"), symbols=symbols, **where))
+def runs(name, column, symbols=NEW_PAIR, **where):
+    return mean(float(r[column]) for r in pick(table(name), symbols=symbols, **where))
 
 
 def span(values, digits):
@@ -59,7 +59,7 @@ class Report(unittest.TestCase):
         """Kết quả chính: ký hiệu mới, ép chọn, A/B/C."""
         self.same("tab:main", [
             [average(s, "nli", "wrong", arm, NEW_PAIR), average(s, "nli", "free", arm, NEW_PAIR), average(s, "nli", "forced", arm, NEW_PAIR),
-             average(s, "nli", "free", arm, PAIR), "--" if arm == "BF16" else "; ".join(map(vn, each_set(s, "nli", "free", arm, PAIR)))]
+             average(s, "nli", "free", arm, PAIR)]
             for s in SOURCES for arm in ("BF16", "K012", "WIDE")])
 
     def test_four_options(self):
@@ -83,16 +83,16 @@ class Report(unittest.TestCase):
         """Phần nào của việc xáo nhãn chữa được lỗi, AutoRound với cấu hình mặc định."""
         arms = {"pubqwen": ("K012", "CYC", "MULTI", "WIDE", "TEXT"), "pubmistral": ("K012", "CYC", "MULTI", "WIDE")}
         self.same("tab:ablation", [
-            [runs("10_autoround_best", c, model=m, calibration=arm) for c in ("wrong", "invalid", "free")] + [runs("10_autoround_best", "free", PAIR, model=m, calibration=arm)]
+            [runs("ablation", c, model=m, calibration=arm) for c in ("wrong", "invalid", "free")] + [runs("ablation", "free", PAIR, model=m, calibration=arm)]
             for m in PUBLIC for arm in arms[m]])
 
     def test_other_fixes(self):
-        self.same("tab:fixes", [[remedy(m, arm, column=c) for m in PUBLIC for c in ("wrong", "free")] for _, arm in REMEDIES])
+        self.same("tab:fixes", [[remedy(m, arm, column=c) for m in PUBLIC for c in ("wrong", "free")] for arm in REMEDIES])
 
     def test_algorithms(self):
         """Mức độ lỗi theo thuật toán."""
         arrow = lambda get: [" → ".join(vn(get(c, arm)) for arm in ("CYC", "MULTI")) for c in ("wrong", "free")]
-        official = lambda m: arrow(lambda c, arm: runs("09_autoround_default", c, model=m, calibration=arm))
+        official = lambda m: arrow(lambda c, arm: runs("autoround_default", c, model=m, calibration=arm))
         first = lambda m, method, seeds=None: arrow(lambda c, arm: mean(cause(c, m, arm, method=method, seeds=seeds)))
         later = lambda m, method: arrow(lambda c, arm: remedy(m, arm, method, c))
         two = ("1009", "1031")
@@ -100,47 +100,68 @@ class Report(unittest.TestCase):
             official("pubqwen"), first("pubqwen", "LoaQ-R"), first("pubqwen", "GPTQ", two), later("pubqwen", "ACBQ-R"), first("pubqwen", "GPTAQ-R", two),
             first("pubmistral", "LoaQ-R"), official("pubmistral"), later("pubmistral", "GPTAQ-R"), later("pubmistral", "GPTQ")])
 
-    def test_existing_methods(self):
-        """So với các thuật toán hiện có, trên hai mô hình đã fine-tune."""
-        values = existing_methods()
-        order = ("Gốc 16 bit", "Văn bản web C4, thuật toán tốt nhất", "ACBQ-R", "GPTQ, lưới tốt nhất", "LoaQ-R", "GPTAQ-R", "GPTAQ-R, xáo thứ tự nghĩa", "LoaQ-R, xáo thứ tự nghĩa")
-        self.same("tab:existing", [values[k] for k in order])
-
     def test_side_tasks(self):
         """Hai bài toán phụ: nhãn cố định, kho A–W, kho A–Z, bản gốc."""
-        self.same("tab:side", [[runs("13_symbol_pool", c, symbols, model=m, task=task, calibration=arm) for arm in ("CYC", "MULTI", "MULTI26", "BF16")]
+        self.same("tab:side", [[runs("symbol_pool", c, symbols, model=m, task=task, calibration=arm) for arm in ("CYC", "MULTI", "MULTI26", "BF16")]
                                for c in ("stray", "free") for task, m, symbols in QUESTIONS])
 
     def test_perplexity(self):
         """Văn bản web, trên Mistral-7B và Llama-SEA-LION-8B."""
-        empty = ["--", "--"]
-        get = lambda source, arm: [vn(text_loss(source, x, arm), 2) for x in ("en", "vi")]
-        want = [get(MISTRAL, "BF16") + get(LLAMA, "BF16"), empty + get(LLAMA, "K012"), empty + get(LLAMA, "WIDE"), get(MISTRAL, "MIXFIX") + empty, get(MISTRAL, "MIX") + get(LLAMA, "MIX")]
-        body = tex().split("\\label{tab:ppl}")[0].rsplit("\\begin{tabular", 1)[1]
-        rows = [[c.strip() for c in line.split("&")][1:] for line in body.split("\\\\")]
-        self.assertEqual([r for r in rows if len(r) == 4 and re.match(r"\d|--", r[0]) and re.match(r"\d|--", r[2])], want)
+        runs_of = ((MISTRAL, ("BF16", "MIXFIX", "MIX")), (LLAMA, ("BF16", "K012", "WIDE", "MIX")))
+        self.same("tab:ppl", [[vn(text_loss(source, x, arm), 2) for x in ("en", "vi")] for source, arms in runs_of for arm in arms])
 
-    def test_cost(self):
-        """Bộ nhớ và thời gian lượng tử hóa với công thức khuyên dùng, ít nhất và nhiều nhất trong các lần chạy."""
-        def cost(packages, model, arms):
-            rows = [r for package in packages for r in table(package, "cost") if r["job"].startswith(model) and re.sub(r".*AutoRound-(W2-)?", "", r["job"]) in arms]
-            self.assertTrue(rows, (packages, model, arms))
-            return [span([float(r["tool_peak_mib"]) / 1024 for r in rows], 1), span([float(r["quant_s"]) / 60 for r in rows], 0)]
-        pair, mixed = ("K012@best", "WIDE@best"), ("MIXFIX@best", "MIX@best")
-        both, llama = ("10_autoround_best", "12_four_options"), ("16_llama",)
-        self.same("tab:cost", [
-            cost(both, "pubqwen", pair) + cost(("14_mixed_calibration",), "pubqwen", mixed),
-            cost(both, "pubmistral", pair) + cost(("15_mixed_mistral",), "pubmistral", mixed),
-            cost(llama, "pubsealion", pair) + cost(llama, "pubsealion", mixed)])
+    def test_time_in_text(self):
+        """Thời gian lượng tử hóa với công thức khuyên dùng, câu mẫu chỉ có câu cặp, ít nhất và nhiều nhất trong các lần chạy."""
+        for file, model, name in (("qwen_mistral", "pubqwen", "\\Qwen{}"), ("qwen_mistral", "pubmistral", "\\Mis{}"), ("llama", "pubsealion", "\\Lla{}")):
+            minutes = [float(r["quant_s"]) / 60 for r in table("time", file) if r["job"].startswith(model) and r["job"].endswith(("K012@best", "WIDE@best"))]
+            self.assertIn(f"{span(minutes, 0)} phút trên {name}", tex())
 
     def test_intervals_in_text(self):
         """Các mức tăng viết trong lời văn, kèm khoảng tin cậy 95% trên ba tập câu mẫu."""
-        plain = re.sub(r"\\khoang\{([^{}]*)\}\{([^{}]*)\}", r"[\1; \2]", tex()).replace("$-$", "−")
+        plain = re.sub(r"\\khoang\{([^{}]*)\}\{([^{}]*)\}", r"[\1; \2]", tex()).replace("$-$", "−").replace(" điểm phần trăm [", " [")
         for source, name, column, new, old, symbols in (
                 *((s, "nli", "free", "WIDE", "K012", PAIR) for s in SOURCES), *((s, "four", "right4", "WIDE", "K012", FOUR) for s in SOURCES),
-                *((s, "four", "free", "MIX", "WIDE", FOUR) for s in SOURCES)):
+                *((s, "four", "free", "MIX", "WIDE", FOUR) for s in SOURCES), *((s, "nli", "forced", "WIDE", "K012", NEW_PAIR) for s in SOURCES),
+                *((s, "four", "free", "MIX", "MIXFIX", NEW_FOUR) for s in (QWEN, MISTRAL))):
             with self.subTest(source=source[0], column=column, new=new):
-                self.assertIn(change(source, name, column, new, old, symbols).replace("+", "").replace(" [", " điểm phần trăm ["), plain)
+                self.assertIn(change(source, name, column, new, old, symbols).replace("+", ""), plain)
+
+    def test_answer_d_counts(self):
+        """Số lần chọn D trong 6.372 câu trả lời của mỗi mô hình, trước khi làm tròn tỷ lệ."""
+        counts = []
+        for source in SOURCES:
+            rows = pick(table(source[0], "four"), calibration="K012", symbols=FOUR, **source[1])
+            counts.append(sum(round(float(r["chosen4"]) * 531 * 2 * 2 / 100) for r in rows))  # hai vị trí đáp án, hai ngôn ngữ
+        self.assertEqual(counts, [0, 2, 4])
+
+
+class Readme(unittest.TestCase):
+    def test_numbers(self):
+        """Các bảng và các số trong lời văn của README.md."""
+        text = (ROOT / "README.md").read_text(encoding="utf8").replace("*", "")
+        rows = [cells(x) for x in text.splitlines() if x.startswith("|")]
+        for name, source in MODELS:
+            values = [average(source, "nli", c, arm, NEW_PAIR) for c in ("wrong", "free") for arm in ("K012", "WIDE")] + [average(source, "nli", "free", "BF16", NEW_PAIR)]
+            self.assertIn([name, *map(vn, values)], rows)
+            for prompt, symbols in (("A/B/C/D", FOUR), ("Ký hiệu mới", NEW_FOUR)):
+                values = ["–" if (source, arm) == (LLAMA, "MIXFIX") else vn(average(source, "four", "free", arm, symbols)) for arm in ("WIDE", "MIXFIX", "MIX", "BF16")]
+                self.assertIn([name, prompt, *values], rows)
+        gap = lambda source, a, b: vn(average(source, "four", "free", a, FOUR) - average(source, "four", "free", b, FOUR))
+        right = [vn(average(source, "four", "right4", "WIDE", FOUR)) for source in SOURCES]
+        for part in ("còn kém {} điểm phần trăm trên Qwen3-4B, {} trên Mistral-7B và {} trên Llama-SEA-LION-8B".format(*(gap(s, "BF16", "MIX") for s in SOURCES)),
+                     "thấp hơn nhãn cố định {} điểm phần trăm trên Qwen3-4B và {} trên Mistral-7B".format(*(gap(s, "MIXFIX", "MIX") for s in (QWEN, MISTRAL))),
+                     "đạt {}% trên Qwen3-4B, {}% trên Mistral-7B và {}% trên Llama-SEA-LION-8B".format(*right),
+                     f"viết K, P hoặc R ở {vn(mean(cause('own', 'pubmistral', 'KPR')))}% số câu"):
+            with self.subTest(part=part):
+                self.assertIn(part, text)
+
+    def test_links(self):
+        """Mọi liên kết tương đối đều trỏ tới tệp có thật."""
+        for page in (ROOT / "README.md", ROOT / "results" / "README.md"):
+            for target in re.findall(r"\]\(([^)#\s]+)", page.read_text(encoding="utf8")):
+                if "://" not in target:
+                    with self.subTest(page=page.relative_to(ROOT).as_posix(), target=target):
+                        self.assertTrue((page.parent / target).exists())
 
 
 if __name__ == "__main__":

@@ -6,10 +6,6 @@ venv/
 # Dữ liệu tải về, mô hình tạo ra, câu trả lời từng câu và trọng số không đưa lên
 /data/
 /outputs/
-**/data/*
-!**/data/SOURCE.md
-**/old/
-**/work/
 *.jsonl
 *.npz
 *.pt

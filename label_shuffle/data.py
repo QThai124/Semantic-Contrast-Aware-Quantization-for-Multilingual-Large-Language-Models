@@ -1,4 +1,4 @@
-"""Tải XNLI và Belebele, làm sạch, rồi dựng lại đúng các tập câu đã dùng trong thí nghiệm.
+"""Tải XNLI, Belebele và C4, làm sạch, rồi dựng lại đúng các tập câu đã dùng trong thí nghiệm.
 
 Kho chỉ giữ số thứ tự câu (xnli_ids.json, belebele_ids.json), không giữ nội dung. Mỗi tệp tải về được đối chiếu SHA-256.
 Tập câu trả về có dạng mà prompts.calibration nhận:
@@ -7,11 +7,11 @@ Tập câu trả về có dạng mà prompts.calibration nhận:
 
 Ba giả thuyết luôn theo thứ tự suy ra được, không rõ, mâu thuẫn.
 """
+import gzip
 import hashlib
 import json
 import re
 import unicodedata
-from collections import defaultdict
 from pathlib import Path
 
 from .prompts import digest
@@ -27,7 +27,6 @@ XNLI_FILES = {
     "en/validation-00000-of-00001.parquet": "42961a7b66dee147da655d78db8cbaac97b3dbcf898009acffec6cda2d80f2bf",
     "vi/validation-00000-of-00001.parquet": "ff6d6aa869a554c38e43be21be8e880e3422cbccc7cc04bd0544ff2931af6f82",
 }
-XNLI_LABELS = ("entailment", "neutral", "contradiction")
 
 BELEBELE = "facebook/belebele"  # giấy phép CC BY-SA 4.0
 BELEBELE_REVISION = "c8e56b6fb6e58e7000e648ffb8828375ac7c059b"
@@ -36,9 +35,15 @@ BELEBELE_FILES = {
     "data/vie_Latn.jsonl": "7c93436c0551a0a66f38e2c7ab7386accb23cced283f77300e50164105dbf88c",
 }
 
+C4 = "allenai/c4"  # văn bản web, giấy phép ODC-BY 1.0; chỉ cần cho phần đối chứng và đo perplexity
+C4_REVISION = "1588ec454efa1a09f29cd18ddd04fe05fc8653a2"
+C4_FILES = {
+    "en/c4-validation.00000-of-00008.json.gz": "1f25b6af12da84115301d4ee93ea5246c8fea5bb4a2008472794d95b917cc97f",
+    "multilingual/c4-vi-validation.tfrecord-00000-of-00004.json.gz": "8c70ec68145332a139e926dbf0d3d95c46f3fac98b8652441c43d3900697eede",
+}
+
 IDS = json.loads(Path(__file__).with_name("xnli_ids.json").read_text(encoding="utf8"))
 READING_IDS = json.loads(Path(__file__).with_name("belebele_ids.json").read_text(encoding="utf8"))  # vị trí trong belebele()
-CALIBRATION_SEEDS = (1009, 1031, 1201)  # ba tập câu mẫu của các bảng kết quả chính
 
 
 # ---------- tải và đối chiếu
@@ -73,6 +78,22 @@ def fetch_belebele(folder=FOLDER):
     return fetch(BELEBELE, BELEBELE_REVISION, BELEBELE_FILES, Path(folder) / "belebele")
 
 
+def fetch_c4(folder=FOLDER):
+    """Hai tệp C4, khoảng 69 MB."""
+    return fetch(C4, C4_REVISION, C4_FILES, Path(folder) / "c4")
+
+
+def web_documents(folder=FOLDER, least=3000):
+    """Văn bản web dài từ 3.000 ký tự: {'en': [...], 'vi': [...]}, theo thứ tự cố định của thí nghiệm."""
+    root, out = fetch_c4(folder), {}
+    for language, name in zip(LANGUAGES, C4_FILES, strict=True):
+        with gzip.open(root / name, "rt", encoding="utf8") as f:
+            texts = [" ".join(json.loads(line)["text"].split()) for line in f]
+        texts = [x for x in texts if len(x) >= least]
+        out[language] = [texts[i] for i in sorted(range(len(texts)), key=lambda i: digest(f"w2e-{language}-{i}"))]
+    return out
+
+
 # ---------- câu cặp NLI
 
 def clean(text):
@@ -80,12 +101,12 @@ def clean(text):
 
 
 def xnli_rows(numbers, folder=FOLDER, split="train"):
-    """Các dòng XNLI theo số thứ tự: (tiền đề Anh, Việt), (giả thuyết Anh, Việt), nhãn. numbers=None là lấy tất cả."""
+    """Các dòng XNLI theo số thứ tự: (tiền đề Anh, Việt), (giả thuyết Anh, Việt), nhãn."""
     import pyarrow.parquet as pq
     root, sides = fetch_xnli(folder, split), []
     for language in LANGUAGES:
         table = pq.read_table(root / language / f"{split}-00000-of-00001.parquet", columns=["premise", "hypothesis", "label"])
-        sides.append((table if numbers is None else table.take(list(numbers))).to_pydict())
+        sides.append(table.take(list(numbers)).to_pydict())
     en, vi = sides
     if en["label"] != vi["label"]:
         raise ValueError("Bản tiếng Anh và tiếng Việt không khớp nhãn")
@@ -105,79 +126,8 @@ def as_premises(rows):
 
 
 def load_premises(name, folder=FOLDER):
-    """Một tập có tên trong xnli_ids.json (cal-1009, cal-1031, cal-1201, dev, test...), hoặc tệp JSON tự tạo cùng dạng."""
-    if name in IDS:
-        return as_premises(xnli_rows([n for triple in IDS[name] for n in triple], folder))
-    if not Path(name).is_file():
-        raise ValueError(f"Không có tập {name!r}. Các tập có sẵn: {', '.join(IDS)}")
-    return [[(premise, list(hypotheses)) for premise, hypotheses in versions] for versions in json.loads(Path(name).read_text(encoding="utf8"))]
-
-
-# ---------- tự chọn tập câu mới từ XNLI
-
-def words(text):
-    return re.findall(r"[^\W_]+", unicodedata.normalize("NFKC", text).casefold())
-
-
-class Screen:
-    """Nhận ra tiền đề trùng hoặc gần trùng: giống hệt sau khi chuẩn hóa, hoặc Jaccard từ 0,85 trên các bộ ba từ liền nhau."""
-
-    def __init__(self):
-        self.exact, self.index = set(), defaultdict(list)
-
-    def add(self, texts):
-        for language, text in enumerate(texts):
-            w = words(text)
-            self.exact.add((language, "".join(w)))
-            if len(w) >= 5:
-                grams = frozenset(zip(w, w[1:], w[2:]))
-                for g in self.prefix(grams):
-                    self.index[language, g].append(grams)
-
-    def seen(self, texts):
-        for language, text in enumerate(texts):
-            w = words(text)
-            if (language, "".join(w)) in self.exact:
-                return True
-            if len(w) >= 5:
-                grams = frozenset(zip(w, w[1:], w[2:]))
-                for g in self.prefix(grams):
-                    if any(len(grams & t) * 100 >= 85 * len(grams | t) for t in self.index.get((language, g), ())):
-                        return True
-        return False
-
-    @staticmethod
-    def prefix(grams):
-        """Hai tập giống nhau từ 85% trở lên thì phần tử chung nhỏ nhất nằm trong đoạn đầu này của cả hai."""
-        return sorted(grams)[:len(grams) * 15 // 100 + 1]
-
-
-def select_premises(count, seed, folder=FOLDER, exclude=None):
-    """Chọn thêm tiền đề từ phần train của XNLI. Trả về số thứ tự dòng, ba số cho mỗi tiền đề.
-
-    Tiền đề phải có đủ ba loại giả thuyết, bản dịch thống nhất, ba giả thuyết khác nhau ở cả hai thứ tiếng, và không trùng
-    hay gần trùng với tiền đề nào trong `exclude` (mặc định là mọi tập đã dùng). Thứ tự chọn chỉ phụ thuộc `seed`.
-    """
-    rows = xnli_rows(None, folder)
-    taken = {n for triples in IDS.values() for triple in triples for n in triple} if exclude is None else set(exclude)
-    screen, pool = Screen(), defaultdict(dict)
-    for n, (premise, _, label) in enumerate(rows):
-        if n in taken:
-            screen.add(premise)
-        else:
-            pool[digest(premise[0])].setdefault(label, n)
-    chosen = []
-    for key in sorted(pool, key=lambda k: digest(f"{seed}-{k}")):
-        group = pool[key]
-        if len(group) != 3 or len({rows[n][0] for n in group.values()}) != 1 or screen.seen(rows[group[0]][0]):
-            continue
-        if any(len({"".join(words(rows[n][1][k])) for n in group.values()}) < 3 for k in range(len(LANGUAGES))):
-            continue
-        screen.add(rows[group[0]][0])
-        chosen.append([group[y] for y in range(3)])
-        if len(chosen) == count:
-            return chosen
-    raise ValueError(f"Chỉ còn {len(chosen)} tiền đề đạt yêu cầu, cần {count}")
+    """Một tập có tên trong xnli_ids.json: test, hoặc cal-<seed>."""
+    return as_premises(xnli_rows([n for triple in IDS[name] for n in triple], folder))
 
 
 # ---------- câu đọc hiểu Belebele
@@ -204,24 +154,28 @@ def belebele(folder=FOLDER):
 
 
 def belebele_parts(questions):
-    """Chia theo đoạn văn: 288 đoạn để kiểm tra, phần còn lại để làm câu mẫu. Không đoạn nào ở cả hai bên."""
+    """Chia theo đoạn văn thành bốn phần: ba phần 96 đoạn và phần còn lại. Không đoạn nào ở hai phần."""
     place = {link: i for i, link in enumerate(sorted({k[0] for k in questions}, key=lambda s: digest("w2h-passage-" + s)))}
-    part = lambda key: min(place[key[0]] // PASSAGES_PER_SET, 3)
     order = sorted(questions, key=lambda k: (place[k[0]], k[1]))
-    return [k for k in order if part(k) < 3], [k for k in order if part(k) == 3]
+    return [[k for k in order if min(place[k[0]] // PASSAGES_PER_SET, 3) == part] for part in range(4)]
 
 
 def reading_test(folder=FOLDER):
-    """531 câu đọc hiểu dùng để kiểm tra."""
+    """531 câu đọc hiểu dùng để kiểm tra các bản lượng tử hóa bằng AutoRound: ba phần đầu."""
     questions = belebele(folder)
-    return [questions[k] for k in belebele_parts(questions)[0]]
+    return [questions[k] for part in belebele_parts(questions)[:3] for k in part]
+
+
+def reading_part(number, folder=FOLDER):
+    """Cách chia của bài toán phụ, ngược với trên: phần 1, 2, 3 làm câu mẫu, phần 4 (357 câu) để kiểm tra."""
+    questions = belebele(folder)
+    return [questions[k] for k in belebele_parts(questions)[number - 1]]
 
 
 def reading_set(seed, folder=FOLDER):
     """108 câu đọc hiểu làm câu mẫu cho một trong ba tập 1009, 1031, 1201. Không đoạn văn nào thuộc hai tập.
 
-    Các câu đã được chọn sẵn trong thí nghiệm 14 (chỉ lấy câu không quá 320 token) và dùng chung cho mọi mô hình, nên kho
-    giữ luôn số thứ tự của chúng.
+    Các câu đã được chọn sẵn (chỉ lấy câu không quá 320 token) và dùng chung cho mọi mô hình, nên kho giữ luôn số thứ tự.
     """
     if str(seed) not in READING_IDS:
         raise ValueError(f"Câu đọc hiểu chỉ chia sẵn cho ba tập {', '.join(READING_IDS)}")
